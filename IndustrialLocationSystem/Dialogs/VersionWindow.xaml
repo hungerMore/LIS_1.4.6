@@ -1,0 +1,46 @@
+﻿<Window x:Class="IndustrialLocationSystem.VersionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IndustrialLocationSystem"
+        mc:Ignorable="d"
+        Title="关于" Height="280" Width="300" WindowStartupLocation="CenterOwner"  ResizeMode="NoResize">
+    <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="20 5 20 15" >
+        <WrapPanel HorizontalAlignment="Left" VerticalAlignment="Center" >
+            <Label  Content="产品:" Width="100" HorizontalContentAlignment="Left"/>
+            <TextBlock Text="{Binding Product}" VerticalAlignment="Center"></TextBlock>
+        </WrapPanel>
+        <WrapPanel HorizontalAlignment="Left" VerticalAlignment="Center" >
+            <Label  Content="授权给:" Width="100" HorizontalContentAlignment="Left"/>
+            <TextBlock Text="{Binding CompanyName}" VerticalAlignment="Center"></TextBlock>
+        </WrapPanel>
+        <WrapPanel HorizontalAlignment="Left" VerticalAlignment="Center" >
+            <Label  Content="有效期:" Width="100" HorizontalContentAlignment="Left"/>
+            <TextBlock Text="{Binding ExpiredTimeStr}" VerticalAlignment="Center"></TextBlock>
+        </WrapPanel>
+        <WrapPanel HorizontalAlignment="Left" VerticalAlignment="Center" >
+            <Label  Content="版本信息:" Width="100" HorizontalContentAlignment="Left"/>
+            <TextBlock x:Name="VersionTxt" VerticalAlignment="Center"></TextBlock>
+        </WrapPanel>
+        <WrapPanel HorizontalAlignment="Left" VerticalAlignment="Center" >
+            <Label  Content="UI发布时间:" Width="100" HorizontalContentAlignment="Left"/>
+            <TextBlock x:Name="UICompileTime" VerticalAlignment="Center"></TextBlock>
+        </WrapPanel>
+        <WrapPanel HorizontalAlignment="Left" VerticalAlignment="Center" >
+            <Label  Content="DLL发布时间:" Width="100" HorizontalContentAlignment="Left"/>
+            <TextBlock x:Name="DLLCompileTime" VerticalAlignment="Center"></TextBlock>
+        </WrapPanel>
+        <WrapPanel HorizontalAlignment="Left" VerticalAlignment="Center" >
+            <Label  Content="DLL hash值:" Width="100" HorizontalContentAlignment="Left"/>
+            <TextBlock x:Name="DLLCommitHash" VerticalAlignment="Center"></TextBlock>
+        </WrapPanel>
+        <WrapPanel HorizontalAlignment="Left" VerticalAlignment="Center" >
+            <Label  Content="ILS   hash值:" Width="100" HorizontalContentAlignment="Left" />
+            <TextBlock x:Name="ILSCommitHash" VerticalAlignment="Center"></TextBlock>
+        </WrapPanel>
+        <!--<WrapPanel  HorizontalAlignment="Center" VerticalAlignment="Center"  Margin="0 50 0 0">
+            <Button x:Name="Button_LoadProject" Margin="0 5 0 0 " Content="确定" Width="100" Click="Button_Click"/>
+        </WrapPanel>-->
+    </StackPanel>
+</Window>

@@ -1,0 +1,89 @@
+﻿<Window x:Class="IndustrialLocationSystem.PreTightSetWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IndustrialLocationSystem"
+        Title="{DynamicResource menu_preTightSet}"
+        Width="800"
+        Height="550"
+        d:DataContext="{d:DesignInstance local:PreTightSetViewModel}"
+        mc:Ignorable="d">
+    <Window.Resources>
+        <Style x:Key="checkedListBox" TargetType="{x:Type ListBox}">
+            <Setter Property="SelectionMode" Value="Multiple">
+            </Setter>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="{x:Type ListBoxItem}">
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="ListBoxItem">
+                                    <CheckBox Focusable="False" IsChecked="{Binding IsSelected}" Content="{Binding OrderSet}" />
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style BasedOn="{StaticResource MaterialDesignTextBox}" TargetType="TextBox">
+            <Setter Property="Foreground" Value="#FF424242" />
+            <Setter Property="Width" Value="90" />
+            <Setter Property="Height" Value="30" />
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+        </Style>
+        <Style TargetType="GroupBox" BasedOn="{StaticResource MaterialDesignGroupBox}">
+
+        </Style>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource LoadProjectComboBox}">
+            <Setter Property="Height" Value="30" />
+            <Setter Property="Foreground" Value="#FF424242" />
+            <Setter Property="Background" Value="White" />
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+        <StackPanel Margin="10" Orientation="Horizontal">
+            <StackPanel>
+                <WrapPanel>
+                    <Label Width="120" d:Content="与拧紧设置是否一致:" Content="{DynamicResource menu_preTightSet_consistency}" />
+                    <ComboBox Width="90" ItemsSource="{Binding PreTightSetConsistencyItemsSource}" SelectedItem="{Binding PreTightSetConsistencySelectedItem}" />
+                </WrapPanel>
+                <WrapPanel Margin="0,10,0,0">
+                    <Label Width="120"
+                           HorizontalContentAlignment="Right"
+                           d:Content="Pset:"
+                           Content="{DynamicResource menu_preTightSet_pset}" />
+                    <ComboBox Width="90" ItemsSource="{Binding PsetItemsSource}" SelectedItem="{Binding PsetSelectedItem}" />
+                </WrapPanel>
+            </StackPanel>
+            <StackPanel Margin="10,0,0,0">
+                <WrapPanel>
+                    <Label d:Content="预拧总数:" Content="{DynamicResource menu_preTightSet_total}" />
+                    <TextBox Text="{Binding PreTightTotalCount}" IsEnabled="False" />
+                </WrapPanel>
+            </StackPanel>
+        </StackPanel>
+
+        <UniformGrid Grid.Row="1" Columns="2">
+            <GroupBox Margin="10" d:Header="预拧顺序设置" Header="{DynamicResource menu_preTightSet_preTightOrderSet}">
+                <ListBox Style="{StaticResource checkedListBox}" ItemsSource="{Binding OrderList}" />
+            </GroupBox>
+            <GroupBox Margin="10" d:Header="预拧顺序" Header="{DynamicResource menu_preTightSet_preTightOrder}">
+                <TextBlock Text="{Binding PreTightOrderDisplayText}" />
+            </GroupBox>
+        </UniformGrid>
+
+        <StackPanel Grid.Row="2"
+                    Margin="0,0,0,10"
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal">
+            <Button d:Content="完成设置" Content="{DynamicResource menu_preTightSet_OK}" Command="{Binding CompleteCommand}" />
+        </StackPanel>
+    </Grid>
+</Window>

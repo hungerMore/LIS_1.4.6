@@ -1,0 +1,171 @@
+﻿<Window x:Class="IndustrialLocationSystem.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:converter="clr-namespace:IndustrialLocationSystem.UI.Converters"
+        xmlns:ParamLib="clr-namespace:ParamLib;assembly=ParamLib"
+        xmlns:local="clr-namespace:IndustrialLocationSystem"
+        xmlns:model="clr-namespace:IndustrialLocationSystem.Model"
+        xmlns:b="http://schemas.microsoft.com/xaml/behaviors"
+        Width="1280"
+        Height="720"
+        d:DataContext="{d:DesignInstance Type=model:MainWindowUIViewModel}"
+        WindowStyle="None"
+        AllowsTransparency="False"
+        ResizeMode="NoResize"
+        WindowState="Maximized"
+        WindowStartupLocation="CenterScreen"
+        mc:Ignorable="d">
+    <Window.Resources>
+        <Style TargetType="Label">
+            <Setter Property="Foreground" Value="{DynamicResource Button.Static.Foreground}" />
+        </Style>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{DynamicResource Button.Static.Foreground}" />
+        </Style>
+        <Style TargetType="MenuItem">
+            <Setter Property="Foreground" Value="{DynamicResource Button.Static.Foreground}" />
+        </Style>
+        <Style TargetType="Separator" x:Key="MenuSeparator">
+            <Setter Property="Width" Value="80" />
+            <Setter Property="HorizontalAlignment" Value="Left" />
+            <Setter Property="Background" Value="{DynamicResource Button.Static.Foreground}" />
+        </Style>
+        <BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter" />
+        <converter:BooleanToInverseBooleanConverter x:Key="BoolInverter" />
+        <Canvas Width="24" Height="24" x:Key="MainMenuButton">
+            <Path Data="M12,16A2,2 0 0,1 14,18A2,2 0 0,1 12,20A2,2 0 0,1 10,18A2,2 0 0,1 12,16M12,10A2,2 0 0,1 14,12A2,2 0 0,1 12,14A2,2 0 0,1 10,12A2,2 0 0,1 12,10M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4Z" Fill="White" />
+        </Canvas>
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="32" />
+            <RowDefinition Height="28" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+        <Border Grid.Row="0"
+                Grid.RowSpan="2"
+                Height="60"
+                MouseLeftButtonDown="Window_MouseLeftButtonDown"
+                Background="{DynamicResource PrimaryHueMidBrush}"
+                BorderBrush="{DynamicResource PrimaryHueDarkBrush}"
+                BorderThickness="0,0,0,2">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" />
+                    <ColumnDefinition Width="auto" />
+                </Grid.ColumnDefinitions>
+
+                <Menu x:Name="TopMenu"
+                      Margin="10,0"
+                      ItemTemplate="{StaticResource MainPageMenuItemDataTemplate}"
+                      HorizontalAlignment="Left"
+                      VerticalAlignment="Center">
+                </Menu>
+                <Menu x:Name="SecondMenu"
+                      Grid.Column="1"
+                      Margin="0,0,20,0"
+                      VerticalAlignment="Center">
+                    <MenuItem Header="{DynamicResource menu_debugItem}"
+                              Click="MenuItem_Click"
+                              IsEnabled="{Binding IsDebugMenuEnable}"
+                              Visibility="{Binding IsDebugMenuVibility, Converter={StaticResource BooleanToVisibilityConverter}}" />
+
+                    <!--<MenuItem d:Header="切换工程" Header="{DynamicResource menu_qhgc}" Click="MenuItem_Click_LoadProject" IsEnabled="{Binding IsLoadFileMenuEnable}" />-->
+                    <!--<MenuItem Header="关闭视觉" Click="SBPLC_Click_LoadProject" Name="plcPBXH"  IsEnabled="{Binding IsParamSetMenuEnable}"/>-->
+                    
+                    <MenuItem Margin="5,0,0,0"
+                              Name="mainMenuButton"
+                              VerticalContentAlignment="Center"
+                              PreviewMouseLeftButtonDown="MenuItem_MouseLeftButtonDown"
+                              Tag="ShowMore"
+                              Header="{StaticResource MainMenuButton}"
+                              Foreground="{DynamicResource Button.Static.Foreground}">
+                        <MenuItem Header="{DynamicResource menu_zjm}" Click="MenuItem_Click" IsEnabled="{Binding IsMainMenuEnable}" />
+                        <MenuItem Header="引导模式" Command="{Binding BeginGuideCommand}" IsEnabled="{Binding IsGuideButtonEnabled}" />
+                        <MenuItem d:Header="标定" Header="{DynamicResource menu_CameraCali}" Click="MenuItem_Click" IsEnabled="{Binding IsCameraCaliMenuEnable}" />
+                        <MenuItem Header="示教" Click="MenuItem_Click" IsEnabled="{Binding IsTechMenuEnable}" />
+                        <MenuItem d:Header="参数设置" Header="{DynamicResource menu_param}" Click="MenuItem_Click" IsEnabled="{Binding IsParamSetMenuEnable}" />
+
+                        <Separator Style="{StaticResource MenuSeparator}" />
+
+                        <MenuItem d:Header="调参工具" Header="{DynamicResource menu_SetParam}" Click="MenuItem_Click" IsEnabled="{Binding IsSetParamMenuEnable}" />
+                        <MenuItem d:Header="通讯管理" Header="{DynamicResource menu_commManage}" Click="MenuItem_Click" IsEnabled="{Binding IsCommManageMenuEnable}" Visibility="{Binding IsTaskManageMenuVissbility, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                        <MenuItem d:Header="工程管理" Header="{DynamicResource menu_projectManage}" Click="MenuItem_Click" IsEnabled="{Binding IsProjectManageMenuEnable}" />
+                        <MenuItem d:Header="权限管理" Header="{DynamicResource menu_roleManage}" Click="MenuItem_Click" IsEnabled="{Binding IsRoleManageMenuEnable}" />
+
+                        <Separator Style="{StaticResource MenuSeparator}" />
+
+                        <MenuItem d:Header="电枪测试" Header="{DynamicResource menu_GunTest}" Click="MenuItem_Click" IsEnabled="{Binding IsGunTestMenuEnable}" />
+                        <MenuItem d:Header="多相机标定" Header="{DynamicResource menu_multiCameraCali}" Click="MenuItem_Click" Visibility="{Binding IsMultiCamCalibVisible,Converter={StaticResource BooleanToVisibilityConverter}}" />
+                        <MenuItem Header="系统日志" Click="MenuItem_Click_Log" />
+                        <MenuItem Header="数据查询" Click="MenuItem_Click_Query" />
+                        <MenuItem x:Name="menu_dark_light" Header="深色模式" Click="ChangeThemeMenu_Click" />
+                        <!--<MenuItem Header="更换语言" Click="ChangeLanguageMenu_Click"  />-->
+                        <MenuItem Header="关于" Click="MenuItem_Click_About" />
+
+                        <Separator Style="{StaticResource MenuSeparator}" />
+
+                        <MenuItem Header="切换账户" Click="MenuItem_Click_Login" IsEnabled="{Binding IsLoginMenuEnable}" />
+                        <!--<MenuItem Header="{DynamicResource menu_debugItem}" Click="MenuItem_Click" IsEnabled="{Binding IsDebugMenuEnable}" />-->
+                        <MenuItem Header="退出" Click="MenuItem_Click_Exit" IsEnabled="{Binding IsExitMenuEnable}" />
+                    </MenuItem>
+                    <MenuItem Name="MinimizeBtn"
+                              Margin="-4,-8,9,-8"
+                              Click="MenuItem_Click_2"
+                              Visibility="{Binding IsMinimizeButtonVisible, Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <MenuItem.Header>
+                            <materialDesign:PackIcon Width="20" Height="20" Kind="WindowMinimize" />
+                        </MenuItem.Header>
+                    </MenuItem>
+                    <MenuItem Margin="-8,-8,-10,-8" Click="MenuItem_Click_1">
+                        <MenuItem.Header>
+                            <materialDesign:PackIcon x:Name="ResizeBtn"
+                                                     Width="20"
+                                                     Height="20"
+                                                     Kind="WindowRestore" />
+                        </MenuItem.Header>
+                    </MenuItem>
+                </Menu>
+            </Grid>
+        </Border>
+        <Border x:Name="ContentBoder" Grid.Row="2" Background="{DynamicResource MaterialDesignPaper}">
+        </Border>
+        <Button Grid.Row="2"
+                Margin="30"
+                HorizontalAlignment="Right"
+                VerticalAlignment="Top"
+                Visibility="{Binding IsGuideButtonVisible, Converter={StaticResource BooleanToVisibilityConverter}}"
+                Style="{StaticResource MaterialDesignFloatingActionAccentButton}">
+            <Button.ContextMenu>
+                <ContextMenu Style="{StaticResource MaterialDesignContextMenu}">
+                    <ContextMenu.Resources>
+                        <Style TargetType="MenuItem" BasedOn="{StaticResource MaterialDesignMenuItem}">
+                            <Setter Property="Foreground" Value="{DynamicResource Button.Static.Foreground}" />
+                        </Style>
+                    </ContextMenu.Resources>
+                    <MenuItem Header="基本参数" Command="{Binding NavigateToCommand}" CommandParameter="基本参数" IsEnabled="{Binding IsBasicSettingsButtonEnabled}" />
+                    <MenuItem Header="电枪测试" Command="{Binding NavigateToCommand}" CommandParameter="电枪测试" IsEnabled="{Binding IsGunTestMenuEnable}" Visibility="{Binding IsGunSetButtonVisible, Converter={StaticResource BooleanToVisibilityConverter}}" />
+                    <MenuItem Header="定位参数" Command="{Binding NavigateToSetParamCommand}" CommandParameter="False" IsEnabled="{Binding IsGuideLocationButtonEnabled}" />
+                    <MenuItem Header="标定" Command="{Binding NavigateToCommand}" CommandParameter="标定" IsEnabled="{Binding IsGuideCalibButtonEnabled}" />
+                    <MenuItem Header="示教" Command="{Binding NavigateToCommand}" CommandParameter="示教" IsEnabled="{Binding IsTechMenuEnable}" />
+                    <MenuItem Header="偏差参数" Command="{Binding NavigateToSetParamCommand}" CommandParameter="True" IsEnabled="{Binding IsGuideDeviationButtonEnabled}" />
+                    <Separator Style="{StaticResource MenuSeparator}" />
+                    <MenuItem Header="结束引导" Command="{Binding StopGuideModeCommand}" />
+                </ContextMenu>
+            </Button.ContextMenu>
+            <b:Interaction.Triggers>
+                <b:EventTrigger EventName="Click">
+                    <b:ChangePropertyAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=ContextMenu}" PropertyName="IsOpen" Value="True" />
+                    <b:ChangePropertyAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=Button}, Path=ContextMenu}" PropertyName="DataContext" Value="{Binding}" />
+                </b:EventTrigger>
+            </b:Interaction.Triggers>
+            <materialDesign:PackIcon Width="30" Height="30" Kind="EducationOutline" />
+            <Button.Effect>
+                <DropShadowEffect ShadowDepth="0" BlurRadius="10" Color="#888" />
+            </Button.Effect>
+        </Button>
+    </Grid>
+</Window>

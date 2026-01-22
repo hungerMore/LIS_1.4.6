@@ -1,0 +1,94 @@
+<Settings version="1.0.0.0">
+  <item key="CommInfoConfigList">
+    <ArrayOfCommInfoConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <CommInfoConfig>
+    <TagID>0</TagID>
+    <CommType>TcpServer</CommType>
+    <IP>127.0.01</IP>
+    <Port>3000</Port>
+    <IsHeartBeatOpen>false</IsHeartBeatOpen>
+    <HeartBeatAddress>127.0.0.1</HeartBeatAddress>
+    <CommDatas>
+      <CommDataConfig>
+        <TagID>0</TagID>
+        <CommDataType>CommString</CommDataType>
+        <CommDataIOType>Input</CommDataIOType>
+        <Length>0</Length>
+      </CommDataConfig>
+      <CommDataConfig>
+        <TagID>0</TagID>
+        <CommDataType>CommString</CommDataType>
+        <CommDataIOType>Output</CommDataIOType>
+        <Length>0</Length>
+      </CommDataConfig>
+    </CommDatas>
+    <CommTasks>
+      <CommTaskConfig>
+        <ID>0</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>0</CommDataTagID>
+        <CommDataIOType>Input</CommDataIOType>
+        <TaskName>输入工程名</TaskName>
+        <TargetValue xsi:type="xsd:string">#GCM$</TargetValue>
+      </CommTaskConfig>
+      <CommTaskConfig>
+        <ID>1</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>0</CommDataTagID>
+        <CommDataIOType>Input</CommDataIOType>
+        <TaskName>加载工程</TaskName>
+        <TargetValue xsi:type="xsd:string">#JZGC$</TargetValue>
+      </CommTaskConfig>
+      <CommTaskConfig>
+        <ID>2</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>0</CommDataTagID>
+        <CommDataIOType>Input</CommDataIOType>
+        <TaskName>触发流程</TaskName>
+        <TargetValue xsi:type="xsd:string">#TRG$</TargetValue>
+      </CommTaskConfig>
+      <CommTaskConfig>
+        <ID>3</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>0</CommDataTagID>
+        <CommDataIOType>Input</CommDataIOType>
+        <TaskName>电枪1拧紧OK</TaskName>
+        <TargetValue xsi:type="xsd:string">#OK$</TargetValue>
+      </CommTaskConfig>
+      <CommTaskConfig>
+        <ID>0</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>0</CommDataTagID>
+        <CommDataIOType>Output</CommDataIOType>
+        <TaskName>加载工程完成</TaskName>
+        <TargetValue xsi:type="xsd:string">#TYPE#</TargetValue>
+      </CommTaskConfig>
+      <CommTaskConfig>
+        <ID>1</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>0</CommDataTagID>
+        <CommDataIOType>Output</CommDataIOType>
+        <TaskName>触发流程完成</TaskName>
+        <TargetValue xsi:type="xsd:string">#TRG$</TargetValue>
+      </CommTaskConfig>
+      <CommTaskConfig>
+        <ID>2</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>0</CommDataTagID>
+        <CommDataIOType>Output</CommDataIOType>
+        <TaskName>电枪1到位信号</TaskName>
+        <TargetValue xsi:type="xsd:string">value?"#OK$":"#NG$"</TargetValue>
+      </CommTaskConfig>
+      <CommTaskConfig>
+        <ID>3</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>0</CommDataTagID>
+        <CommDataIOType>Output</CommDataIOType>
+        <TaskName>所有螺丝拧紧完成</TaskName>
+        <TargetValue xsi:type="xsd:string">#FIN$</TargetValue>
+      </CommTaskConfig>
+    </CommTasks>
+  </CommInfoConfig>
+</ArrayOfCommInfoConfig>
+  </item>
+</Settings>

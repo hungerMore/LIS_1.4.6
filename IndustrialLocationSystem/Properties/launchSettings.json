@@ -1,0 +1,8 @@
+{
+  "profiles": {
+    "IndustrialLocationSystem": {
+      "commandName": "Project",
+      "nativeDebugging": false
+    }
+  }
+}

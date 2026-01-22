@@ -1,0 +1,135 @@
+﻿<Window
+    x:Class="IndustrialLocationSystem.CommTargetValueCalDialogWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:local="clr-namespace:IndustrialLocationSystem"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    xmlns:converter="clr-namespace:IndustrialLocationSystem.UI.Converters"
+    Title="{DynamicResource CommTargetValueCalDialogWindow}"
+    Width="450"
+    Height="220"
+    ResizeMode="NoResize"
+    WindowStartupLocation="CenterScreen"
+    mc:Ignorable="d">
+    <Window.Resources>
+        <converter:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+        <Style TargetType="TextBox" />
+        <local:TupleConverter x:Key="TupleConverter" />
+    </Window.Resources>
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="100" />
+            <RowDefinition />
+        </Grid.RowDefinitions>
+        <Grid Grid.Row="0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="auto" />
+            </Grid.ColumnDefinitions>
+            <TextBox
+                x:Name="codeTextBox"
+                Margin="10"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Stretch"
+                AcceptsReturn="True"
+                Text="{Binding Expression}"
+                TextWrapping="Wrap"
+                VerticalScrollBarVisibility="Auto" />
+            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                <!--<Button
+                    Margin="10"
+                    d:Content="校验"
+                    Command="{Binding CheckExpressionCommand}"
+                    Content="{DynamicResource CommDialog_check}" />-->
+                <Button
+                    Margin="10"
+                    d:Content="确认"
+                    Command="{Binding ConfirmCommand}"
+                    CommandParameter="{Binding RelativeSource={RelativeSource AncestorType={x:Type Window}}}"
+                    Content="{DynamicResource CommDialog_confirm}" />
+            </StackPanel>
+
+        </Grid>
+        <TabControl Grid.Row="1">
+            <!--<TabItem d:Header="常用代码片段" Header="{DynamicResource CommDialog_codeInsert}">
+                <Grid>
+                    <WrapPanel Visibility="{Binding TcpButtonVisbility,Converter={StaticResource BooleanToVisibilityConverter}}">
+                        <Button
+                            Margin="10,10,0,0"
+                            Command="{Binding CodeInsertCommand}"
+                            Content="Convert.ToBoolean()">
+                            <Button.CommandParameter>
+                                <MultiBinding Converter="{StaticResource TupleConverter}">
+                                    <Binding ElementName="codeTextBox" />
+                                    <Binding Path="Content" RelativeSource="{RelativeSource Self}" />
+                                </MultiBinding>
+                            </Button.CommandParameter>
+                        </Button>
+                        <Button
+                            Margin="10,10,0,0"
+                            Command="{Binding CodeInsertCommand}"
+                            Content="value.ToString()">
+                            <Button.CommandParameter>
+                                <MultiBinding Converter="{StaticResource TupleConverter}">
+                                    <Binding ElementName="codeTextBox" />
+                                    <Binding Path="Content" RelativeSource="{RelativeSource Self}" />
+                                </MultiBinding>
+                            </Button.CommandParameter>
+                        </Button>
+                        <Button
+                            Margin="10,10,0,0"
+                            Command="{Binding CodeInsertCommand}"
+                            Content="value">
+                            <Button.CommandParameter>
+                                <MultiBinding Converter="{StaticResource TupleConverter}">
+                                    <Binding ElementName="codeTextBox" />
+                                    <Binding Path="Content" RelativeSource="{RelativeSource Self}" />
+                                </MultiBinding>
+                            </Button.CommandParameter>
+                        </Button>
+                        <Button
+                            Margin="10,10,0,0"
+                            Command="{Binding CodeInsertCommand}"
+                            Content="?&quot;&quot;:&quot;&quot;">
+                            <Button.CommandParameter>
+                                <MultiBinding Converter="{StaticResource TupleConverter}">
+                                    <Binding ElementName="codeTextBox" />
+                                    <Binding Path="Content" RelativeSource="{RelativeSource Self}" />
+                                </MultiBinding>
+                            </Button.CommandParameter>
+                        </Button>
+                    </WrapPanel>
+                    <WrapPanel Visibility="{Binding S7ButtonVisbility,Converter={StaticResource BooleanToVisibilityConverter}}" d:Visibility="Collapsed">
+                        <Button
+                            Margin="10,10,0,0"
+                            Command="{Binding CodeInsertCommand}"
+                            Content="True">
+                            <Button.CommandParameter>
+                                <MultiBinding Converter="{StaticResource TupleConverter}">
+                                    <Binding ElementName="codeTextBox" />
+                                    <Binding Path="Content" RelativeSource="{RelativeSource Self}" />
+                                </MultiBinding>
+                            </Button.CommandParameter>
+                        </Button>
+                        <Button
+                            Margin="10,10,0,0"
+                            Command="{Binding CodeInsertCommand}"
+                            Content="False">
+                            <Button.CommandParameter>
+                                <MultiBinding Converter="{StaticResource TupleConverter}">
+                                    <Binding ElementName="codeTextBox" />
+                                    <Binding Path="Content" RelativeSource="{RelativeSource Self}" />
+                                </MultiBinding>
+                            </Button.CommandParameter>
+                        </Button>
+                    </WrapPanel>
+                </Grid>
+
+            </TabItem>-->
+            <TabItem d:Header="代码片段示例" Header="{DynamicResource CommDialog_codeExample}">
+                <TextBlock Text="{Binding ExampleExpression}" TextWrapping="Wrap"/>
+            </TabItem>
+        </TabControl>
+    </Grid>
+</Window>

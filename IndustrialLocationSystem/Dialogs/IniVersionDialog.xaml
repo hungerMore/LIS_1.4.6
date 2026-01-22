@@ -1,0 +1,54 @@
+﻿<Window x:Class="IndustrialLocationSystem.Dialogs.IniVersionDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IndustrialLocationSystem.Dialogs"
+        mc:Ignorable="d"
+        Title="提示" 
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize"
+        ShowInTaskbar="False"
+        WindowStartupLocation="CenterScreen"
+        WindowStyle="None" 
+        Height="150"
+        Closing="Window_Closing">
+    <Viewbox>
+        <Grid>
+            <Border Margin="10" Background="White">
+
+                <Grid Margin="10">
+                    <TextBlock x:Name="TB_Context" Margin="0 10 0 40" HorizontalAlignment="Center" VerticalAlignment="Center" FontSize="10" Foreground="Gray"/>
+
+                    <WrapPanel Orientation="Horizontal" Margin="0 40 0 0" HorizontalAlignment="Center">
+
+                        <Button VerticalAlignment="Bottom" Height="15" Width="50" Content="自动修复" Click="Yes_Button_Click" Cursor="Hand">
+                            <Button.Template>
+                                <ControlTemplate TargetType="{x:Type Button}">
+                                    <Border Name="Border" Background="Gray" >
+                                        <TextBlock Text="{TemplateBinding Content}" FontSize="10" Foreground="White" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        </TextBlock>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                        <Button Margin="30 0 0 0" BorderBrush="Black" BorderThickness="1" VerticalAlignment="Bottom" Height="15" Width="50" Content="退出程序" Click="No_Button_Click" Cursor="Hand" >
+                            <Button.Template>
+                                <ControlTemplate TargetType="{x:Type Button}">
+                                    <Border Name="Border" Background="White" BorderBrush="#cccccc" BorderThickness="1">
+                                        <TextBlock  Text="{TemplateBinding Content}" FontSize="10" Foreground="Gray" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        </TextBlock>
+                                    </Border>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                    </WrapPanel>
+
+                </Grid>
+            </Border>
+        </Grid>
+    </Viewbox>
+</Window>

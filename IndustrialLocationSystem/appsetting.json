@@ -1,0 +1,151 @@
+﻿{
+  //定位识别使用的模板索引
+  "CalibParamIndex": 0,
+  "CalibParamTemplate": [
+    {
+      "Name": "定位模板-1",
+      "CalibParam": {
+        //最小轮廓阈值
+        "ThreshValue_H_MIN": 150,
+        //轮廓阈值系数
+        "ThreshValue_H": 0.8,
+        //低阈值
+        "ThreshValue_L": 80,
+        //圆度
+        "Round": 0.5,
+        //轮廓面积
+        "Area": 9,
+        //拟合误差
+        "Radius": 7.0,
+        //灰度差值
+        "Delta": 50,
+        //查询范围
+        "Value": 1,
+        "Find": 2,
+        "CornerYDis": 2.0,
+        "FilterFarthest3DPointDis": 150,
+        "FilterClosest3DPointDis": 35,
+        "Cluster3DPointDis": 110,
+        "ThetaMin": 85,
+        "ThetaMax": 95,
+        "Filter3DCulsterDis": 3.0
+      }
+    },
+    {
+      "Name": "定位模板-2",
+      "CalibParam": {
+        "ThreshValue_H_MIN": 150,
+        "ThreshValue_H": 0.8,
+        "ThreshValue_L": 80,
+        "Round": 0.5,
+        "Area": 9,
+        "Radius": 7.0,
+        "Delta": 50,
+        "Value": 1,
+        "Find": 3,
+        "CornerYDis": 2.0,
+        "FilterFarthest3DPointDis": 150,
+        "FilterClosest3DPointDis": 35,
+        "Cluster3DPointDis": 110,
+        "ThetaMin": 85,
+        "ThetaMax": 95,
+        "Filter3DCulsterDis": 3.0
+      }
+    }
+  ],
+  //来料偏差使用的模板索引
+  "DeviationParamIndex": 0,
+  "DeviationParamTemplate": [
+    {
+      "Name": "来料模板-1",
+      "Deviation": {
+        //来料偏差开关
+        "IsDeviation": true,
+        //降采样系数
+        "DeviationSet": 10,
+        //异常过滤点数
+        "RemoveNum": 30,
+        //点云匹配方式 基于特征,基于主轴,基于包围盒2,做粗匹配
+        "FirstMethod": 2,
+        //ICP点对距离1
+        "ICPDistFirst": 5,
+        //ICP点对距离2
+        "ICPDistSecond": 5,
+        //ICP匹配评估方式  点对点,点对面
+        "ICPEstimation": 1,
+        //ICP匹配健壮分数
+        "ICPFitness": 1E-08,
+        //ICP匹配RMSE分数
+        "ICPRmse": 1E-08,
+        //ICP匹配最大迭代次数
+        "ICPMaxIter": 200,
+        //ICP匹配次数 1次 2次
+        "ICPNumber": 2,
+        //是否打开点云
+        "IsPointCloud": false,
+        //最大高度
+        "MaxHeight": 2.55,
+        //最小高度
+        "MinHeight": 2.2,
+        //检测模式  静态_点云,静态_彩色图,动态_彩色图,动态_标记板
+        "DeviationMode": 0,
+        //相机编号
+        "DeviationCamID": 0,
+        //查看结果类型
+        "IsDownSampleShow": false,
+        //点云聚类
+        "IsCluster": false,
+        //邻域距离
+        "Epsilon": 20,
+        //最小点数
+        "Minpts": 50,
+        "IsEpsilonEnable": false,
+        "IsMinptEnable": false,
+        "IsModeEnable": true,
+        "IsNormalEnable": true
+      }
+    },
+    {
+      "Name": "来料模板-2",
+      "Deviation": {
+        "IsDeviation": true,
+        "DeviationSet": 10,
+        "RemoveNum": 30,
+        "FirstMethod": 2,
+        "ICPDistFirst": 5,
+        "ICPDistSecond": 5,
+        "ICPEstimation": 1,
+        "ICPFitness": 1E-08,
+        "ICPRmse": 1E-08,
+        "ICPMaxIter": 200,
+        "ICPNumber": 2,
+        "IsPointCloud": false,
+        "MaxHeight": 2.55,
+        "MinHeight": 2.2,
+        "DeviationMode": 0,
+        "DeviationCamID": 0,
+        "IsDownSampleShow": false,
+        "IsCluster": false,
+        "Epsilon": 20,
+        "Minpts": 50,
+        "IsEpsilonEnable": false,
+        "IsMinptEnable": false,
+        "IsModeEnable": true,
+        "IsNormalEnable": true
+      }
+    }
+  ],
+  //数据库配置
+  "DbConfig": {
+    //驱动
+    "Provider": "Sqlite"
+  },
+  "LogName": "",
+  "Password": "",
+  "Param": {
+    "ProcessSwitch": "False",
+    "Mode": "手动方式",
+    "CommTemplateSwitch": "False",
+    "ScriptInputSwitch": "False"
+  }
+}

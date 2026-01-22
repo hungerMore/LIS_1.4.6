@@ -1,0 +1,71 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                   >
+    <SolidColorBrush x:Key="PrimaryHueLightBrush" Color="#FF6D6D6D"  />
+    <SolidColorBrush x:Key="PrimaryHueDarkBrush" Color="#FF1B1B1B"  />
+    <SolidColorBrush x:Key="SecondaryHueMidBrush" Color="#FFE64A19"  />
+    <SolidColorBrush x:Key="SecondaryHueLightBrush" Color="#FFFF7D47"  />
+    <SolidColorBrush x:Key="SecondaryHueDarkBrush" Color="#FFAC0800"  />
+
+    <SolidColorBrush x:Key="PrimaryHueMidForegroundBrush" Color="#eeeeee"  />
+
+    <SolidColorBrush x:Key="PrimaryHueLightForegroundBrush" Color="#ffffff"  />
+    <SolidColorBrush x:Key="PrimaryHueDarkForegroundBrush" Color="#ffffff"  />
+    <SolidColorBrush x:Key="SecondaryHueMidForegroundBrush" Color="#eeeeee"  />
+    <SolidColorBrush x:Key="SecondaryHueDarkForegroundBrush" Color="#eeeeee"  />
+    <SolidColorBrush x:Key="MaterialDesignToolForeground" Color="#eeeeee"  />
+    <SolidColorBrush x:Key="MaterialDesignDivider" Color="#1F000000"  />
+    <SolidColorBrush x:Key="MaterialDesignShadow" Color="#AA000000"  />
+    <SolidColorBrush x:Key="Button.Static.Background" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="Button.Disabled.Background" Color="#FFF4F4F4" />
+    <SolidColorBrush x:Key="Button.Disabled.Border" Color="#FFADB2B5" />
+    <SolidColorBrush x:Key="Button.Disabled.Foreground" Color="#FF838383" />
+
+    <SolidColorBrush x:Key="MaterialDesign.Brush.Background" Color="#2e2e2e"/>
+
+    <SolidColorBrush x:Key="MaterialDesignPaper" Color="#FF303030" />
+    <SolidColorBrush x:Key="MaterialDesignDarkPaper" Color="#FF303030" />
+
+
+    <SolidColorBrush x:Key="MaterialDesignToolBackground" Color="#FFFAFAFA" />
+
+    <SolidColorBrush x:Key="Button.Static.Border" Color="#FF959595" />
+    <SolidColorBrush x:Key="Button.Static.StateBorder" Color="#FF959595" />
+    <SolidColorBrush x:Key="PrimaryHueMidBrush" Color="#FF303030"  />
+    <SolidColorBrush x:Key="Button.Static.Foreground" Color="#ffffff" />
+
+    <SolidColorBrush x:Key="SecondaryHueLightForegroundBrush" Color="#FF424242"  />
+
+    <SolidColorBrush x:Key="MaterialDesignSelection" Color="#757575" />
+    <SolidColorBrush x:Key="MaterialDesignTextBoxBorder" Color="#89FFFFFF" />
+    <SolidColorBrush x:Key="MaterialDesignColumnHeader" Color="#BCFFFFFF" />
+    <SolidColorBrush x:Key="MaterialDesignBody" Color="#DDFFFFFF" />
+
+
+    
+    <!--comboboxes-->
+    <SolidColorBrush x:Key="MaterialDesignTextAreaInactiveBorder" Color="#29FFFFFF"  />
+    <SolidColorBrush x:Key="MaterialDesignLightBackground" Color="#FFFAFAFA" />
+    <SolidColorBrush x:Key="MaterialDesignLightForeground" Color="#FFFAFAFA" />
+    <SolidColorBrush x:Key="ControlTextBrushKey" Color="#DDFFFFFF" />
+    <SolidColorBrush x:Key="MaterialDesignCheckBoxDisabled" Color="#FF647076" />
+    <SolidColorBrush x:Key="MaterialDesignValidationErrorBrush" Color="#CF6679" />
+    <SolidColorBrush x:Key="MaterialDesignDarkBackground" Color="#DDFFFFFF" />
+    <SolidColorBrush x:Key="MaterialDesignDarkForeground" Color="#DDFFFFFF" />
+    <SolidColorBrush x:Key="MaterialDesignTextFieldBoxBackground" Color="#1AFFFFFF" />
+    <SolidColorBrush x:Key="MaterialDesignTextFieldBoxHoverBackground" Color="#1FFFFFFF" />
+    <SolidColorBrush x:Key="MaterialDesignTextAreaBorder" Color="#DDFFFFFF" />
+    <SolidColorBrush x:Key="LoadProjectWindowComboBoxBorder" Color="#89000000" />
+
+    <!--Card-->
+    <SolidColorBrush x:Key="MaterialDesignCardBackground" Color="#FF424242"/>
+
+    <!--GunStateBackground-->
+    <SolidColorBrush x:Key="GunControlWaitStateBackground" Color="#e1f5fe" />
+    <SolidColorBrush x:Key="ButtonMoveOnForceground" Color="#66303030"/>
+
+    <SolidColorBrush x:Key="PlaylistPlus.Foreground" Color="Green" />
+    <SolidColorBrush x:Key="PlaylistMinus.Foreground" Color="Red" />
+
+
+</ResourceDictionary>

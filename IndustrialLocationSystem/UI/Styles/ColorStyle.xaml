@@ -1,0 +1,31 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    
+    <SolidColorBrush x:Key="PrimaryHueMidBrush" Color="#FF673AB7"  />
+
+    <SolidColorBrush x:Key="PrimaryHueMidForegroundBrush" Color="#eeeeee"  />
+    <SolidColorBrush x:Key="PrimaryHueLightBrush" Color="#FF9A67EA"  />
+    <SolidColorBrush x:Key="PrimaryHueLightForegroundBrush" Color="#ffffff"  />
+    <SolidColorBrush x:Key="PrimaryHueDarkBrush" Color="#FF320B86"  />
+    <SolidColorBrush x:Key="PrimaryHueDarkForegroundBrush" Color="#ffffff"  />
+    <SolidColorBrush x:Key="SecondaryHueMidBrush" Color="#789800"  />
+    <SolidColorBrush x:Key="SecondaryHueMidForegroundBrush" Color="#eeeeee"  />
+    <SolidColorBrush x:Key="SecondaryHueDarkBrush" Color="#FF0e5600"  />
+    <SolidColorBrush x:Key="SecondaryHueLightBrush" Color="#408400"  />
+    <SolidColorBrush x:Key="SecondaryHueLightForegroundBrush" Color="#eeeeee"  />
+    <SolidColorBrush x:Key="SecondaryHueDarkForegroundBrush" Color="#eeeeee"  />
+    <SolidColorBrush x:Key="MaterialDesignToolForeground" Color="#eeeeee"  />
+    <SolidColorBrush x:Key="MaterialDesignDivider" Color="#1F000000"  />    
+    <SolidColorBrush x:Key="MaterialDesignShadow" Color="#AA000000"  />
+    <SolidColorBrush x:Key="Button.Static.Background" Color="#FFFFFFFF" />
+    <SolidColorBrush x:Key="Button.Static.Border" Color="#FFD0D0D0" />
+    <SolidColorBrush x:Key="Button.Static.Foreground" Color="#FF3d3d3d" />
+    <SolidColorBrush x:Key="Button.Disabled.Background" Color="#FFF4F4F4" />
+    <SolidColorBrush x:Key="Button.Disabled.Border" Color="#FFADB2B5" />
+    <SolidColorBrush x:Key="Button.Disabled.Foreground" Color="#FF838383" /> 
+    
+    <SolidColorBrush x:Key="MaterialDesignPaper" Color="#FFFAFAFA" />
+    <SolidColorBrush x:Key="MaterialDesignDarkPaper" Color="#FF303030" />
+
+</ResourceDictionary>

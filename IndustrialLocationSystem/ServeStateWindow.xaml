@@ -1,0 +1,196 @@
+﻿<Window x:Class="IndustrialLocationSystem.ServeStateWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IndustrialLocationSystem"
+        mc:Ignorable="d"
+        xmlns:param="clr-namespace:ParamLib;assembly=ParamLib"
+        Title="{DynamicResource menu_server_status}" Height="450" Width="800" Closing="Window_Closing">
+
+    <Window.Resources>
+        <Style  TargetType="GridViewColumnHeader">
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="TextBlock.FontWeight" Value="Medium" />
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="Padding" Value="2" />
+            <Setter Property="Foreground" Value="#BC000000" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GridViewColumnHeader">
+                        <DockPanel>
+                            <Border x:Name="HeaderBorder"
+               Padding="{TemplateBinding Padding}"
+               BorderThickness="{TemplateBinding BorderThickness}">
+                                <ContentPresenter x:Name="HeaderContent"
+                             Margin="{TemplateBinding Padding}"
+                             HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                             VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                             RecognizesAccessKey="True"
+                             SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                        </DockPanel>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="Role" Value="Floating">
+                    <Setter Property="Opacity" Value="0.7" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="GridViewColumnHeader">
+                                <DockPanel Name="PART_FloatingHeaderCanvas">
+                                    <Border BorderBrush="{DynamicResource PrimaryHueMidBrush}" BorderThickness="1" />
+                                </DockPanel>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+                <Trigger Property="Role" Value="Padding">
+                    <Setter Property="Opacity" Value="0.7" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="GridViewColumnHeader">
+                                <Canvas Name="PART_FloatingHeaderCanvas" />
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="2*"/>
+            <ColumnDefinition Width="250"/>
+        </Grid.ColumnDefinitions>
+
+        <GroupBox Grid.ColumnSpan="2" Header="{DynamicResource comm_DataShow}">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="2*"/>
+                    <ColumnDefinition Width="2*"/>
+                </Grid.ColumnDefinitions>
+                <StackPanel Grid.Column="0" Orientation="Vertical" >
+                    <DataGrid Name="dataGrid1"  AutoGenerateColumns="false"  Margin="10,10,10,0" ItemsSource="{Binding CommReceivelists }" IsReadOnly="True" >
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{DynamicResource comm_id}" Binding="{Binding Id}" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="{DynamicResource comm_dataAdress}" Binding="{Binding Address}" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="{DynamicResource comm_value}" Binding="{Binding Value}" IsReadOnly="True"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Orientation="Vertical" >
+                    <DataGrid Name="dataGrid2"  AutoGenerateColumns="false"  Margin="10,10,10,0"  ItemsSource="{Binding CommSendLists}" IsReadOnly="True">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="{DynamicResource comm_id}" Binding="{Binding Id}" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="{DynamicResource comm_dataAdress}" Binding="{Binding Address}" IsReadOnly="True"/>
+                            <DataGridTextColumn Header="{DynamicResource comm_value}" Binding="{Binding Value}" IsReadOnly="True"/>
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </StackPanel>
+            </Grid>
+            
+        </GroupBox>
+        
+        <GroupBox Grid.Column="2" Header="{DynamicResource comm_state}">
+            <ListView  Margin="10" x:Name="commState_ListView" Width="200" ItemsSource="{Binding CommCollection}" VirtualizingPanel.IsVirtualizing="True"  
+                     ScrollViewer.HorizontalScrollBarVisibility="Disabled"  ScrollViewer.VerticalScrollBarVisibility="Auto" >
+                <ListView.View>
+                    <GridView>
+                        <GridViewColumn  Width="100">
+                            <GridViewColumn.Header>
+                                <StackPanel HorizontalAlignment="Center">
+                                    <TextBlock Text="{DynamicResource comm_id}" TextAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold"/>
+                                </StackPanel>
+                            </GridViewColumn.Header>
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel VerticalAlignment="Bottom">
+                                        <TextBlock HorizontalAlignment="Center" Foreground="Black" VerticalAlignment="Bottom" Width="100" FontWeight="Thin" TextAlignment="Center" Text="{Binding Key.ID}" IsEnabled="{Binding NameModify}"/>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+
+                        </GridViewColumn>
+                        <GridViewColumn   Width="100">
+                            <GridViewColumn.Header>
+                                <StackPanel HorizontalAlignment="Stretch" Width="100">
+                                    <TextBlock Text="{DynamicResource comm_connectState}" TextAlignment="Center" HorizontalAlignment="Center" FontWeight="Bold"/>
+                                </StackPanel>
+                            </GridViewColumn.Header>
+                            <GridViewColumn.CellTemplate>
+                                <DataTemplate>
+                                    <StackPanel HorizontalAlignment="Stretch" VerticalAlignment="Center" Width="100">
+                                        <Rectangle Height="25" StrokeThickness="0" Width="20"  HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <Rectangle.Style>
+                                                <Style TargetType="Rectangle">
+                                                    <Setter Property="Fill" Value="White"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding Value.IsConnected}" Value="True">
+                                                            <Setter Property="Fill" Value="Green"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding Value.IsConnected}" Value="False">
+                                                            <Setter Property="Fill" Value="Red"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </Rectangle.Style>
+                                        </Rectangle>
+                                    </StackPanel>
+                                </DataTemplate>
+                            </GridViewColumn.CellTemplate>
+                        </GridViewColumn>
+                    </GridView>
+                </ListView.View>
+            </ListView>
+        </GroupBox>
+    </Grid>
+
+    <!--<Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition/>
+            <RowDefinition Height="6*"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal">           
+
+            <DataGrid Name="dataGrid1"  AutoGenerateColumns="True" Height="207" VerticalAlignment="Top" Margin="10,10,10,0"/>
+            <Button x:Name="btn1"  Content="读取" HorizontalAlignment="Left" Margin="288,368,0,0" VerticalAlignment="Top" Click="btn1_Click" RenderTransformOrigin="-0.951,0.622" Height="43" Width="70"/>
+            <Button x:Name="btn2" Content="写入" HorizontalAlignment="Left" Margin="494,368,0,0" VerticalAlignment="Top" Click="btn2_Click" RenderTransformOrigin="-0.8,0.612" Height="43" Width="83"/>             
+        </StackPanel>
+
+        <GroupBox  Grid.Row="1" Margin="5" Grid.ColumnSpan="4">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="4*"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <GroupBox Grid.Row="0" Grid.Column="0" Header="From PLC" Background="LightBlue">
+                    <DataGrid x:Name="gd1">
+                        <DataGrid.ColumnHeaderStyle>
+                            <Style TargetType="DataGridColumnHeader">
+                                <Setter Property="HorizontalAlignment" Value="Center"/>
+                                <Setter Property="Background" Value="Transparent"/>
+                                <Setter Property="Foreground" Value="Black"/>
+                                <Setter Property="FontSize" Value="18"/>
+                            </Style>
+                        </DataGrid.ColumnHeaderStyle>
+
+                        <DataGridTextColumn Header="DB" Binding="{Binding DB_Name}"/>
+                        <DataGridTextColumn Header="Value" Binding="{Binding DB_Value}"/>
+
+                        <DataGrid.Columns/>
+
+                    </DataGrid>-->
+
+</Window>

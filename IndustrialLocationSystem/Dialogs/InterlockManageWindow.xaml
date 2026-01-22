@@ -1,0 +1,93 @@
+﻿<Window x:Class="IndustrialLocationSystem.Dialogs.InterlockManageWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IndustrialLocationSystem.Dialogs"
+        xmlns:utils="clr-namespace:IndustrialLocationSystem.Utils"
+        xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        Title="互锁设置"
+        Width="700"
+        Height="600"
+        md:ThemeAssist.Theme="Light"
+        d:DataContext="{d:DesignInstance Type=local:InterlockManageViewModel}"
+        ResizeMode="NoResize"
+        mc:Ignorable="d">
+    <Window.Resources>
+        <utils:BindingProxy x:Key="Root" Data="{Binding}" />
+    </Window.Resources>
+    <DockPanel>
+        <StackPanel Margin="0,10"
+                    HorizontalAlignment="Center"
+                    Orientation="Horizontal"
+                    DockPanel.Dock="Bottom">
+            <!--<TextBlock VerticalAlignment="Center" Text="启用互锁功能：" />-->
+            <!--<CheckBox VerticalContentAlignment="Center" IsChecked="{Binding IsActive}" Style="{StaticResource MaterialDesignSwitchToggleButton}" />-->
+            <Button Margin="0,0,10,0"
+                    Content="保存"
+                    Style="{StaticResource MaterialDesignFlatButton}"
+                    Command="{Binding SaveCommand}" />
+            <Button Content="取消" Style="{StaticResource MaterialDesignFlatButton}">
+                <i:Interaction.Triggers>
+                    <i:EventTrigger EventName="Click">
+                        <i:CallMethodAction TargetObject="{Binding RelativeSource={RelativeSource AncestorType=Window}}" MethodName="Close" />
+                    </i:EventTrigger>
+                </i:Interaction.Triggers>
+            </Button>
+        </StackPanel>
+        <ScrollViewer HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Visible">
+            <StackPanel>
+                <ItemsControl Margin="10" d:ItemsSource="{d:SampleData ItemCount=3}" ItemsSource="{Binding Rules}">
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate DataType="local:Rule">
+                            <GroupBox Margin="5"
+                                      Padding="10"
+                                      Style="{StaticResource MaterialDesignCardGroupBox}"
+                                      HeaderStringFormat="同步组 {0}"
+                                      Header="{Binding Index}">
+                                <DockPanel>
+                                    <StackPanel DockPanel.Dock="Right">
+                                        <Button Command="{Binding Source={StaticResource Root}, Path=Data.RemoveRuleCommand}" CommandParameter="{Binding}" Style="{StaticResource MaterialDesignRaisedAccentButton}">
+                                            <md:PackIcon Kind="Remove" />
+                                        </Button>
+                                        <Button Margin="0,5,0,0" Command="{Binding AddItemCommand}" Style="{StaticResource MaterialDesignRaisedLightButton}">
+                                            <md:PackIcon Kind="Add" />
+                                        </Button>
+                                    </StackPanel>
+                                    <ItemsControl Margin="0,-5" d:ItemsSource="{d:SampleData ItemCount=2}" ItemsSource="{Binding Group}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate DataType="local:RuleItem">
+                                                <StackPanel Margin="0,5" Orientation="Horizontal">
+                                                    <TextBlock Width="50" VerticalAlignment="Center" Text="电枪 ID：" />
+                                                    <ComboBox SelectedValue="{Binding GunID}"
+                                                              SelectedValuePath="Id"
+                                                              ItemsSource="{Binding Source={StaticResource Root}, Path=Data.Guns}"
+                                                              DisplayMemberPath="Id" />
+                                                    <TextBlock Width="100"
+                                                               Margin="20,0,0,0"
+                                                               VerticalAlignment="Center"
+                                                               Text="螺丝 ID：" />
+                                                    <ComboBox SelectedItem="{Binding TeachWorkID}" ItemsSource="{Binding GunID, Converter={x:Static local:InterlockManageViewModel.GunToWorkIDsConverter}}" />
+                                                    <Button Width="24"
+                                                            Height="24"
+                                                            Margin="10,0,0,0"
+                                                            Command="{Binding RelativeSource={RelativeSource AncestorType=ItemsControl}, Path=DataContext.RemoveItemCommand}"
+                                                            CommandParameter="{Binding}"
+                                                            Style="{StaticResource MaterialDesignFloatingActionMiniLightButton}">
+                                                        <md:PackIcon Kind="Remove" />
+                                                    </Button>
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </DockPanel>
+                            </GroupBox>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+                <Button HorizontalAlignment="Center" Content="新增同步组" Command="{Binding AddRuleCommand}" />
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

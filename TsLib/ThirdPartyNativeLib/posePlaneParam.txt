@@ -1,0 +1,7 @@
+cornerYDis=2.0
+filterFarthest3DPointDis=150
+filterClosest3DPointDis = 35
+cluster3DPointDis=110
+thetaMin = 85
+thetaMax=95
+filter3DCulsterDis=3.0

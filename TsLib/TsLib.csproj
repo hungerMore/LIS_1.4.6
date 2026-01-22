@@ -1,0 +1,85 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="GunComm.cs" />
+    <Compile Remove="LogHelper.cs" />
+    <Compile Remove="Param.cs" />
+    <Compile Remove="ProcessControl\Setting\TaskSettings.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="Kitware.mummy.Runtime.dll" />
+    <None Remove="Kitware.VTK.dll" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <PackageReference Include="DynamicExpresso.Core" Version="2.16.1" />
+    <PackageReference Include="Microsoft.CodeAnalysis.Common" Version="3.6.0" />
+    <PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="3.6.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="8.0.3" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <PackageReference Include="NPOI" Version="2.7.0" />
+    <PackageReference Include="SqlSugarCore" Version="5.1.4.145" />
+    <PackageReference Include="System.Data.OleDb" Version="6.0.0" />
+    <PackageReference Include="System.Data.SqlClient" Version="4.8.6" />
+    <PackageReference Include="System.IO.Ports" Version="6.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\GunLib\GunLib.csproj" />
+    <ProjectReference Include="..\HslCommunicationDLL\HslCommunicationDLL.csproj" />
+    <ProjectReference Include="..\Log\Log.csproj" />
+    <ProjectReference Include="..\OmronFins\OmronFins.csproj" />
+    <ProjectReference Include="..\ParamLib\ParamLib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="EasyModbus">
+      <HintPath>ThirdPartyLib\EasyModbus.dll</HintPath>
+    </Reference>
+    <Reference Include="Emgu.CV.UI">
+      <HintPath>ThirdPartyLib\Emgu.CV.UI.dll</HintPath>
+    </Reference>
+    <Reference Include="Emgu.CV.World">
+      <HintPath>ThirdPartyLib\Emgu.CV.World.dll</HintPath>
+    </Reference>
+    <Reference Include="HslCommunication">
+      <HintPath>ThirdPartyLib\HslCommunication.dll</HintPath>
+    </Reference>
+    <Reference Include="John">
+      <HintPath>ThirdPartyLib\John.dll</HintPath>
+    </Reference>
+    <Reference Include="Kitware.mummy.Runtime">
+      <HintPath>Kitware.mummy.Runtime.dll</HintPath>
+    </Reference>
+    <Reference Include="Kitware.VTK">
+      <HintPath>Kitware.VTK.dll</HintPath>
+    </Reference>
+    <Reference Include="PercipioLicense">
+      <HintPath>ThirdPartyLib\PercipioLicense.dll</HintPath>
+    </Reference>
+    <Reference Include="SocketHelper">
+      <HintPath>ThirdPartyLib\SocketHelper.dll</HintPath>
+    </Reference>
+    <Reference Include="XmlConfig">
+      <HintPath>ThirdPartyLib\XmlConfig.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="ThirdPartyNativeLib\PLCHQHC.ini">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>

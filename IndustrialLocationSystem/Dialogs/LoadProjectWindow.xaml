@@ -1,0 +1,22 @@
+﻿<Window x:Class="IndustrialLocationSystem.LoadProjectWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IndustrialLocationSystem"
+        mc:Ignorable="d"
+        Title="切换工程" Height="280" Width="400" WindowStartupLocation="CenterOwner" ResizeMode="NoResize" >
+    <Grid>
+        <StackPanel VerticalAlignment="Center">
+            <WrapPanel HorizontalAlignment="Center" VerticalAlignment="Center" >
+                <Label  Content="工程名称:"  Width="100" HorizontalContentAlignment="Center"/>
+                <ComboBox x:Name="ComboBox_ProjectList" Style="{StaticResource LoadProjectComboBox}" Width="130"  Foreground="#FF424242" Background="White">
+
+                </ComboBox>
+            </WrapPanel>
+            <WrapPanel HorizontalAlignment="Center" VerticalAlignment="Center" Margin="0 50 0 0">
+                <Button x:Name="Button_LoadProject" Margin="0 5 0 0 " Content="切换" Width="100" Click="Button_LoadProject_Click"/>
+            </WrapPanel>
+        </StackPanel>
+    </Grid>
+</Window>

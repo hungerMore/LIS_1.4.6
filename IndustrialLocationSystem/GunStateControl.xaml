@@ -1,0 +1,55 @@
+﻿<UserControl x:Class="IndustrialLocationSystem.GunStateControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:IndustrialLocationSystem" xmlns:model="clr-namespace:IndustrialLocationSystem.Model"
+             xmlns:converter ="clr-namespace:IndustrialLocationSystem.UI.Converters"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <UserControl.Resources>
+        <model:GunStateBorderBrushMultConverter x:Key="GunStateBorderBrushMultConverter" />
+        <model:GunStateBorderBrushConverter x:Key="GunStateBorderBrushConverter" />
+        <model:GunStateBorderBrushConverter2 x:Key="GunStateBorderBrushConverter2" />
+        <model:GunStateForegroundConverter x:Key="GunStateForegroundConverter" />
+
+        <model:HalfParamConverter x:Key="HalfParamConverter" />
+        <converter:BooleanToVisibilityConverter x:Key="BooleanToVisibilityConverter"/>
+    </UserControl.Resources>
+    <StackPanel Orientation="Horizontal" Margin="3"  Height="75"  >
+        <Border Margin="2"  VerticalAlignment="Top" HorizontalAlignment="Left"  Width="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:PictureControl}},Path=ActualWidth,Converter={StaticResource HalfParamConverter}}" 
+                Background="{Binding GunState,Converter={StaticResource GunStateBorderBrushConverter}}" BorderBrush="{Binding GunState,Converter={StaticResource GunStateBorderBrushConverter}}" BorderThickness="0" CornerRadius="8" Visibility="{Binding GunStateIsVisable,Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel HorizontalAlignment="Center" Margin="6">
+                <TextBlock FontWeight="Bold" FontSize="22"  Foreground="{Binding GunState,Converter={StaticResource GunStateForegroundConverter}}" Text="{Binding GunName}"></TextBlock>
+                <TextBlock x:Name="NMTxt" FontWeight="Bold" FontSize="26"   Foreground="{Binding GunState,Converter={StaticResource GunStateForegroundConverter}}"  TextAlignment="Center" Text="{Binding GunState}"></TextBlock>
+            </StackPanel>
+        </Border>
+        <Border x:Name="NMContent_Border" Margin="2"  VerticalAlignment="Top" HorizontalAlignment="Left"  Width="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:PictureControl}},Path=ActualWidth,Converter={StaticResource HalfParamConverter}}" 
+                Background="{Binding GunState,Converter={StaticResource GunStateBorderBrushConverter},ConverterParameter=true}" BorderBrush="{Binding GunState,Converter={StaticResource GunStateBorderBrushConverter},ConverterParameter=true}" BorderThickness="0" CornerRadius="8" Visibility="{Binding NMContentIsVisable,Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel HorizontalAlignment="Center" Margin="6">
+                <TextBlock FontWeight="Bold" FontSize="22"  Foreground="{Binding GunState,Converter={StaticResource GunStateForegroundConverter},ConverterParameter=true}" >扭矩:</TextBlock>
+                <TextBlock x:Name="DegTxt" FontWeight="Bold" FontSize="26"   Foreground="{Binding GunState,Converter={StaticResource GunStateForegroundConverter},ConverterParameter=true}"  TextAlignment="Center" Text="{Binding NMContent}"></TextBlock>
+            </StackPanel>
+        </Border>
+        <Border  x:Name="DegContent_Border" Margin="2"  VerticalAlignment="Top" HorizontalAlignment="Left"  Width="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:PictureControl}},Path=ActualWidth,Converter={StaticResource HalfParamConverter}}" 
+                Background="{Binding GunState,Converter={StaticResource GunStateBorderBrushConverter},ConverterParameter=true}" BorderBrush="{Binding GunState,Converter={StaticResource GunStateBorderBrushConverter},ConverterParameter=true}" BorderThickness="0" CornerRadius="8" Visibility="{Binding DegContentIsVisable,Converter={StaticResource BooleanToVisibilityConverter}}">
+            <StackPanel HorizontalAlignment="Center" Margin="6">
+                <TextBlock FontWeight="Bold" FontSize="22"  Foreground="{Binding GunState,Converter={StaticResource GunStateForegroundConverter},ConverterParameter=true}" >角度:</TextBlock>
+                <TextBlock x:Name="StateTxt" FontWeight="Bold" FontSize="26"   Foreground="{Binding GunState,Converter={StaticResource GunStateForegroundConverter},ConverterParameter=true}"  TextAlignment="Center" Text="{Binding DegContent}"></TextBlock>
+            </StackPanel>
+        </Border>
+        <Border Margin="2"  VerticalAlignment="Top" HorizontalAlignment="Left"  Width="{Binding RelativeSource={RelativeSource AncestorType={x:Type local:PictureControl}},Path=ActualWidth,Converter={StaticResource HalfParamConverter}}" 
+                BorderBrush="{Binding PositionState,Converter={StaticResource GunStateBorderBrushConverter}}"  BorderThickness="0" CornerRadius="8" Visibility="{Binding PositionStateIsVisable,Converter={StaticResource BooleanToVisibilityConverter}}">
+            <Border.Background>
+                <MultiBinding Converter="{StaticResource GunStateBorderBrushConverter2}">
+                    <Binding Path="GunPositionStateConverterParameter"/>
+                    <Binding Path="PositionState"/>
+                </MultiBinding>
+            </Border.Background>
+            <StackPanel HorizontalAlignment="Center" Margin="6">
+                <TextBlock FontWeight="Bold" FontSize="22" Foreground="{Binding PositionState,Converter={StaticResource GunStateForegroundConverter}}" Text="{Binding Daowei}" ></TextBlock>
+                <TextBlock x:Name="PositionTxt"  FontWeight="Bold" Foreground="{Binding PositionState,Converter={StaticResource GunStateForegroundConverter}}"  FontSize="26" TextAlignment="Center" Text="{Binding PositionState}"></TextBlock>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

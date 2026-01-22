@@ -1,0 +1,162 @@
+<Settings version="1.0.0.0">
+  <item key="CommInfoConfigList">
+    <ArrayOfCommInfoConfig xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema">
+  <CommInfoConfig>
+    <TagID>0</TagID>
+    <CommType>MelsecMCClient</CommType>
+    <IP>192.168.2.100</IP>
+    <Port>502</Port>
+    <IsHeartBeatOpen>false</IsHeartBeatOpen>
+    <HeartBeatAddress>X10</HeartBeatAddress>
+    <CommDatas>
+      <CommDataConfig>
+        <TagID>0</TagID>
+        <CommDataType>CommBool</CommDataType>
+        <CommDataIOType>Input</CommDataIOType>
+        <Address>Y1</Address>
+        <Length>1</Length>
+        <Remark />
+      </CommDataConfig>
+      <CommDataConfig>
+        <TagID>1</TagID>
+        <CommDataType>CommBool</CommDataType>
+        <CommDataIOType>Input</CommDataIOType>
+        <Address>Y2</Address>
+        <Length>1</Length>
+        <Remark />
+      </CommDataConfig>
+      <CommDataConfig>
+        <TagID>2</TagID>
+        <CommDataType>CommBool</CommDataType>
+        <CommDataIOType>Input</CommDataIOType>
+        <Address>Y3</Address>
+        <Length>1</Length>
+        <Remark />
+      </CommDataConfig>
+      <CommDataConfig>
+        <TagID>3</TagID>
+        <CommDataType>CommFloat</CommDataType>
+        <CommDataIOType>Input</CommDataIOType>
+        <Address>D1</Address>
+        <Length>4</Length>
+        <Remark />
+      </CommDataConfig>
+      <CommDataConfig>
+        <TagID>4</TagID>
+        <CommDataType>CommFloat</CommDataType>
+        <CommDataIOType>Input</CommDataIOType>
+        <Address>D3</Address>
+        <Length>4</Length>
+        <Remark />
+      </CommDataConfig>
+      <CommDataConfig>
+        <TagID>5</TagID>
+        <CommDataType>CommBool</CommDataType>
+        <CommDataIOType>Input</CommDataIOType>
+        <Address>Y4</Address>
+        <Length>1</Length>
+        <Remark />
+      </CommDataConfig>
+      <CommDataConfig>
+        <TagID>0</TagID>
+        <CommDataType>CommBool</CommDataType>
+        <CommDataIOType>Output</CommDataIOType>
+        <Address>X1</Address>
+        <Length>1</Length>
+        <Remark />
+      </CommDataConfig>
+      <CommDataConfig>
+        <TagID>1</TagID>
+        <CommDataType>CommBool</CommDataType>
+        <CommDataIOType>Output</CommDataIOType>
+        <Address>X2</Address>
+        <Length>1</Length>
+        <Remark />
+      </CommDataConfig>
+      <CommDataConfig>
+        <TagID>2</TagID>
+        <CommDataType>CommBool</CommDataType>
+        <CommDataIOType>Output</CommDataIOType>
+        <Address>X3</Address>
+        <Length>1</Length>
+        <Remark />
+      </CommDataConfig>
+    </CommDatas>
+    <CommTasks>
+      <CommTaskConfig>
+        <ID>0</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>0</CommDataTagID>
+        <CommDataIOType>Input</CommDataIOType>
+        <TaskName>触发流程</TaskName>
+        <TargetValue xsi:type="xsd:boolean">true</TargetValue>
+      </CommTaskConfig>
+      <CommTaskConfig>
+        <ID>1</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>1</CommDataTagID>
+        <CommDataIOType>Input</CommDataIOType>
+        <TaskName>电枪1拧紧OK</TaskName>
+        <TargetValue xsi:type="xsd:boolean">true</TargetValue>
+      </CommTaskConfig>
+      <CommTaskConfig>
+        <ID>2</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>2</CommDataTagID>
+        <CommDataIOType>Input</CommDataIOType>
+        <TaskName>电枪1拧紧NG</TaskName>
+        <TargetValue xsi:type="xsd:boolean">true</TargetValue>
+      </CommTaskConfig>
+      <CommTaskConfig>
+        <ID>3</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>3</CommDataTagID>
+        <CommDataIOType>Input</CommDataIOType>
+        <TaskName>电枪1扭矩</TaskName>
+        <TargetValue xsi:type="xsd:float">0</TargetValue>
+      </CommTaskConfig>
+      <CommTaskConfig>
+        <ID>4</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>4</CommDataTagID>
+        <CommDataIOType>Input</CommDataIOType>
+        <TaskName>电枪1角度</TaskName>
+        <TargetValue xsi:type="xsd:float">0</TargetValue>
+      </CommTaskConfig>
+      <CommTaskConfig>
+        <ID>5</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>5</CommDataTagID>
+        <CommDataIOType>Input</CommDataIOType>
+        <TaskName>停止拧紧</TaskName>
+        <TargetValue xsi:type="xsd:boolean">true</TargetValue>
+      </CommTaskConfig>
+      <CommTaskConfig>
+        <ID>0</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>0</CommDataTagID>
+        <CommDataIOType>Output</CommDataIOType>
+        <TaskName>所有螺丝拧紧完成</TaskName>
+        <TargetValue xsi:type="xsd:boolean">true</TargetValue>
+      </CommTaskConfig>
+      <CommTaskConfig>
+        <ID>1</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>1</CommDataTagID>
+        <CommDataIOType>Output</CommDataIOType>
+        <TaskName>电枪1到位信号</TaskName>
+        <TargetValue xsi:type="xsd:boolean">true</TargetValue>
+      </CommTaskConfig>
+      <CommTaskConfig>
+        <ID>2</ID>
+        <CommTagID>0</CommTagID>
+        <CommDataTagID>2</CommDataTagID>
+        <CommDataIOType>Output</CommDataIOType>
+        <TaskName>触发流程完成</TaskName>
+        <TargetValue xsi:type="xsd:boolean">true</TargetValue>
+      </CommTaskConfig>
+    </CommTasks>
+  </CommInfoConfig>
+</ArrayOfCommInfoConfig>
+  </item>
+</Settings>

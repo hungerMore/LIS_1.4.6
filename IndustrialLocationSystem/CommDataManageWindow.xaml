@@ -1,0 +1,271 @@
+﻿<Window x:Class="IndustrialLocationSystem.CommDataManageWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IndustrialLocationSystem"
+       xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:comm ="clr-namespace:TsLib.ProcessControl.Communication;assembly=TsLib"
+        mc:Ignorable="d"
+        Title="{DynamicResource menu_comm_data_window_title}" Height="800" Width="1200" WindowStartupLocation="CenterScreen">
+    <Window.Resources>
+        <Style TargetType="ListView" BasedOn="{StaticResource MaterialDesignListView}">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+
+        </Style>
+        <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignTextBox}">
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="HorizontalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="TextBlock" >
+            <Setter Property="FontWeight" Value="Bold"/>
+        </Style>
+        <Style  TargetType="GridViewColumnHeader">
+            <Setter Property="HorizontalContentAlignment" Value="Center" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="HorizontalAlignment" Value="Left"/>
+            <Setter Property="TextBlock.FontWeight" Value="Medium" />
+            <Setter Property="OverridesDefaultStyle" Value="True" />
+            <Setter Property="Padding" Value="2" />
+            <Setter Property="Foreground" Value="{DynamicResource MaterialDesignColumnHeader}" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="GridViewColumnHeader">
+                        <DockPanel>
+                            <!--<ui:GridViewColumnThumb x:Name="PART_HeaderGripper"
+                                        DockPanel.Dock="Right"
+                                        Margin="0,0,-2,0"
+                                        Style="{StaticResource MaterialDesignGridViewColumnHeaderGripper}" />-->
+                            <Border x:Name="HeaderBorder"
+                       Padding="{TemplateBinding Padding}"
+                       BorderThickness="{TemplateBinding BorderThickness}">
+                                <ContentPresenter x:Name="HeaderContent"
+                                     Margin="{TemplateBinding Padding}"
+                                     HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                     VerticalAlignment="{TemplateBinding VerticalContentAlignment}"
+                                     RecognizesAccessKey="True"
+                                     SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" />
+                            </Border>
+                        </DockPanel>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter Property="Foreground" Value="{DynamicResource MaterialDesignBody}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+            <Style.Triggers>
+                <Trigger Property="Role" Value="Floating">
+                    <Setter Property="Opacity" Value="0.7" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="GridViewColumnHeader">
+                                <DockPanel Name="PART_FloatingHeaderCanvas">
+                                    <Border BorderBrush="{DynamicResource PrimaryHueMidBrush}" BorderThickness="1" />
+                                </DockPanel>
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+                <Trigger Property="Role" Value="Padding">
+                    <Setter Property="Opacity" Value="0.7" />
+                    <Setter Property="Template">
+                        <Setter.Value>
+                            <ControlTemplate TargetType="GridViewColumnHeader">
+                                <Canvas Name="PART_FloatingHeaderCanvas" />
+                            </ControlTemplate>
+                        </Setter.Value>
+                    </Setter>
+                </Trigger>
+            </Style.Triggers>
+        </Style>
+    </Window.Resources>
+    <Grid>
+        <Grid Margin="100 0 100 0">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="1*"/>
+                <ColumnDefinition Width="2*"/>
+                <ColumnDefinition Width="1*"/>
+            </Grid.ColumnDefinitions>
+            <Grid Grid.Column="0" x:Name="column0" />
+            <Grid Grid.Column="1" x:Name="column1" />
+            <Grid Grid.Column="2" x:Name="column2" />
+            <Grid Grid.Column="3" x:Name="column3" />
+            <Grid Grid.Column="4" x:Name="column4" />
+            <Grid Grid.Column="5" x:Name="column5" />
+        </Grid>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="1*"/>
+                <RowDefinition Height="70"/>
+            </Grid.RowDefinitions>
+            <WrapPanel Grid.Row="1" HorizontalAlignment="Right" Margin="10">
+                <Button  Style="{DynamicResource MaterialDesignFloatingActionLightButton}"  Click="Button_Click_Add" Width="50" Height="50" >
+                    <materialDesign:PackIcon Kind="Plus" Width="30" Height="30"/>
+                </Button>
+            </WrapPanel>
+            <TabControl x:Name="CommDataTabControl" Grid.Row="0">
+                <TabItem Header="{DynamicResource menu_commdata_input}" Style="{StaticResource MaterialDesignTabItem}">
+                    <ListView Margin="10" x:Name="InputCommDataListView" HorizontalContentAlignment="Center">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn DisplayMemberBinding="{Binding TagID}" Width="{Binding ElementName=column0,Path=ActualWidth}">
+                                    <GridViewColumn.Header>
+                                        <StackPanel>
+                                            <TextBlock Text="ID" HorizontalAlignment="Center" FontWeight="Bold"/>
+                                        </StackPanel>
+                                    </GridViewColumn.Header>
+                                </GridViewColumn>
+                                <GridViewColumn Width="{Binding ElementName=column1,Path=ActualWidth}">
+                                    <GridViewColumn.Header>
+                                        <StackPanel Width="200">
+                                            <TextBlock Text="{DynamicResource menu_commdata_type}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </GridViewColumn.Header>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <ComboBox Width="200" IsEnabled="{Binding IsDataTypeEnable}" SelectedValue="{Binding CommDataType}" ItemsSource="{x:Static comm:CommStaticMethod.CommDataTypeList}" SelectionChanged="ComboBox_SelectionChanged_CommDataType"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Width="{Binding ElementName=column2,Path=ActualWidth}">
+                                    <GridViewColumn.Header>
+                                        <StackPanel Width="200">
+                                            <TextBlock Text="{DynamicResource menu_commdata_address}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </GridViewColumn.Header>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Width="200" IsEnabled="{Binding IsAddressEnable}" Text="{Binding Address}" HorizontalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Width="{Binding ElementName=column3,Path=ActualWidth}">
+                                    <GridViewColumn.Header>
+                                        <StackPanel Width="100">
+                                            <TextBlock Text="{DynamicResource menu_commdata_length}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </GridViewColumn.Header>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Width="100" Text="{Binding Length}" IsEnabled="{Binding IsLengthEnable}" HorizontalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Width="{Binding ElementName=column4,Path=ActualWidth}">
+                                    <GridViewColumn.Header>
+                                        <StackPanel Width="200">
+                                            <TextBlock Text="{DynamicResource menu_commdata_remark}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </GridViewColumn.Header>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Width="200" Text="{Binding Remark}" HorizontalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Width="{Binding ElementName=column5,Path=ActualWidth}">
+                                    <GridViewColumn.Header >
+                                        <StackPanel Width="60">
+                                            <TextBlock Text="{DynamicResource menu_commdata_operate}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </GridViewColumn.Header>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <WrapPanel>
+                                                <Button Width="60" Height="25" Content="{DynamicResource menu_commdata_del}" Click="Button_Click_Del" ></Button>
+                                            </WrapPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </TabItem>
+                <TabItem Header="{DynamicResource menu_task_output}" Style="{StaticResource MaterialDesignTabItem}">
+                    <ListView Margin="10" x:Name="OutputCommDataListView" HorizontalContentAlignment="Center">
+                        <ListView.View>
+                            <GridView>
+                                <GridViewColumn DisplayMemberBinding="{Binding TagID}" Width="{Binding ElementName=column0,Path=ActualWidth}">
+                                    <GridViewColumn.Header>
+                                        <StackPanel>
+                                            <TextBlock Text="ID" HorizontalAlignment="Center" FontWeight="Bold"/>
+                                        </StackPanel>
+                                    </GridViewColumn.Header>
+                                </GridViewColumn>
+                                <GridViewColumn Width="{Binding ElementName=column1,Path=ActualWidth}">
+                                    <GridViewColumn.Header>
+                                        <StackPanel Width="200">
+                                            <TextBlock Text="{DynamicResource menu_commdata_type}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </GridViewColumn.Header>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <ComboBox Width="200" IsEnabled="{Binding IsDataTypeEnable}" SelectedValue="{Binding CommDataType}" ItemsSource="{x:Static comm:CommStaticMethod.CommDataTypeList}" SelectionChanged="ComboBox_SelectionChanged_CommDataType"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Width="{Binding ElementName=column2,Path=ActualWidth}">
+                                    <GridViewColumn.Header>
+                                        <StackPanel Width="200">
+                                            <TextBlock Text="{DynamicResource menu_commdata_address}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </GridViewColumn.Header>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Width="200" IsEnabled="{Binding IsAddressEnable}" Text="{Binding Address}" HorizontalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Width="{Binding ElementName=column3,Path=ActualWidth}">
+                                    <GridViewColumn.Header>
+                                        <StackPanel Width="100">
+                                            <TextBlock Text="{DynamicResource menu_commdata_length}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </GridViewColumn.Header>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Width="100" Text="{Binding Length}" IsEnabled="{Binding IsLengthEnable}" HorizontalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Width="{Binding ElementName=column4,Path=ActualWidth}">
+                                    <GridViewColumn.Header>
+                                        <StackPanel Width="200">
+                                            <TextBlock Text="{DynamicResource menu_commdata_remark}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </GridViewColumn.Header>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <TextBox Width="200" Text="{Binding Remark}" HorizontalAlignment="Center"/>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                                <GridViewColumn Width="{Binding ElementName=column5,Path=ActualWidth}">
+                                    <GridViewColumn.Header >
+                                        <StackPanel Width="60">
+                                            <TextBlock Text="{DynamicResource menu_commdata_operate}" HorizontalAlignment="Center"/>
+                                        </StackPanel>
+                                    </GridViewColumn.Header>
+                                    <GridViewColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <WrapPanel>
+                                                <Button Width="60" Height="25" Content="{DynamicResource menu_commdata_del}" Click="Button_Click_Del" ></Button>
+                                            </WrapPanel>
+                                        </DataTemplate>
+                                    </GridViewColumn.CellTemplate>
+                                </GridViewColumn>
+                            </GridView>
+                        </ListView.View>
+                    </ListView>
+                </TabItem>
+            </TabControl>
+        </Grid>
+    </Grid>
+</Window>

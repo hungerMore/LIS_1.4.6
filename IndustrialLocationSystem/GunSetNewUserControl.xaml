@@ -1,0 +1,262 @@
+﻿<base:BaseSubView x:Class="IndustrialLocationSystem.GunSetNewUserControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:IndustrialLocationSystem"
+             xmlns:base="clr-namespace:IndustrialLocationSystem.UI.Base"
+                  xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <base:BaseSubView.Resources>
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground"  Value="{DynamicResource Button.Static.Foreground}" ></Setter>
+        </Style>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource MaterialDesignComboBox}">
+            <Setter Property="Width" Value="120"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="Label">
+            <Setter Property="Foreground"  Value="{DynamicResource Button.Static.Foreground}" ></Setter>
+            <Setter Property="HorizontalContentAlignment" Value="Right"/>
+            <Setter Property="Width" Value="70" />
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="20 0 0 0 "/>
+        </Style>
+        <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignTextBox}">
+            <Setter Property="Width" Value="120"/>
+        </Style>
+    </base:BaseSubView.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="1"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+        <StackPanel >
+            <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10 10 0 0">
+                <TextBlock   FontSize="30"  Text="{DynamicResource menu_GunSelect}"/>
+            </StackPanel>
+            <StackPanel HorizontalAlignment="Center" Margin="0 30 0 0">
+                <WrapPanel >
+                    <Label Content="{DynamicResource menu_Gun_ID}"   />
+                    <ComboBox x:Name="GunIDCombobox" SelectionChanged="GunIDCombobox_SelectionChanged" />
+                </WrapPanel>
+                <WrapPanel Margin="0 10 0 0">
+                    <Label Content="{DynamicResource menu_Gun_type}"   />
+                    <ComboBox x:Name="GunCombobox" IsEnabled="False" />
+                </WrapPanel>
+                <WrapPanel Margin="0 10 0 0">
+                    <Label Content="{DynamicResource menu_Gun_commuType}"  />
+                    <ComboBox x:Name="comboBox_Mode"  SelectionChanged="comboBox_Mode_SelectionChanged" IsEnabled="False" >
+                    </ComboBox>
+                </WrapPanel>
+            </StackPanel>
+        </StackPanel>
+
+        <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch"/>
+
+        <Grid x:Name="net_lan" Grid.Column="2" Visibility="Hidden">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="200" />
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+                <materialDesign:Card Margin="10" Width="800" MaxWidth="1000">
+                    <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel >
+                                <WrapPanel>
+                                    <Label  Content="{DynamicResource menu_Gun_IP}"  />
+                                    <!--<TextBox   x:Name="menu_Gun_IP_TextBox" HorizontalContentAlignment="Center"  TextChanged="menu_Gun_IP_TextBox_TextChanged"/>-->
+                                    <TextBox   x:Name="menu_Gun_IP_TextBox" TextAlignment="Center"  IsReadOnly="True" IsEnabled="False"/>
+                                </WrapPanel>
+                                <WrapPanel Margin="0 20 0 0">
+                                    <Label Content="{DynamicResource menu_Gun_torque}"/>
+                                    <!--<Border x:Name="menu_Gun_torque_Border" CornerRadius="3" VerticalAlignment="Center" Width="120" Height="30" BorderBrush="{DynamicResource Button.Static.Border}" BorderThickness="1">
+                                        <TextBlock x:Name="menu_Gun_torque_TextBlock"  HorizontalAlignment="Center" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">0</TextBlock>
+                                    </Border>-->
+                                    <TextBox x:Name="menu_Gun_torque_TextBox" Height="30" IsReadOnly="True" VerticalAlignment="Center" 
+                                             HorizontalAlignment="Center" HorizontalContentAlignment="Center" 
+                                             VerticalContentAlignment="Center" Width="120" FontSize="13"  />
+                                </WrapPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" >
+                                <WrapPanel>
+                                    <Label  Content="{DynamicResource menu_Gun_gunport}"    />
+                                    <!--<TextBox   x:Name="menu_Gun_gunport_TextBox" HorizontalContentAlignment="Center" TextChanged="menu_Gun_gunport_TextBox_TextChanged"   />-->
+                                    <TextBox   x:Name="menu_Gun_gunport_TextBox" TextAlignment="Center"  IsReadOnly="True" IsEnabled="False"/>
+                                </WrapPanel>
+                                <WrapPanel Margin="0 20 0 0">
+                                    <Label Content="{DynamicResource menu_Gun_angle}"/>
+                                    <!--<Border x:Name="menu_Gun_angle_Border" CornerRadius="3" VerticalAlignment="Center" Width="120" Height="30" BorderBrush="{DynamicResource Button.Static.Border}" BorderThickness="1">
+                                        <TextBlock x:Name="menu_Gun_angle_TextBlock"   HorizontalAlignment="Center" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" Text="{Binding Name}"></TextBlock>
+                                    </Border>-->
+                                    <TextBox x:Name="menu_Gun_angle_TextBox" Height="30" IsReadOnly="True" VerticalAlignment="Center" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Width="120" FontSize="13"  />
+                                </WrapPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" >
+                                <WrapPanel>
+                                    <Label  Content="{DynamicResource menu_Gun_psetList}"  />
+                                    <ComboBox x:Name="menu_Gun_projID_ComboBox"/>
+                                </WrapPanel>
+                                <WrapPanel Margin="0 20 0 0">
+                                    <Label Content="{DynamicResource menu_Gun_result}"/>
+                                    <!--<Border x:Name="menu_Gun_result_Border" CornerRadius="3" VerticalAlignment="Center" Width="120" Height="30" BorderBrush="{DynamicResource Button.Static.Border}" BorderThickness="1">
+                                        <TextBlock x:Name="menu_Gun_result_TextBlock"   HorizontalAlignment="Center" VerticalAlignment="Center" TextTrimming="CharacterEllipsis"></TextBlock>
+                                    </Border>-->
+                                    <TextBox x:Name="menu_Gun_result_TextBox" Height="30" IsReadOnly="True" VerticalAlignment="Center" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Width="120" FontSize="13"  />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Grid>
+                    </StackPanel>
+                </materialDesign:Card>
+                <materialDesign:Card Grid.Row="1" Margin="10" MaxWidth="800" >
+                    <StackPanel>
+                        <TextBlock Margin="10 10 0 0" FontSize="15" Text="{DynamicResource menu_Gun_receiveMessage}"/>
+                        <RichTextBox x:Name="menu_Gun_receiveMessage_RichTextBox" Margin="10" Height="180" Foreground="{ DynamicResource Button.Static.Foreground}" Background="Transparent" VerticalScrollBarVisibility="Auto" IsReadOnly="True" TextChanged="menu_Gun_receiveMessage_RichTextBox_TextChanged"/>
+                        <TextBlock Margin="10 0 0 0" FontSize="15" Text="{DynamicResource menu_Gun_sendMessage}"/>
+                        <RichTextBox x:Name="menu_Gun_sendMessage_RichTextBox" VerticalScrollBarVisibility="Auto" Foreground="{ DynamicResource Button.Static.Foreground}" Background="Transparent" Margin="10" Height="180"  IsReadOnly="True" TextChanged="menu_Gun_sendMessage_RichTextBox_TextChanged"/>
+                    </StackPanel>
+                </materialDesign:Card>
+            </Grid>
+        </Grid>
+
+        <Grid x:Name="com_io" Grid.Column="2" Visibility="Hidden">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="200"/>
+                    <RowDefinition/>
+                </Grid.RowDefinitions>
+
+                <materialDesign:Card Margin="10" Width="800" MaxWidth="1000">
+                    <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center">
+                        <Grid>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <WrapPanel>
+                                    <Label  Content="{DynamicResource menu_Gun_serial}"  />
+                                    <ComboBox x:Name="menu_Gun_serial_ComboBox" SelectionChanged="menu_Gun_serial_ComboBox_SelectionChanged"/>
+                                </WrapPanel>
+                                <WrapPanel Margin="0 20 0 0">
+                                    <Label  Content="{DynamicResource menu_Gun_OKMessage}"  />
+                                    <!--<Border CornerRadius="3" VerticalAlignment="Center" Width="120" Height="30" BorderBrush="{DynamicResource Button.Static.Border}" BorderThickness="1" x:Name="menu_Gun_OKMessage_Border">
+                                        <TextBlock x:Name="menu_Gun_OKMessage_TextBlock"   HorizontalAlignment="Center" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">0</TextBlock>
+                                    </Border>-->
+                                    <TextBox x:Name="menu_Gun_OKMessage_TextBox" Height="30" IsReadOnly="True" VerticalAlignment="Center" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Width="120" FontSize="13"  />
+                                </WrapPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <WrapPanel>
+                                    <Label  Content="{DynamicResource menu_Gun_baudrate}"    />
+                                    <ComboBox x:Name="menu_Gun_baudrate_ComboBox" SelectionChanged="menu_Gun_baudrate_ComboBox_SelectionChanged"/>
+                                </WrapPanel>
+                                <WrapPanel Margin="0 20 0 0">
+                                    <Label Content="{DynamicResource menu_Gun_NGMessage}"/>
+                                    <!--<Border x:Name="menu_Gun_NGMessage_Border" CornerRadius="3" VerticalAlignment="Center" Width="120" Height="30" BorderBrush="{DynamicResource Button.Static.Border}" BorderThickness="1">
+                                        <TextBlock x:Name="menu_Gun_NGMessage_TextBlock"   HorizontalAlignment="Center" VerticalAlignment="Center" TextTrimming="CharacterEllipsis">0</TextBlock>
+                                    </Border>-->
+                                    <TextBox x:Name="menu_Gun_NGMessage_TextBox" Height="30" IsReadOnly="True" VerticalAlignment="Center" HorizontalAlignment="Center" HorizontalContentAlignment="Center" VerticalContentAlignment="Center" Width="120" FontSize="13"  />
+                                </WrapPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Visibility="Collapsed">
+                                <WrapPanel>
+                                    <Label  Content="{DynamicResource menu_Gun_psetList}"    />
+                                    <ComboBox x:Name="menu_Gun_projID_Combox_2" SelectionChanged="menu_Gun_baudrate_ComboBox_SelectionChanged"/>
+                                </WrapPanel>
+                                
+                            </StackPanel>
+
+                        </Grid>
+                    </StackPanel>
+                </materialDesign:Card>
+                <materialDesign:Card Grid.Row="1" Margin="10" MaxWidth="800">
+                    <Grid  Visibility="Collapsed">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="25"/>
+                            <RowDefinition/>
+                            <RowDefinition Height="25"/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Label Content="{DynamicResource menu_Gun_DOSet}" HorizontalAlignment="Left" FontSize="15"/>
+                        <Grid Grid.Row="1"  HorizontalAlignment="Center">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+
+                            <WrapPanel Margin="0 5 0 0">
+                                <Label Content="{DynamicResource menu_Gun_features}"/>
+                                <Label Content="{DynamicResource menu_Gun_port}" Width="100" HorizontalContentAlignment="Center"/>
+                                <Label Content="{DynamicResource menu_Gun_value}" Width="100" HorizontalContentAlignment="Center"/>
+                            </WrapPanel>
+                            <WrapPanel Grid.Row="1" Margin="0 5 0 0">
+                                <Label Content="{DynamicResource menu_Gun_open}"/>
+                                <ComboBox Margin="20 0 0 0"  x:Name="menu_Gun_open_ComboBox" SelectionChanged="menu_Gun_open_ComboBox_SelectionChanged"/>
+
+                                <ComboBox Margin="20 0 0 0" x:Name="menu_Gun_open_value_ComboBox" SelectionChanged="menu_Gun_open_value_ComboBox_SelectionChanged"/>
+
+                            </WrapPanel>
+
+                            <WrapPanel Grid.Row="2" Margin="0 5 0 0">
+                                <Label Content="{DynamicResource menu_Gun_close}"/>
+                                <ComboBox Margin="20 0 0 0"  x:Name="menu_Gun_close_ComboBox" SelectionChanged="menu_Gun_close_ComboBox_SelectionChanged"/>
+
+                                <ComboBox Margin="20 0 0 0" x:Name="menu_Gun_close_value_ComboBox" SelectionChanged="menu_Gun_close_value_ComboBox_SelectionChanged"/>
+                            </WrapPanel>
+
+
+                        </Grid>
+                        <Label Grid.Row="2" Content="{DynamicResource menu_Gun_IOSet}" HorizontalAlignment="Left" FontSize="15"/>
+                        <Grid Grid.Row="3" Height="100" HorizontalAlignment="Center">
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+
+                            <WrapPanel Margin="0 5 0 0">
+                                <Label Content="{DynamicResource menu_Gun_features}"/>
+                                <Label Content="{DynamicResource menu_Gun_port}"/>
+                                <Label Content="{DynamicResource menu_Gun_value}"/>
+                            </WrapPanel>
+                            <WrapPanel Grid.Row="1" Margin="0 5 0 0">
+                                <Label Content="{DynamicResource menu_Gun_OKMessage}"/>
+                                <ComboBox Margin="20 0 0 0" x:Name="menu_Gun_OKMessage_ComboBox" SelectionChanged="menu_Gun_OKMessage_ComboBox_SelectionChanged"/>
+                                <ComboBox Margin="20 0 0 0" x:Name="menu_Gun_OKMessage_value_ComboBox" SelectionChanged="menu_Gun_OKMessage_value_ComboBox_SelectionChanged"/>
+
+                            </WrapPanel>
+
+                            <WrapPanel Grid.Row="2" Margin="0 5 0 0">
+                                <Label Content="{DynamicResource menu_Gun_NGMessage}"/>
+                                <ComboBox Margin="20 0 0 0" x:Name="menu_Gun_NGMessage_ComboBox" SelectionChanged="menu_Gun_NGMessage_ComboBox_SelectionChanged"/>
+
+                                <ComboBox Margin="20 0 0 0" x:Name="menu_Gun_NGMessage_value_ComboBox" SelectionChanged="menu_Gun_NGMessage_value_ComboBox_SelectionChanged"/>
+                            </WrapPanel>
+
+
+                        </Grid>
+                    </Grid>
+                    
+
+                </materialDesign:Card>
+
+              
+            </Grid>
+            
+           
+
+        </Grid>
+    </Grid>
+</base:BaseSubView>

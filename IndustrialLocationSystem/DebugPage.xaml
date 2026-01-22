@@ -1,0 +1,284 @@
+﻿<base:BaseSubView x:Class="IndustrialLocationSystem.UI.DebugPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:IndustrialLocationSystem"
+             xmlns:base="clr-namespace:IndustrialLocationSystem.UI.Base"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             mc:Ignorable="d"
+             d:DesignHeight="600" d:DesignWidth="800">
+    <base:BaseSubView.Resources>
+        <Style TargetType="Label">
+            <Setter Property="Foreground"  Value="{DynamicResource Button.Static.Foreground}" ></Setter>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Width" Value="70" />
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="20 0 0 0 "/>
+        </Style>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource MaterialDesignComboBox}">
+            <Setter Property="Width" Value="180"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignTextBox}">
+            <Setter Property="Width" Value="180"/>
+        </Style>
+        <Style x:Key="SliderCheckBox" TargetType="{x:Type CheckBox}">
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type CheckBox}">
+                        <ControlTemplate.Resources>
+                            <Storyboard x:Key="StoryboardIsChecked">
+                                <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.X)" Storyboard.TargetName="CheckFlag">
+                                    <EasingDoubleKeyFrame KeyTime="0" Value="0"/>
+                                    <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="40"/>
+                                </DoubleAnimationUsingKeyFrames>
+                            </Storyboard>
+                            <Storyboard x:Key="StoryboardIsCheckedOff">
+                                <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.X)" Storyboard.TargetName="CheckFlag">
+                                    <EasingDoubleKeyFrame KeyTime="0" Value="40"/>
+                                    <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="0"/>
+                                </DoubleAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </ControlTemplate.Resources>
+                        <BulletDecorator Background="Transparent" SnapsToDevicePixels="true">
+                            <BulletDecorator.Bullet>
+                                <Border x:Name="ForegroundPanel" BorderThickness="1" Width="60" Height="20" CornerRadius="10">
+                                    <Canvas>
+                                        <Border Background="White" x:Name="CheckFlag" CornerRadius="10" VerticalAlignment="Center" BorderThickness="1" Width="19" Height="18" RenderTransformOrigin="0.5,0.5">
+                                            <Border.RenderTransform>
+                                                <TransformGroup>
+                                                    <ScaleTransform/>
+                                                    <SkewTransform/>
+                                                    <RotateTransform/>
+                                                    <TranslateTransform/>
+                                                </TransformGroup>
+                                            </Border.RenderTransform>
+                                            <Border.Effect>
+                                                <DropShadowEffect ShadowDepth="1" Direction="180" />
+                                            </Border.Effect>
+                                        </Border>
+                                    </Canvas>
+                                </Border>
+                            </BulletDecorator.Bullet>
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center"/>
+                        </BulletDecorator>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="HasContent" Value="true">
+                                <Setter Property="FocusVisualStyle" Value="{StaticResource CheckRadioFocusVisual}"/>
+                                <Setter Property="Padding" Value="4,0,0,0"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard x:Name="BeginStoryboardCheckedTrue" Storyboard="{StaticResource StoryboardIsChecked}" />
+                                    <RemoveStoryboard BeginStoryboardName="BeginStoryboardCheckedFalse" />
+                                </Trigger.EnterActions>
+                                <Setter TargetName="ForegroundPanel" Property="Background" Value="{DynamicResource Accent}" />
+                                <Setter TargetName="ForegroundPanel" Property="Background" Value="Green" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="False">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard x:Name="BeginStoryboardCheckedFalse" Storyboard="{StaticResource StoryboardIsCheckedOff}" />
+                                    <RemoveStoryboard BeginStoryboardName="BeginStoryboardCheckedTrue" />
+                                </Trigger.EnterActions>
+                                <Setter TargetName="ForegroundPanel" Property="Background" Value="Gray" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
+                                <Setter TargetName="ForegroundPanel" Property="Background" Value="LightGray" />
+                                <Setter TargetName="ForegroundPanel" Property="BorderBrush" Value="DarkGray" />
+                                <Setter TargetName="CheckFlag" Property="Background" Value="Gray" />
+                                <Setter TargetName="CheckFlag" Property="Opacity" Value="0.3" />
+                                <Setter TargetName="CheckFlag" Property="BorderBrush" Value="DarkGray" />
+                                <Setter TargetName="CheckFlag" Property="Effect" Value="{x:Null}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </base:BaseSubView.Resources>
+    <Grid Name="grid">
+        <Grid x:Name="ContentGrid" Cursor="">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="0.7*"/>
+                <ColumnDefinition Width="0.3*"/>
+            </Grid.ColumnDefinitions>
+            <Grid x:Name="ContentGrid0" Grid.Column="0" >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="0.8*"/>
+                    <RowDefinition Height="20"/>
+                    <RowDefinition Height="0.2*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <Border CornerRadius="3" BorderBrush="{DynamicResource Button.Static.Border}" BorderThickness="1" Margin="1">
+                        <Grid x:Name="ButtonGrid" Grid.Column="2"  Margin="50 10 0 0 ">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="0.4*"/>
+                                <ColumnDefinition Width="0.4*"/>
+                                <ColumnDefinition Width="0.2*"/>
+                            </Grid.ColumnDefinitions>
+                            <Grid Grid.Column ="0" Margin="0 5 0 0 ">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="0.2*"/>
+                                    <RowDefinition Height="0.3*"/>
+                                    <RowDefinition Height="0.45*"/>
+                                    <RowDefinition Height="0.05*"/>
+                                </Grid.RowDefinitions>
+                                <Grid Grid.Row="0">
+                                    <GroupBox Header="相机选择" Style="{StaticResource MaterialDesignGroupBox}" materialDesign:ColorZoneAssist.Mode="PrimaryLight">
+                                        <Grid Margin="0 0 0 0 " HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <WrapPanel>
+                                                <Label Content="{DynamicResource menu_CameraID}" HorizontalAlignment="Left" FontSize="13" Width="60" Height="30"  />
+                                                <!--<Label Content="{DynamicResource menu_CameraID}" FontSize="13" Width="80" Height="40"/>-->
+                                                <ComboBox x:Name="CameraIDComboBox"  Width="150" Height="30" SelectionChanged="CamIDComboBox_SelectionChanged" ItemsSource="{Binding CamIDList}" SelectedValue="{Binding SelectedCamID}" />
+                                            </WrapPanel>
+                                        </Grid>
+                                    </GroupBox>
+                                </Grid>
+                                <Grid Grid.Row="1">
+                                    <GroupBox Header="保存图像" Style="{StaticResource MaterialDesignGroupBox}" materialDesign:ColorZoneAssist.Mode="PrimaryLight">
+                                        <Grid Margin="5 10 0 0 ">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="50*"/>
+                                                <RowDefinition Height="50*"/>
+                                            </Grid.RowDefinitions>
+                                            <Grid Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                <!--<WrapPanel>
+                                                    <CheckBox Name="saveImages" Width="120" Height="30" Margin="5" Foreground="{DynamicResource Button.Static.Foreground}" Checked="saveImages_CheckedChanged" Unchecked="saveImages_CheckedChanged" Content="{DynamicResource button_save_images}" />
+                                                </WrapPanel>-->
+                                                <WrapPanel>
+                                                    <Label x:Name="debug_saveImages_label" Width="100" Content="{DynamicResource label_save_images}"/>
+                                                    <CheckBox Name="debug_saveImages_checkbox" Style="{DynamicResource SliderCheckBox}" Checked="debug_saveImages_checker_CheckedChanged" Unchecked="debug_saveImages_checker_CheckedChanged"/>
+                                                </WrapPanel>
+                                            </Grid>
+                                            <Grid Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                <WrapPanel>
+                                                    <Button x:Name="removeImages" Margin="30 0 0 0" Width="140" Height="30" Content="{DynamicResource button_remove_images}" Click="btnRemoveImages_Click"/>
+                                                </WrapPanel>
+                                            </Grid>
+                                        </Grid>
+                                    </GroupBox>
+                                </Grid>
+                                <Grid Grid.Row ="2">
+                                    <GroupBox Header="生成模板图" Style="{StaticResource MaterialDesignGroupBox}" materialDesign:ColorZoneAssist.Mode="PrimaryLight">
+                                        <Grid Margin="5 10 0 0 ">
+                                            <Grid.RowDefinitions>
+                                                <RowDefinition Height="25*"/>
+                                                <RowDefinition Height="25*"/>
+                                                <RowDefinition Height="25*"/>
+                                                <RowDefinition Height="25*"/>
+                                            </Grid.RowDefinitions>
+                                            <Grid Grid.Row="0" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource label_left_image}" HorizontalAlignment="Left" FontSize="13" Width="80" Height="30" Margin="5" />
+                                                    <TextBox  x:Name="LeftImageChoice_TextBox" Width="150" />
+                                                    <Button x:Name="LeftImageChoice_Button" Width="45" Height="30" Margin="5" Content="{DynamicResource button_left_image_choice}" Click="btnLeftImageChoice_Button_Click" />
+                                                </WrapPanel>
+                                            </Grid>
+                                            <Grid Grid.Row="1" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource label_right_image}" HorizontalAlignment="Left" FontSize="13" Width="80" Height="30" Margin="5"/>
+                                                    <TextBox  x:Name="RightImageChoice_TextBox" Width="150" />
+                                                    <Button x:Name="RightImageChoice_Button" Width="45" Height="30" Margin="5" Content="{DynamicResource button_right_image_choice}" Click="btnRightImageChoice_Button_Click" />
+                                                </WrapPanel>
+                                            </Grid>
+                                            <Grid Grid.Row="2" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource label_new_image}" HorizontalAlignment="Left" FontSize="13" Width="80" Height="30" Margin="5"/>
+                                                    <TextBox  x:Name="NewImageChoice_TextBox" Width="150" />
+                                                    <Button x:Name="NewImageChoice_Button" Width="45" Height="30" Margin="5" Content="{DynamicResource button_new_image_choice}" Click="btnNewImageChoice_Button_Click" />
+                                                </WrapPanel>
+                                            </Grid>
+                                            <Grid Grid.Row="3" VerticalAlignment="Center" HorizontalAlignment="Center">
+                                                <WrapPanel >
+                                                    <Button x:Name="GenModelImage_Button" Width="120" Height="30" Margin="5" Content="{DynamicResource button_gen_model}" Click="btnGenModelImage_Button_Click" />
+                                                </WrapPanel>
+                                            </Grid>
+                                            <!--<WrapPanel Grid.ColumnSpan="2">
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource label_left_image}" HorizontalAlignment="Left" FontSize="13" Width="60" Height="30" Margin="5" />
+                                                    <TextBox  x:Name="LeftImageChoice_TextBox" Width="120" />
+                                                    <Button x:Name="LeftImageChoice_Button" Width="45" Height="30" Margin="5" Content="{DynamicResource button_left_image_choice}" Click="btnLeftImageChoice_Button_Click" />
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource label_right_image}" HorizontalAlignment="Left" FontSize="13" Width="60" Height="30" Margin="5"/>
+                                                    <TextBox  x:Name="RightImageChoice_TextBox" Width="120" />
+                                                    <Button x:Name="RightImageChoice_Button" Width="45" Height="30" Margin="5" Content="{DynamicResource button_right_image_choice}" Click="btnRightImageChoice_Button_Click" />
+                                                </WrapPanel>
+                                                <WrapPanel >
+                                                    <Button x:Name="GenModelImage_Button" Width="150" Height="30" Margin="5" Content="{DynamicResource button_gen_model}" Click="btnGenModelImage_Button_Click" />
+                                                </WrapPanel>
+                                            </WrapPanel>-->
+                                        </Grid>
+                                    </GroupBox>
+                                </Grid>
+                            </Grid>
+                            <Grid Grid.Column ="1" Margin="10 5 0 0 ">
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="0.2*"/>
+                                    <RowDefinition Height="0.3*"/>
+                                    <RowDefinition Height="0.4*"/>
+                                    <RowDefinition Height="0.1*"/>
+                                </Grid.RowDefinitions>
+                                <Grid Grid.Row="0">
+                                    <GroupBox Header="调试选项" Style="{StaticResource MaterialDesignGroupBox}" materialDesign:ColorZoneAssist.Mode="PrimaryLight">
+                                        <Grid Margin="0 0 0 0 " HorizontalAlignment="Center" VerticalAlignment="Center">
+                                            <WrapPanel>
+                                                <Label Content="{DynamicResource debugPage_advancedConfgSwitcher}" />
+                                                <CheckBox Name="debugPage_advancedConfgSwitcher" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="debug_page_advanced_config_checker_checked" Unchecked="debug_page_advanced_config_checker_checked" />
+                                            </WrapPanel>
+                                        </Grid>
+                                    </GroupBox>
+                                </Grid>
+                                <Grid Grid.Row="1">
+                                </Grid>
+                                <Grid Grid.Row ="2">
+                                </Grid>
+                            </Grid>
+                        </Grid>
+                    </Border>
+                </Grid>
+                <Button x:Name="Expendbtn" Grid.Row="1" Click="btnExpend_Click" Cursor="Hand" Background="Transparent" Style="{StaticResource ButtonHaveBorderStyle}" Height="20">
+                    <materialDesign:PackIcon Cursor="Hand" Kind="ChevronDown" Height="20" Width="20" Margin="0 5 0 0" x:Name="ExpendIcon" Foreground="{DynamicResource Button.Static.Foreground}" />
+                </Button>
+                <Grid x:Name="LogGrid" Grid.Row="2"  Margin="0 -2 0 0 ">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="393*"/>
+                        <ColumnDefinition Width="167*"/>
+                    </Grid.ColumnDefinitions>
+                    <local:LogControl x:Name="logControl" Grid.ColumnSpan="2"></local:LogControl>
+                </Grid>
+            </Grid>
+            <Grid Grid.Column="1" >
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="0.33*"/>
+                    <RowDefinition Height="0.33*"/>
+                    <RowDefinition Height="0.33*"/>
+                </Grid.RowDefinitions>
+                <Grid Grid.Row="0">
+                    <Border CornerRadius="3"  BorderBrush="{DynamicResource Button.Static.Border}" BorderThickness="1" Margin="1">
+                        <local:ImageControl x:Name="ImageRgb"/>
+                    </Border>
+                </Grid>
+                <Grid Grid.Row="1">
+                    <Border CornerRadius="3"  BorderBrush="{DynamicResource Button.Static.Border}" BorderThickness="1" Margin="1">
+                        <local:ImageControl x:Name="imageGrayTop"/>
+                    </Border>
+                </Grid>
+                <Grid Grid.Row="2">
+                    <Border CornerRadius="3"  BorderBrush="{DynamicResource Button.Static.Border}" BorderThickness="1" Margin="1">
+                        <local:ImageControl x:Name="ImageGrayBottom"/>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Grid>
+</base:BaseSubView>

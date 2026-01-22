@@ -1,0 +1,54 @@
+﻿<Window x:Class="IndustrialLocationSystem.TrackingBoardTypeSittingWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IndustrialLocationSystem"
+        xmlns:param="clr-namespace:ParamLib;assembly=ParamLib"
+        mc:Ignorable="d"
+        WindowStartupLocation="CenterScreen"
+        Title="{DynamicResource TrackingBoardTypeSittingWindow}" Height="280" Width="500">
+    <Grid>
+        <StackPanel Orientation="Vertical" VerticalAlignment="Center">
+            <StackPanel Height="50" Orientation="Horizontal"  HorizontalAlignment="Center">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource trackingBoardNUm}"  HorizontalAlignment="Right" FontWeight="Regular" VerticalAlignment="Center" ></TextBlock>
+                </StackPanel>
+
+                <ComboBox Foreground="Black" x:Name="TrackBoardNumComboBox" ItemsSource="{Binding NumList}" SelectedItem="{Binding BoardNum}" HorizontalAlignment="Center" Width="160"  />
+            </StackPanel>
+            <!--<StackPanel Height="50" Orientation="Horizontal"  HorizontalAlignment="Center">
+                <StackPanel VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource trackingBoardType1}"  HorizontalAlignment="Right" FontWeight="Regular" VerticalAlignment="Center" ></TextBlock>
+                </StackPanel>
+
+                <ComboBox Foreground="Black" x:Name="TrackingBoardType1ComboBox"  HorizontalAlignment="Center" Width="160"  />
+            </StackPanel>
+            <StackPanel Height="50" Orientation="Horizontal" HorizontalAlignment="Center" Name="TrackingBoardType2SP">
+                <StackPanel   VerticalAlignment="Center">
+                    <TextBlock Text="{DynamicResource trackingBoardType2}" HorizontalAlignment="Right" FontWeight="Regular" VerticalAlignment="Center" ></TextBlock>
+                </StackPanel>
+
+                <ComboBox Foreground="Black" x:Name="TrackingBoardType2ComboBox" HorizontalAlignment="Center" Width="160" />
+            </StackPanel>-->
+
+            <ItemsControl ItemsSource="{Binding TrackingBoardTypes}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <StackPanel Height="50" Orientation="Horizontal" HorizontalAlignment="Center" Visibility="{Binding IsVisbility,Converter={StaticResource BooleanToVisibilityConverter}}">
+                            <StackPanel VerticalAlignment="Center">
+                                <TextBlock Text="{Binding Name}" HorizontalAlignment="Right" FontWeight="Regular" VerticalAlignment="Center" />
+                            </StackPanel>
+
+                            <ComboBox Foreground="Black" ItemsSource="{x:Static param:Param.CalibBoardType_3_4_List}" SelectedIndex="{Binding SelectedIndex}" HorizontalAlignment="Center" Width="160" />
+                        </StackPanel>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+            
+            <StackPanel Height="50">
+                <Button Margin="0 10 0 0" HorizontalAlignment="Center"   Height="30"  Content="{DynamicResource trackingBoardSure}" Cursor="Hand" Width="140"  Command="{Binding SureCommand}"></Button>
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</Window>

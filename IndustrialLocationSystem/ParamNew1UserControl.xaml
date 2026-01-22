@@ -1,0 +1,1805 @@
+﻿<base:BaseSubView
+    x:Class="IndustrialLocationSystem.ParamNew1UserControl" 
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+    xmlns:local="clr-namespace:IndustrialLocationSystem"
+    xmlns:base="clr-namespace:IndustrialLocationSystem.UI.Base"
+    xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+    xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+    xmlns:cv="clr-namespace:IndustrialLocationSystem.DataTemplates.Converters"
+    xmlns:sys="clr-namespace:System;assembly=mscorlib"
+    xmlns:UI="clr-namespace:IndustrialLocationSystem.UI"
+    mc:Ignorable="d" 
+    Loaded="ParamNewUserControl_Loaded"
+    Unloaded="ParamNew1UserControl_Unloaded"
+    d:DesignHeight="3200" d:DesignWidth="1200">
+
+    <base:BaseSubView.Resources>
+        <cv:IntToBoolConverter x:Key="IntToBoolConverter" />
+        <Style TargetType="{x:Type Border}" x:Key="HorizontalDividerBorder">
+            <Setter Property="Background" Value="{DynamicResource MaterialDesignDivider}"/>
+            <Setter Property="UseLayoutRounding" Value="True"/>
+            <Setter Property="HorizontalAlignment" Value="Stretch"/>
+            <Setter Property="Height" Value="1"/>
+        </Style>
+        <Style TargetType="{x:Type TextBlock}">
+            <Setter Property="Foreground"  Value="{DynamicResource Button.Static.Foreground}" />
+        </Style>
+
+        <Style TargetType="{x:Type Label}">
+            <Setter Property="Foreground"  Value="{DynamicResource Button.Static.Foreground}" />
+            <Setter Property="HorizontalContentAlignment" Value="Left"/>
+            <Setter Property="Width" Value="80" />
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="10 0 0 0 "/>
+        </Style>
+        <Style TargetType="{x:Type TextBox}" BasedOn="{StaticResource MaterialDesignTextBox}">
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+
+        </Style>
+        <Style TargetType="{x:Type ComboBox}" BasedOn="{StaticResource MaterialDesignComboBox}">
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="{x:Type GroupBox}">
+            <Setter Property="Margin" Value="0"/>
+            <Setter Property="materialDesign:ColorZoneAssist.Mode" Value="PrimaryLight"/>
+            <Setter Property="Foreground"  Value="{DynamicResource Button.Static.Foreground}" />
+        </Style>
+        <Style TargetType="{x:Type ListBox}">
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="{DynamicResource Button.Static.Foreground}"/>
+        </Style>
+        <Style BasedOn="{StaticResource MaterialDesignListBoxItem}" TargetType="{x:Type ListBoxItem}">
+            <Setter Property="Padding" Value="4"/>
+        </Style>
+
+        <Style x:Key="checkedListBox" TargetType="{x:Type ListBox}">
+            <Setter Property="SelectionMode" Value="Multiple"/>
+            <Setter Property="ItemContainerStyle">
+                <Setter.Value>
+                    <Style TargetType="{x:Type ListBoxItem}">
+                        <Setter Property="IsSelected" Value="{Binding IsChecked, Mode=TwoWay}"/>
+                        <Setter Property="Template">
+                            <Setter.Value>
+                                <ControlTemplate TargetType="{x:Type ListBoxItem}">
+                                    <StackPanel Orientation="Horizontal" Margin="5" Background="Transparent">
+                                        <CheckBox Focusable="False" IsChecked="{Binding IsSelected, Mode=TwoWay, RelativeSource={RelativeSource AncestorType={x:Type ListBoxItem}}}" />
+                                        <TextBlock Text="{Binding Content}" Margin="8 0 0 0" Foreground="{DynamicResource Button.Static.Foreground}"/>
+                                    </StackPanel>
+                                </ControlTemplate>
+                            </Setter.Value>
+                        </Setter>
+                    </Style>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="CheckRadioFocusVisual">
+            <Setter Property="Control.Template">
+                <Setter.Value>
+                    <ControlTemplate>
+                        <Rectangle Margin="14,0,0,0" SnapsToDevicePixels="true" Stroke="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}" StrokeThickness="1" StrokeDashArray="1 2"/>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+        <Style x:Key="SliderCheckBox" TargetType="{x:Type CheckBox}">
+            <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.ControlTextBrushKey}}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="{x:Type CheckBox}">
+                        <ControlTemplate.Resources>
+                            <Storyboard x:Key="StoryboardIsChecked">
+                                <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.X)" Storyboard.TargetName="CheckFlag">
+                                    <EasingDoubleKeyFrame KeyTime="0" Value="0"/>
+                                    <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="40"/>
+                                </DoubleAnimationUsingKeyFrames>
+                            </Storyboard>
+                            <Storyboard x:Key="StoryboardIsCheckedOff">
+                                <DoubleAnimationUsingKeyFrames Storyboard.TargetProperty="(UIElement.RenderTransform).(TransformGroup.Children)[3].(TranslateTransform.X)" Storyboard.TargetName="CheckFlag">
+                                    <EasingDoubleKeyFrame KeyTime="0" Value="40"/>
+                                    <EasingDoubleKeyFrame KeyTime="0:0:0.2" Value="0"/>
+                                </DoubleAnimationUsingKeyFrames>
+                            </Storyboard>
+                        </ControlTemplate.Resources>
+                        <BulletDecorator Background="Transparent" SnapsToDevicePixels="true">
+                            <BulletDecorator.Bullet>
+                                <Border x:Name="ForegroundPanel" BorderThickness="1" Width="60" Height="20" CornerRadius="10">
+                                    <Canvas>
+                                        <Border Background="White" x:Name="CheckFlag" CornerRadius="10" VerticalAlignment="Center" BorderThickness="1" Width="19" Height="18" RenderTransformOrigin="0.5,0.5">
+                                            <Border.RenderTransform>
+                                                <TransformGroup>
+                                                    <ScaleTransform/>
+                                                    <SkewTransform/>
+                                                    <RotateTransform/>
+                                                    <TranslateTransform/>
+                                                </TransformGroup>
+                                            </Border.RenderTransform>
+                                            <Border.Effect>
+                                                <DropShadowEffect ShadowDepth="1" Direction="180" />
+                                            </Border.Effect>
+                                        </Border>
+                                    </Canvas>
+                                </Border>
+                            </BulletDecorator.Bullet>
+                            <!--<ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" Margin="{TemplateBinding Padding}" RecognizesAccessKey="True" SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}" VerticalAlignment="Center"/>-->
+                        </BulletDecorator>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="HasContent" Value="true">
+                                <Setter Property="FocusVisualStyle" Value="{StaticResource CheckRadioFocusVisual}"/>
+                                <Setter Property="Padding" Value="4,0,0,0"/>
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="True">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard x:Name="BeginStoryboardCheckedTrue" Storyboard="{StaticResource StoryboardIsChecked}" />
+                                    <RemoveStoryboard BeginStoryboardName="BeginStoryboardCheckedFalse" />
+                                </Trigger.EnterActions>
+                                <!--<Setter TargetName="ForegroundPanel" Property="Background" Value="{DynamicResource Accent}" />-->
+                                <Setter TargetName="ForegroundPanel" Property="Background" Value="Green" />
+                            </Trigger>
+                            <Trigger Property="IsChecked" Value="False">
+                                <Trigger.EnterActions>
+                                    <BeginStoryboard x:Name="BeginStoryboardCheckedFalse" Storyboard="{StaticResource StoryboardIsCheckedOff}" />
+                                    <RemoveStoryboard BeginStoryboardName="BeginStoryboardCheckedTrue" />
+                                </Trigger.EnterActions>
+                                <Setter TargetName="ForegroundPanel" Property="Background" Value="Gray" />
+                            </Trigger>
+                            <Trigger Property="IsEnabled" Value="false">
+                                <Setter Property="Foreground" Value="{DynamicResource {x:Static SystemColors.GrayTextBrushKey}}"/>
+                                <Setter TargetName="ForegroundPanel" Property="Background" Value="LightGray" />
+                                <Setter TargetName="ForegroundPanel" Property="BorderBrush" Value="DarkGray" />
+                                <Setter TargetName="CheckFlag" Property="Background" Value="Gray" />
+                                <Setter TargetName="CheckFlag" Property="Opacity" Value="0.3" />
+                                <Setter TargetName="CheckFlag" Property="BorderBrush" Value="DarkGray" />
+                                <Setter TargetName="CheckFlag" Property="Effect" Value="{x:Null}" />
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+    </base:BaseSubView.Resources>
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition/>
+            <ColumnDefinition Width="1"/>
+            <ColumnDefinition Width="3*"/>
+        </Grid.ColumnDefinitions>
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="80"/>
+                <RowDefinition/>
+            </Grid.RowDefinitions>
+            <WrapPanel >
+                <StackPanel VerticalAlignment="Center" Margin="10 10 0 0">
+                    <materialDesign:PackIcon Kind="AccountCog" Width="30" Height="30" Foreground="{DynamicResource Button.Static.Foreground}"/>
+                </StackPanel>
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10 10 0 0">
+                    <TextBlock   FontSize="30"  Text="{DynamicResource menu_setTitle}"/>
+                </StackPanel>
+            </WrapPanel>
+
+            <StackPanel Grid.Row="1" HorizontalAlignment="Center">
+                <ListView x:Name="scrollListView" SelectionMode="Single">
+                    <ListViewItem x:Name="cameraSet_ListViewItem" PreviewMouseLeftButtonDown="ListViewItem_MouseLeftButtonDown" Tag="{Binding ElementName=cameraSet_TextBolck}">
+                        <WrapPanel>
+                            <materialDesign:PackIcon Kind="Camera" Width="20" Height="20" />
+                            <TextBlock d:Text="相机" Margin="5 0 0 0" Text="{DynamicResource param_cameraSet}"/>
+                        </WrapPanel>
+                    </ListViewItem>
+                    <ListViewItem x:Name="markBoardSet_ListViewItem" PreviewMouseLeftButtonDown="ListViewItem_MouseLeftButtonDown" Tag="{Binding ElementName=markBoard_TextBlock}">
+                        <WrapPanel>
+                            <materialDesign:PackIcon Kind="KeyboardOutline" Width="20" Height="20" />
+                            <TextBlock d:Text="标记板" Margin="5 0 0 0" Text="{DynamicResource param_boardSet}"/>
+                        </WrapPanel>
+                    </ListViewItem>
+                    <ListViewItem x:Name="locate_ListViewItem" PreviewMouseLeftButtonDown="ListViewItem_MouseLeftButtonDown" Tag="{Binding ElementName=locate_TextBlock}">
+                        <WrapPanel>
+                            <materialDesign:PackIcon Kind="CameraMarker" Width="20" Height="20"   />
+                            <TextBlock d:Text="定位识别" Margin="5 0 0 0" Text="{DynamicResource param_locateSet}"/>
+                        </WrapPanel>
+                    </ListViewItem>
+                    <ListViewItem x:Name="systemGlobalParam_ListViewItem" PreviewMouseLeftButtonDown="ListViewItem_MouseLeftButtonDown" Tag="{Binding ElementName=sysGlobal_TextBlock}">
+                        <WrapPanel>
+                            <materialDesign:PackIcon Kind="ApplicationCogOutline" Width="20" Height="20"/>
+                            <TextBlock d:Text="全局参数" Margin="5 0 0 0" Text="{DynamicResource param_sys_globalParam}"/>
+                        </WrapPanel>
+                    </ListViewItem>
+                    <ListViewItem  x:Name="gunSet_ListViewItem" PreviewMouseLeftButtonDown="ListViewItem_MouseLeftButtonDown" Tag="{Binding ElementName=gunSet_TextBlock}">
+                        <WrapPanel>
+                            <materialDesign:PackIcon Kind="PipeWrench" Width="20" Height="20"  />
+                            <TextBlock d:Text="电枪" Margin="5 0 0 0" Text="{DynamicResource param_gunSet}"/>
+                        </WrapPanel>
+                    </ListViewItem>
+                    <ListViewItem x:Name="deviation_ListViewItem" PreviewMouseLeftButtonDown="ListViewItem_MouseLeftButtonDown" Tag="{Binding ElementName=deviation_TextBlock}">
+                        <WrapPanel>
+                            <materialDesign:PackIcon Kind="SwapVerticalCircleOutline" Width="20" Height="20"/>
+                            <TextBlock d:Text="来料偏差" Margin="5 0 0 0" Text="{DynamicResource param_deviationSet}"/>
+                        </WrapPanel>
+                    </ListViewItem>
+                    <ListViewItem x:Name="systemParam_ListViewItem" PreviewMouseLeftButtonDown="ListViewItem_MouseLeftButtonDown" Tag="{Binding ElementName=sys_TextBlock}">
+                        <WrapPanel>
+                            <materialDesign:PackIcon Kind="CogOutline" Width="20" Height="20"/>
+                            <TextBlock d:Text="系统" Margin="5 0 0 0" Text="{DynamicResource param_sysSet}"/>
+                        </WrapPanel>
+                    </ListViewItem>
+                    <ListViewItem x:Name="BarcodeGun_ListViewItem" PreviewMouseLeftButtonDown="ListViewItem_MouseLeftButtonDown" Tag="{Binding ElementName=BarcodeGun_TextBlock}">
+                        <WrapPanel>
+                            <materialDesign:PackIcon Kind="SerialPort" Width="20" Height="20" />
+                            <TextBlock d:Text="扫码枪" Margin="5 0 0 0" Text="{DynamicResource param_BarcodeGunSet}"/>
+                        </WrapPanel>
+                    </ListViewItem>
+                    <ListViewItem x:Name="server_ListViewItem" PreviewMouseLeftButtonDown="ListViewItem_MouseLeftButtonDown" Visibility="Collapsed" Tag="{Binding ElementName=server_TextBlock}">
+                        <WrapPanel>
+                            <materialDesign:PackIcon Kind="ServerMinus" Width="20" Height="20"/>
+                            <TextBlock d:Text="服务器" Margin="5 0 0 0" Text="{DynamicResource param_serverSet}"/>
+                        </WrapPanel>
+                    </ListViewItem>
+                    <ListViewItem x:Name="mainPageMenu_ListViewItem" PreviewMouseLeftButtonDown="ListViewItem_MouseLeftButtonDown" Tag="{Binding ElementName=menu_TextBlock}">
+                        <WrapPanel>
+                            <materialDesign:PackIcon Kind="MicrosoftXboxControllerMenu" Width="20" Height="20"/>
+                            <TextBlock d:Text="主界面" Margin="5 0 0 0" Text="{DynamicResource param_mainPage}"/>
+                        </WrapPanel>
+                    </ListViewItem>
+                    <ListViewItem x:Name="debugOption_ListViewItem" PreviewMouseLeftButtonDown="ListViewItem_MouseLeftButtonDown" Tag="{Binding ElementName=debugOption_TextBlock}">
+                        <WrapPanel>
+                            <materialDesign:PackIcon Kind="CogOutline" Width="20" Height="20"/>
+                            <TextBlock d:Text="调试选项" Margin="5 0 0 0" Text="{DynamicResource param_debugOption}"/>
+                        </WrapPanel>
+                    </ListViewItem>
+                </ListView>
+            </StackPanel>
+        </Grid>
+        <GridSplitter Grid.Column="1" HorizontalAlignment="Stretch" IsEnabled="False"/>
+
+        <ScrollViewer x:Name="set_ScrollViewer" Grid.Column="2" VerticalScrollBarVisibility="Auto" >
+            <StackPanel Width="900" HorizontalAlignment="Left" MaxWidth="1000">
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10 10 0 0">
+                    <TextBlock x:Name="cameraSet_TextBolck"  FontSize="25" d:Text="相机" Text="{DynamicResource param_cameraSet}"/>
+                </StackPanel>
+                <materialDesign:Card Margin="20">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <WrapPanel>
+                                <Label VerticalContentAlignment="Center" d:Content="相机总数:" Content="{DynamicResource param_camera_total}" />
+                                <TextBox Visibility="Collapsed" x:Name="param_camera_total_TextBox" LostFocus="param_camera_total_TextBox_LostFocus" MouseDoubleClick="param_TextBox_MouseDoubleClick"/>
+                                <ComboBox x:Name="param_camera_total_ComboBox" SelectionChanged="param_camera_total_ComboBox_SelectionChanged" SelectedIndex="0">
+                                    <ComboBox.ItemsSource>
+                                        <x:Array Type="sys:Int32">
+                                            <sys:Int32>1</sys:Int32>
+                                            <sys:Int32>2</sys:Int32>
+                                            <sys:Int32>3</sys:Int32>
+                                            <sys:Int32>4</sys:Int32>
+                                        </x:Array>
+                                    </ComboBox.ItemsSource>
+                                </ComboBox>
+                            </WrapPanel>
+                            <WrapPanel Margin="0 10 0 0">
+                                <Label VerticalContentAlignment="Center" d:Content="相机编号:" Content="{DynamicResource param_camera_no}"  />
+                                <ComboBox x:Name="param_camera_no_ComboBox" SelectionChanged="param_camera_no_ComboBox_SelectionChanged"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label VerticalContentAlignment="Center" d:Content="相机SN:" Content="{DynamicResource param_camera_SN}"  />
+                                <TextBox IsReadOnly="True" x:Name="param_camera_SN_TextBox" TextChanged="param_camera_SN_TextBox_TextChanged"/>
+                            </WrapPanel>
+                            <ListBox Margin="0 5 0 0" Height="100" x:Name="param_camera_reNewList_ListBox" SelectionChanged="param_camera_reNewList_ListBox_SelectionChanged"/>
+                            <Button d:Content="刷新相机列表" x:Name="param_camera_reNewList_Button" Margin="0 5 0 0 " Content="{DynamicResource param_camera_reNewList}" Width="120" Height="26" Style="{StaticResource MaterialDesignFlatButton}" materialDesign:ButtonProgressAssist.IsIndicatorVisible="False" materialDesign:ButtonProgressAssist.IsIndeterminate="True"    Click="Button_Click_reNewCamreaList" HorizontalAlignment="Center" VerticalAlignment="Bottom" />
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="5 70 0 0">
+                            <StackPanel Margin="0 -20 0 0">
+                                <WrapPanel>
+                                    <Label x:Name="param_camera_status_filter_label" Width="100" Content="{DynamicResource param_camera_status_filter}"/>
+                                    <CheckBox Name="param_camera_status_filter_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_camera_status_filter_checker_CheckedChanged" Unchecked="param_camera_status_filter_checker_CheckedChanged"/>
+                                </WrapPanel>
+                            </StackPanel>
+                            <GroupBox Header="{DynamicResource param_camera_locate}"  Margin="0 15 0 0">
+                                <StackPanel>
+                                    <WrapPanel>
+                                        <Label x:Name="param_camera_locateExptime_label" Content="{DynamicResource param_camera_locateExptime}"/>
+                                        <TextBox x:Name="param_camera_locateExptime_TextBox"  LostFocus="param_camera_locateExptime_TextBox_LostFocus" MouseDoubleClick="param_TextBox_MouseDoubleClick"/>
+                                    </WrapPanel>
+                                    <WrapPanel>
+                                        <Label x:Name="param_camera_locategain_label" Content="{DynamicResource param_camera_locategain}"/>
+                                        <TextBox x:Name="param_camera_locategain_TextBox" LostFocus="param_camera_locategain_TextBox_LostFocus" MouseDoubleClick="param_TextBox_MouseDoubleClick"/>
+                                    </WrapPanel>
+                                    <WrapPanel>
+                                        <Label x:Name="param_camera_locateAnaloggain_label" Content="{DynamicResource param_camera_locateAnaloggain}"/>
+                                        <TextBox x:Name="param_camera_locateAnaloggain_TextBox" LostFocus="param_camera_locateAnaloggain_TextBox_LostFocus" MouseDoubleClick="param_TextBox_MouseDoubleClick"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </GroupBox>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Margin="5 95 0 0">
+                            <GroupBox Header="{DynamicResource param_camera_deviation}">
+                                <StackPanel>
+                                    <WrapPanel>
+                                        <Label Content="{DynamicResource param_camera_devExptime}" />
+                                        <TextBox x:Name="param_camera_devExptime_TextBox" LostFocus="param_camera_devExptime_TextBox_LostFocus" MouseDoubleClick="param_TextBox_MouseDoubleClick"/>
+                                    </WrapPanel>
+                                    <WrapPanel>
+                                        <Label Content="{DynamicResource param_camera_devgain}" />
+                                        <TextBox x:Name="param_camera_devgain_TextBox" LostFocus="param_camera_devgain_TextBox_LostFocus" MouseDoubleClick="param_TextBox_MouseDoubleClick"/>
+                                    </WrapPanel>
+                                    <WrapPanel>
+                                        <Label Content="{DynamicResource param_camera_devAnaloggain}" />
+                                        <TextBox x:Name="param_camera_devAnaloggain_TextBox" LostFocus="param_camera_devAnaloggain_TextBox_LostFocus" MouseDoubleClick="param_TextBox_MouseDoubleClick"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </GroupBox>
+                        </StackPanel>
+                        <StackPanel Grid.Column="3" Margin="5 95 0 0" Visibility="Visible">
+                            <GroupBox x:Name="param_camera_color_groupbox" Header="{DynamicResource param_camera_color}">
+                                <StackPanel>
+                                    <WrapPanel >
+                                        <Label x:Name="param_camera_colorAutoExptime_label" Content="{DynamicResource param_camera_colorAutoExptime}"  />
+                                        <ComboBox x:Name="param_camera_colorAutoExptime_combobox" SelectionChanged="param_camera_colorAutoExptime_combobox_SelectionChanged">
+                                            <ComboBoxItem Content="{DynamicResource param_camera_colorAutoExptimeOpen}"/>
+                                            <ComboBoxItem Content="{DynamicResource param_camera_colorAutoExptimeClose}"/>
+                                        </ComboBox>
+                                    </WrapPanel>
+                                    <WrapPanel>
+                                        <Label x:Name="param_camera_colorExptime_label" Content="{DynamicResource param_camera_colorExptime}" />
+                                        <TextBox x:Name="param_camera_colorExptime_TextBox" LostFocus="param_camera_colorExptime_TextBox_LostFocus" MouseDoubleClick="param_TextBox_MouseDoubleClick"/>
+                                    </WrapPanel>
+                                    <WrapPanel Visibility="Collapsed">
+                                        <Label x:Name="param_camera_colorRGain_label" Content="{DynamicResource param_camera_colorRGain}" />
+                                        <TextBox x:Name="param_camera_colorRGain_TextBox" LostFocus="param_camera_colorRGain_TextBox_LostFocus" MouseDoubleClick="param_TextBox_MouseDoubleClick"/>
+                                    </WrapPanel>
+                                    <WrapPanel Visibility="Collapsed">
+                                        <Label Content="{DynamicResource param_camera_colorGGain}" />
+                                        <TextBox x:Name="param_camera_colorGGain_TextBox" LostFocus="param_camera_colorGGain_TextBox_LostFocus" MouseDoubleClick="param_TextBox_MouseDoubleClick"/>
+                                    </WrapPanel>
+                                    <WrapPanel Visibility="Collapsed">
+                                        <Label Content="{DynamicResource param_camera_colorBGain}" />
+                                        <TextBox x:Name="param_camera_colorBGain_TextBox" LostFocus="param_camera_colorBGain_TextBox_LostFocus" MouseDoubleClick="param_TextBox_MouseDoubleClick"/>
+                                    </WrapPanel>
+                                    <WrapPanel>
+                                        <Label x:Name="param_camera_colorAnaloggain_label" Content="{DynamicResource param_camera_colorAnaloggain}" />
+                                        <TextBox x:Name="param_camera_colorAnaloggain_TextBox" LostFocus="param_camera_colorAnaloggain_TextBox_LostFocus" MouseDoubleClick="param_TextBox_MouseDoubleClick" Cursor="Arrow"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </GroupBox>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10 10 0 0">
+                    <TextBlock x:Name="markBoard_TextBlock" FontSize="25" d:Text="标记板" Text="{DynamicResource param_boardSet}"/>
+                </StackPanel>
+                <materialDesign:Card  Margin="20">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <WrapPanel>
+                                <Label d:Content="标记板总数:" Content="{DynamicResource param_board_total}" />
+                                <TextBox x:Name="param_board_total_TextBox" LostFocus="param_board_total_TextBox_LostFocus" SelectionStart="12" />
+                            </WrapPanel>
+                            <WrapPanel Margin="0 0 0 0">
+                                <Label d:Content="标记板ID:" Content="{DynamicResource param_board_no}"  />
+                                <ComboBox x:Name="param_board_no_ComboBox" SelectionChanged="param_board_no_ComboBox_SelectionChanged"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="对应电枪ID:" Content="{DynamicResource param_cor_gun_gunno}"  />
+                                <ComboBox x:Name="param_board_gunno_ComboBox" SelectionChanged="param_board_gunno_ComboBox_SelectionChanged" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="标记板颜色:" Content="{DynamicResource param_board_color}"  />
+                                <ComboBox x:Name="param_board_color_combox"
+                                          d:SelectedIndex="0"
+                                           ToolTip="{Binding SelectedItem, ElementName=param_board_color_combox}"
+                                          SelectionChanged="param_board_color_combox_SelectionChanged">
+                                    <d:ComboBox.ItemsSource>
+                                        <x:Array xmlns:paramlib="clr-namespace:ParamLib;assembly=ParamLib" Type="{x:Type paramlib:CalibBoardType_3_4}">
+                                            <paramlib:CalibBoardType_3_4>AX5022_1111_0111_1101</paramlib:CalibBoardType_3_4>
+                                        </x:Array>
+                                    </d:ComboBox.ItemsSource>
+                                    <ComboBox.ItemTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Border Name="board" Background="Black" CornerRadius="3" Margin="0,0,6,0" Padding="1">
+                                                    <ItemsControl ItemsSource="{Binding Path=., Converter={x:Static local:BoardColorConverter.Instance}}">
+                                                        <ItemsControl.ItemsPanel>
+                                                            <ItemsPanelTemplate>
+                                                                <UniformGrid Rows="3" Columns="4" Width="30" Height="20"/>
+                                                            </ItemsPanelTemplate>
+                                                        </ItemsControl.ItemsPanel>
+                                                        <ItemsControl.ItemTemplate>
+                                                            <DataTemplate>
+                                                                <Ellipse Name="dot" Width="3" Height="3" HorizontalAlignment="Center" VerticalAlignment="Center" Fill="Black"/>
+                                                                <DataTemplate.Triggers>
+                                                                    <DataTrigger Binding="{Binding}" Value="True">
+                                                                        <Setter TargetName="dot" Property="Fill" Value="White"/>
+                                                                    </DataTrigger>
+                                                                </DataTemplate.Triggers>
+                                                            </DataTemplate>
+                                                        </ItemsControl.ItemTemplate>
+                                                    </ItemsControl>
+                                                </Border>
+                                                <TextBlock VerticalAlignment="Center" Text="{Binding Converter={x:Static local:BoardTextConverter.Instance}}"/>
+                                            </StackPanel>
+                                            <DataTemplate.Triggers>
+                                                <DataTrigger Binding="{Binding Path=., Converter={x:Static local:BoardColorConverter.Instance}}" Value="{x:Null}">
+                                                    <Setter TargetName="board" Property="Visibility" Value="Collapsed"/>
+                                                </DataTrigger>
+                                            </DataTemplate.Triggers>
+                                        </DataTemplate>
+                                    </ComboBox.ItemTemplate>
+                                    <i:Interaction.Triggers>
+                                        <i:DataTrigger Binding="{Binding ElementName=param_board_markspacing_combox,Path=SelectedItem.Content}" Value="{DynamicResource param_board_markspacing_type1}">
+                                            <i:ChangePropertyAction PropertyName="ItemContainerStyle">
+                                                <i:ChangePropertyAction.Value>
+                                                    <Style TargetType="ComboBoxItem" BasedOn="{StaticResource MaterialDesignListBoxItem}"/>
+                                                </i:ChangePropertyAction.Value>
+                                            </i:ChangePropertyAction>
+                                        </i:DataTrigger>
+                                        <i:DataTrigger Binding="{Binding ElementName=param_board_markspacing_combox,Path=SelectedItem.Content}" Value="{DynamicResource param_board_markspacing_type2}">
+                                            <i:ChangePropertyAction PropertyName="ItemContainerStyle">
+                                                <i:ChangePropertyAction.Value>
+                                                    <Style TargetType="ComboBoxItem" BasedOn="{StaticResource MaterialDesignListBoxItem}">
+                                                        <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                                    </Style>
+                                                </i:ChangePropertyAction.Value>
+                                            </i:ChangePropertyAction>
+                                        </i:DataTrigger>
+                                    </i:Interaction.Triggers>
+                                </ComboBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="标记点位置:" Content="{DynamicResource param_board_markspacing}"  />
+                                <ComboBox x:Name="param_board_markspacing_combox" SelectionChanged="param_board_markspacing_combox_SelectionChanged">
+                                    <ComboBoxItem Content="{DynamicResource param_board_markspacing_type1}"/>
+                                    <ComboBoxItem Content="{DynamicResource param_board_markspacing_type2}"/>
+                                </ComboBox>
+                            </WrapPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <WrapPanel  Margin="0 35 0 0">
+                                <Label d:Content="判定条件:" Content="{DynamicResource param_board_demarcate}"/>
+                                <ComboBox x:Name="param_board_demarcate_combobox" SelectionChanged="param_board_demarcate_combobox_SelectionChanged" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="批头总数:" Content="{DynamicResource param_board_pose_num}" />
+                                <TextBox x:Name="param_board_pose_num_TextBox" LostFocus="param_board_pose_num_TextBox_LostFocus" SelectionStart="12" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="批头ID:" Content="{DynamicResource param_board_pose_id}"/>
+                                <ComboBox x:Name="param_board_pose_id_combobox" SelectionChanged="param_board_pose_id_combobox_SelectionChanged" />
+                            </WrapPanel>
+                        </StackPanel>
+                        <Grid Grid.Column="2">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="80*"/>
+                                <ColumnDefinition Width="20*"/>
+                            </Grid.ColumnDefinitions>
+                            <GroupBox d:Header="标定结果" Grid.Column="0" Header="{DynamicResource menu_calibration_result}" Margin="20 25 0 0">
+                                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                                    <WrapPanel Margin="-20 5 0 0">
+                                        <Label d:Content="X:" x:Name="param_board_demarcateX_Label" Content="{DynamicResource param_board_demarcateX}" HorizontalContentAlignment="Center"/>
+                                        <TextBox x:Name="param_board_demarcateX_TextBox" LostFocus="param_board_demarcateX_TextBox_LostFocus" />
+                                    </WrapPanel>
+                                    <WrapPanel Margin="-20 0 0 0">
+                                        <Label d:Content="Y:" x:Name="param_board_demarcateY_Label" Content="{DynamicResource param_board_demarcateY}" HorizontalContentAlignment="Center"/>
+                                        <TextBox x:Name="param_board_demarcateY_TextBox" LostFocus="param_board_demarcateY_TextBox_LostFocus"/>
+                                    </WrapPanel>
+                                    <WrapPanel Margin="-20 0 0 0">
+                                        <Label d:Content="Z:" x:Name="param_board_demarcateZ_Label" Content="{DynamicResource param_board_demarcateZ}" HorizontalContentAlignment="Center"/>
+                                        <TextBox x:Name="param_board_demarcateZ_TextBox" LostFocus="param_board_demarcateZ_TextBox_LostFocus"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </GroupBox>
+                        </Grid>
+                    </Grid>
+                </materialDesign:Card>
+                <!--定位识别-->
+                <StackPanel x:Name="locateParamTitle" Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10 10 0 0">
+                    <TextBlock x:Name="locate_TextBlock" Margin="0 10 0 0" FontSize="25" d:Text="定位识别" Text="{DynamicResource param_locateSet}"/>
+                </StackPanel>
+                <Grid x:Name="locateGrid">
+                    <materialDesign:Card Margin="20" x:Name="materialDesignBoardOne" IsVisibleChanged="materialDesignBoardOne_IsVisibleChanged">
+                        <Grid Margin="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*" />
+                                <RowDefinition Height="auto" />
+                            </Grid.RowDefinitions>
+                            <StackPanel>
+                                <WrapPanel>
+                                    <Label Content="{DynamicResource param_locate_hthreshold_min}"  Width="100"/>
+                                    <TextBox x:Name="param_locate_hthreshold_min_TextBox" LostFocus="param_locate_hthreshold_min_TextBox_LostFocus" />
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label Content="{DynamicResource param_locate_hthreshold_coef}"  Width="100"/>
+                                    <TextBox x:Name="param_locate_hthreshold_coef_TextBox" LostFocus="param_locate_hthreshold_coef_TextBox_LostFocus" />
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label Content="{DynamicResource param_locate_lthreshold}"  Width="100"/>
+                                    <TextBox x:Name="param_locate_lthreshold_TextBox" LostFocus="param_locate_lthreshold_TextBox_LostFocus" />
+                                </WrapPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1">
+                                <WrapPanel>
+                                    <Label Content="{DynamicResource param_locate_fitDeviation}" />
+                                    <TextBox  x:Name="param_locate_fitDeviation_TextBox" LostFocus="param_locate_fitDeviation_TextBox_LostFocus"/>
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label Content="{DynamicResource param_locate_selectDeviation}" />
+                                    <TextBox x:Name="param_locate_selectDeviation_TextBox" LostFocus="param_locate_selectDeviation_TextBox_LostFocus"/>
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label Content="{DynamicResource param_locate_contourArea}" />
+                                    <TextBox x:Name="param_locate_contourArea_TextBox" LostFocus="param_locate_contourArea_TextBox_LostFocus"/>
+                                </WrapPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2">
+                                <WrapPanel>
+                                    <Label Content="{DynamicResource param_locate_roundness}"  Width="100"/>
+                                    <TextBox x:Name="param_locate_roundness_TextBox" LostFocus="param_locate_roundness_TextBox_LostFocus"/>
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label Content="{DynamicResource param_locate_grayScaleDeviation}" Width="100"/>
+                                    <TextBox x:Name="param_locate_grayScaleDeviation_TextBox" LostFocus="param_locate_grayScaleDeviation_TextBox_LostFocus"/>
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label Content="{DynamicResource param_locate_querySocpe}" Width="100"/>
+                                    <TextBox x:Name="param_locate_querySocpe_TextBox" LostFocus="param_locate_querySocpe_TextBox_LostFocus"/>
+                                </WrapPanel>
+                            </StackPanel>
+
+                            <Grid Margin="0 0 0 0" HorizontalAlignment="Stretch" Grid.Row="1" Grid.ColumnSpan="3">
+                                <Expander x:Name="expanderOne" IsExpanded="False">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition/>
+                                            <ColumnDefinition/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <StackPanel>
+                                            <WrapPanel>
+                                                <Label Content="{DynamicResource param_locate_cornerYDis}"  Width="100"/>
+                                                <TextBox x:Name="param_locate_cornerYDis_TextBox" LostFocus="param_locate_cornerYDis_TextBox_LostFocus" />
+                                            </WrapPanel>
+                                            <WrapPanel>
+                                                <Label Content="{DynamicResource param_locate_filterFarthest3DPointDis}"  Width="100"/>
+                                                <TextBox x:Name="param_locate_filterFarthest3DPointDis_TextBox"  LostFocus="param_locate_filterFarthest3DPointDis_TextBox_LostFocus" />
+                                            </WrapPanel>
+                                            <WrapPanel>
+                                                <Label Content="{DynamicResource param_locate_filterClosest3DPointDis}"  Width="100"/>
+                                                <TextBox  x:Name="param_locate_filterClosest3DPointDis_TextBox" LostFocus="param_locate_filterClosest3DPointDis_TextBox_LostFocus" />
+                                            </WrapPanel>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="1">
+                                            <WrapPanel>
+                                                <Label Content="{DynamicResource param_locate_cluster3DPointDis}"  Width="100"/>
+                                                <TextBox  x:Name="param_locate_cluster3DPointDis_TextBox" LostFocus="param_locate_cluster3DPointDis_TextBox_LostFocus"/>
+                                            </WrapPanel>
+                                            <WrapPanel>
+                                                <Label Content="{DynamicResource param_locate_thetaMin}"  Width="100"/>
+                                                <TextBox x:Name="param_locate_thetaMin_TextBox" LostFocus="param_locate_thetaMin_TextBox_LostFocus" />
+                                            </WrapPanel>
+                                            <WrapPanel>
+                                                <Label Content="{DynamicResource param_locate_thetaMax}"  Width="100"/>
+                                                <TextBox x:Name="param_locate_thetaMax_TextBox" LostFocus="param_locate_thetaMax_TextBox_LostFocus" />
+                                            </WrapPanel>
+                                        </StackPanel>
+
+                                        <StackPanel Grid.Column="2">
+                                            <WrapPanel>
+                                                <Label Content="{DynamicResource param_locate_filter3DCulsterDis}"  Width="100"/>
+                                                <TextBox x:Name="param_locate_filter3DCulsterDis_TextBox" LostFocus="param_locate_filter3DCulsterDis_TextBox_LostFocus" />
+                                            </WrapPanel>
+                                        </StackPanel>
+                                    </Grid>
+
+                                </Expander>
+                            </Grid>
+
+                        </Grid>
+
+                    </materialDesign:Card>
+                    <materialDesign:Card Margin="20" x:Name="materialDesignBoardTwo" Height="Auto">
+                        <Grid Margin="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <WrapPanel>
+                                    <Label d:Content="定位识别高度(mm):" Content="{DynamicResource param_locate_height}"  Width="130"/>
+                                    <TextBox x:Name="param_locate_height_TextBox" LostFocus="param_locate_height_TextBox_LostFocus" />
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label d:Content="识别高度范围(mm):" Content="{DynamicResource param_locate_depth_field}" Width="130"/>
+                                    <TextBox x:Name="param_locate_depth_field_TextBox" LostFocus="param_locate_depth_field_TextBox_LostFocus" />
+                                </WrapPanel>
+                                <!--<WrapPanel>
+                                    <Label Content="{DynamicResource param_locate_median_filter}" />
+                                    <CheckBox Name="param_locate_median_filter_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_location_median_filter_checker_CheckedChanged" Unchecked="param_location_median_filter_checker_CheckedChanged" Content="{Binding ElementName=param_locate_median_filter_checker, Path=IsChecked}" />
+                                </WrapPanel>-->
+                            </StackPanel>
+                        </Grid>
+                    </materialDesign:Card>
+                </Grid>
+                <Grid x:Name="locateTemplateGrid" Visibility="Collapsed">
+                    <materialDesign:Card Margin="20">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Margin="10 10 0 5"  FontFamily="微软雅黑" Text="{DynamicResource param_deviation_templete_current}" />
+                                <TextBlock Margin="10 10 0 5"  FontFamily="微软雅黑" Text="{Binding Name}" DataContext="{Binding SelectedItem, ElementName=tabLocateTemplate}" />
+                            </StackPanel>
+                            <TabControl x:Name="tabLocateTemplate" TabStripPlacement="Top" Style="{StaticResource MaterialDesignTemplateTabControl}" ItemsSource="{Binding TemplateList}" SelectedIndex="{Binding TemplateIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0 10 1 0" BorderThickness="0" Background="Transparent">
+                                <TabControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <ContentPresenter Content="{Binding Name}"/>
+                                    </DataTemplate>
+                                </TabControl.ItemTemplate>
+                                <TabControl.ContentTemplate>
+                                    <DataTemplate>
+                                        <Border>
+                                            <!--定位识别参数模板-->
+                                            <Grid Margin="10">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition/>
+                                                    <ColumnDefinition/>
+                                                    <ColumnDefinition/>
+                                                </Grid.ColumnDefinitions>
+                                                <Grid.RowDefinitions>
+                                                    <RowDefinition Height="*" />
+                                                    <RowDefinition Height="auto" />
+                                                </Grid.RowDefinitions>
+
+                                                <StackPanel>
+                                                    <WrapPanel>
+                                                        <Label Content="{DynamicResource param_locate_hthreshold_min}"  Width="100"/>
+                                                        <TextBox x:Name="txtThreshValue_H_MIN" Tag="CalibParam.ThreshValue_H_MIN.param_locate_hthreshold_min" Text="{Binding CalibParam.ThreshValue_H_MIN, Mode=OneTime}">
+                                                            <i:Interaction.Triggers>
+                                                                <i:EventTrigger EventName="LostFocus">
+                                                                    <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtThreshValue_H_MIN}"/>
+                                                                </i:EventTrigger>
+                                                            </i:Interaction.Triggers>
+                                                        </TextBox>
+                                                    </WrapPanel>
+                                                    <WrapPanel>
+                                                        <Label Content="{DynamicResource param_locate_hthreshold_coef}"  Width="100"/>
+                                                        <TextBox x:Name="txtThreshValue_H" Tag="CalibParam.ThreshValue_H.param_locate_hthreshold_coef" Text="{Binding CalibParam.ThreshValue_H, Mode=OneTime}">
+                                                            <i:Interaction.Triggers>
+                                                                <i:EventTrigger EventName="LostFocus">
+                                                                    <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtThreshValue_H}"/>
+                                                                </i:EventTrigger>
+                                                            </i:Interaction.Triggers>
+                                                        </TextBox>
+                                                    </WrapPanel>
+                                                    <WrapPanel>
+                                                        <Label Content="{DynamicResource param_locate_lthreshold}"  Width="100"/>
+
+                                                        <TextBox x:Name="txtThreshValue_L" Tag="CalibParam.ThreshValue_L.param_locate_lthreshold" Text="{Binding CalibParam.ThreshValue_L, Mode=OneTime}">
+                                                            <i:Interaction.Triggers>
+                                                                <i:EventTrigger EventName="LostFocus">
+                                                                    <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtThreshValue_L}"/>
+                                                                </i:EventTrigger>
+                                                            </i:Interaction.Triggers>
+                                                        </TextBox>
+                                                    </WrapPanel>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1">
+                                                    <WrapPanel>
+                                                        <Label Content="{DynamicResource param_locate_fitDeviation}" />
+
+                                                        <TextBox x:Name="txtRadius" Tag="CalibParam.Radius.param_locate_fitDeviation" Text="{Binding CalibParam.Radius, Mode=OneTime}">
+                                                            <i:Interaction.Triggers>
+                                                                <i:EventTrigger EventName="LostFocus">
+                                                                    <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtRadius}"/>
+                                                                </i:EventTrigger>
+                                                            </i:Interaction.Triggers>
+                                                        </TextBox>
+                                                    </WrapPanel>
+                                                    <WrapPanel>
+                                                        <Label Content="{DynamicResource param_locate_selectDeviation}" />
+
+                                                        <TextBox x:Name="txtFind" Tag="CalibParam.Find.param_locate_selectDeviation" Text="{Binding CalibParam.Find, Mode=OneTime}">
+                                                            <i:Interaction.Triggers>
+                                                                <i:EventTrigger EventName="LostFocus">
+                                                                    <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtFind}"/>
+                                                                </i:EventTrigger>
+                                                            </i:Interaction.Triggers>
+                                                        </TextBox>
+                                                    </WrapPanel>
+                                                    <WrapPanel>
+                                                        <Label Content="{DynamicResource param_locate_contourArea}" />
+
+                                                        <TextBox x:Name="txtArea" Tag="CalibParam.Area.param_locate_contourArea" Text="{Binding CalibParam.Area, Mode=OneTime}">
+                                                            <i:Interaction.Triggers>
+                                                                <i:EventTrigger EventName="LostFocus">
+                                                                    <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtArea}"/>
+                                                                </i:EventTrigger>
+                                                            </i:Interaction.Triggers>
+                                                        </TextBox>
+                                                    </WrapPanel>
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="2">
+                                                    <WrapPanel>
+                                                        <Label Content="{DynamicResource param_locate_roundness}"  Width="100"/>
+
+                                                        <TextBox x:Name="txtRound" Tag="CalibParam.Round.param_locate_roundness" Text="{Binding CalibParam.Round, Mode=OneTime}">
+                                                            <i:Interaction.Triggers>
+                                                                <i:EventTrigger EventName="LostFocus">
+                                                                    <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtRound}"/>
+                                                                </i:EventTrigger>
+                                                            </i:Interaction.Triggers>
+                                                        </TextBox>
+
+                                                    </WrapPanel>
+                                                    <WrapPanel>
+                                                        <Label Content="{DynamicResource param_locate_grayScaleDeviation}" Width="100"/>
+
+                                                        <TextBox x:Name="txtDelta" Tag="CalibParam.Delta.param_locate_grayScaleDeviation" Text="{Binding CalibParam.Delta, Mode=OneTime}">
+                                                            <i:Interaction.Triggers>
+                                                                <i:EventTrigger EventName="LostFocus">
+                                                                    <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtDelta}"/>
+                                                                </i:EventTrigger>
+                                                            </i:Interaction.Triggers>
+                                                        </TextBox>
+                                                    </WrapPanel>
+                                                    <WrapPanel>
+                                                        <Label Content="{DynamicResource param_locate_querySocpe}" Width="100"/>
+
+                                                        <TextBox x:Name="txtValue" Tag="CalibParam.Value.param_locate_querySocpe" Text="{Binding CalibParam.Value, Mode=OneTime}">
+                                                            <i:Interaction.Triggers>
+                                                                <i:EventTrigger EventName="LostFocus">
+                                                                    <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtValue}"/>
+                                                                </i:EventTrigger>
+                                                            </i:Interaction.Triggers>
+                                                        </TextBox>
+                                                    </WrapPanel>
+                                                </StackPanel>
+
+                                                <Grid Margin="0 0 0 0" HorizontalAlignment="Stretch" Grid.Row="1" Grid.ColumnSpan="3">
+                                                    <Expander x:Name="templateExpander" IsExpanded="True" Loaded="templateExpander_Loaded">
+                                                        <Grid>
+                                                            <Grid.ColumnDefinitions>
+                                                                <ColumnDefinition/>
+                                                                <ColumnDefinition/>
+                                                                <ColumnDefinition/>
+                                                            </Grid.ColumnDefinitions>
+
+                                                            <StackPanel>
+                                                                <WrapPanel>
+                                                                    <Label Content="{DynamicResource param_locate_cornerYDis}"  Width="100"/>
+
+                                                                    <TextBox x:Name="txtCornerYDis" Tag="CalibParam.CornerYDis.param_locate_cornerYDis" Text="{Binding CalibParam.CornerYDis, Mode=OneTime}">
+                                                                        <i:Interaction.Triggers>
+                                                                            <i:EventTrigger EventName="LostFocus">
+                                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtCornerYDis}"/>
+                                                                            </i:EventTrigger>
+                                                                        </i:Interaction.Triggers>
+                                                                    </TextBox>
+                                                                </WrapPanel>
+                                                                <WrapPanel>
+                                                                    <Label Content="{DynamicResource param_locate_filterFarthest3DPointDis}"  Width="100"/>
+
+                                                                    <TextBox x:Name="txtFilterFarthest3DPointDis" Tag="CalibParam.FilterFarthest3DPointDis.param_locate_filterFarthest3DPointDis" Text="{Binding CalibParam.FilterFarthest3DPointDis, Mode=OneTime}">
+                                                                        <i:Interaction.Triggers>
+                                                                            <i:EventTrigger EventName="LostFocus">
+                                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtFilterFarthest3DPointDis}"/>
+                                                                            </i:EventTrigger>
+                                                                        </i:Interaction.Triggers>
+                                                                    </TextBox>
+                                                                </WrapPanel>
+                                                                <WrapPanel>
+                                                                    <Label Content="{DynamicResource param_locate_filterClosest3DPointDis}"  Width="100"/>
+
+                                                                    <TextBox x:Name="txtFilterClosest3DPointDis" Tag="CalibParam.FilterClosest3DPointDis.param_locate_filterClosest3DPointDis" Text="{Binding CalibParam.FilterClosest3DPointDis, Mode=OneTime}">
+                                                                        <i:Interaction.Triggers>
+                                                                            <i:EventTrigger EventName="LostFocus">
+                                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtFilterClosest3DPointDis}"/>
+                                                                            </i:EventTrigger>
+                                                                        </i:Interaction.Triggers>
+                                                                    </TextBox>
+                                                                </WrapPanel>
+                                                            </StackPanel>
+
+                                                            <StackPanel Grid.Column="1">
+                                                                <WrapPanel>
+                                                                    <Label Content="{DynamicResource param_locate_cluster3DPointDis}"  Width="100"/>
+
+                                                                    <TextBox x:Name="txtCluster3DPointDis" Tag="CalibParam.Cluster3DPointDis.param_locate_cluster3DPointDis" Text="{Binding CalibParam.Cluster3DPointDis, Mode=OneTime}">
+                                                                        <i:Interaction.Triggers>
+                                                                            <i:EventTrigger EventName="LostFocus">
+                                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtCluster3DPointDis}"/>
+                                                                            </i:EventTrigger>
+                                                                        </i:Interaction.Triggers>
+                                                                    </TextBox>
+                                                                </WrapPanel>
+                                                                <WrapPanel>
+                                                                    <Label Content="{DynamicResource param_locate_thetaMin}"  Width="100"/>
+
+                                                                    <TextBox x:Name="txtThetaMin" Tag="CalibParam.ThetaMin.param_locate_thetaMin" Text="{Binding CalibParam.ThetaMin, Mode=OneTime}">
+                                                                        <i:Interaction.Triggers>
+                                                                            <i:EventTrigger EventName="LostFocus">
+                                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtThetaMin}"/>
+                                                                            </i:EventTrigger>
+                                                                        </i:Interaction.Triggers>
+                                                                    </TextBox>
+                                                                </WrapPanel>
+                                                                <WrapPanel>
+                                                                    <Label Content="{DynamicResource param_locate_thetaMax}"  Width="100"/>
+
+                                                                    <TextBox x:Name="txtThetaMax" Tag="CalibParam.ThetaMax.param_locate_thetaMax" Text="{Binding CalibParam.ThetaMax, Mode=OneTime}">
+                                                                        <i:Interaction.Triggers>
+                                                                            <i:EventTrigger EventName="LostFocus">
+                                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtThetaMax}"/>
+                                                                            </i:EventTrigger>
+                                                                        </i:Interaction.Triggers>
+                                                                    </TextBox>
+                                                                </WrapPanel>
+                                                            </StackPanel>
+
+                                                            <StackPanel Grid.Column="2">
+                                                                <WrapPanel>
+                                                                    <Label Content="{DynamicResource param_locate_filter3DCulsterDis}"  Width="100"/>
+
+                                                                    <TextBox x:Name="txtFilter3DCulsterDis" Tag="CalibParam.Filter3DCulsterDis.param_locate_filter3DCulsterDis" Text="{Binding CalibParam.Filter3DCulsterDis, Mode=OneTime}">
+                                                                        <i:Interaction.Triggers>
+                                                                            <i:EventTrigger EventName="LostFocus">
+                                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtFilter3DCulsterDis}"/>
+                                                                            </i:EventTrigger>
+                                                                        </i:Interaction.Triggers>
+                                                                    </TextBox>
+                                                                </WrapPanel>
+                                                            </StackPanel>
+                                                        </Grid>
+
+                                                    </Expander>
+                                                </Grid>
+
+                                            </Grid>
+                                        </Border>
+                                    </DataTemplate>
+                                </TabControl.ContentTemplate>
+                            </TabControl>
+
+                        </StackPanel>
+
+                    </materialDesign:Card>
+                </Grid>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10 10 0 0">
+                    <TextBlock x:Name="sysGlobal_TextBlock" Margin="0 10 0 0" FontSize="25" d:Text="全局参数" Text="{DynamicResource param_sys_globalParam}"/>
+                </StackPanel>
+                <materialDesign:Card Margin="20">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid Grid.Column="0">
+                            <StackPanel>
+                                <WrapPanel>
+                                    <Label d:Content="运行模式:" Content="{DynamicResource param_sys_runningMode}" />
+                                    <ComboBox x:Name="param_sys_runningMode_combobox" SelectionChanged="param_sys_runningMode_combobox_SelectionChanged">
+                                        <ComboBoxItem Content="{DynamicResource param_sys_runningMode_online}"/>
+                                        <ComboBoxItem Content="{DynamicResource param_sys_runningMode_standalone}"/>
+                                    </ComboBox>
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label d:Content="触发模式:" Content="{DynamicResource param_sys_triggerMode}" />
+                                    <ComboBox x:Name="param_sys_triggerMode_combobox" SelectionChanged="param_sys_triggerMode_combobox_SelectionChanged"/>
+                                </WrapPanel>
+                            </StackPanel>
+                        </Grid>
+                        <Grid Grid.Column="1">
+                            <StackPanel>
+                                <WrapPanel>
+                                    <Label d:Content="通讯模板:" Content="{DynamicResource param_sysGlobal_commTempleSwitch}" Width="100"/>
+                                    <CheckBox x:Name="param_sysGlobal_commTemplate_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_sysGlobal_commTemplate_checker_CheckedChanged" Unchecked="param_sysGlobal_commTemplate_checker_CheckedChanged" Content="{Binding IsChecked, ElementName=param_sysGlobal_commTemplate_checker}" />
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label d:Content="脚本输入:" Content="{DynamicResource param_sysGlobal_scriptInputSwitch}" Width="100"/>
+                                    <CheckBox x:Name="param_sysGlobal_script_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_sysGlobal_script_checker_CheckedChanged" Unchecked="param_sysGlobal_script_checker_CheckedChanged" Content="{Binding IsChecked, ElementName=param_sysGlobal_script_checker}" />
+                                </WrapPanel>
+                            </StackPanel>
+                        </Grid>
+                    </Grid>
+                </materialDesign:Card>
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10 10 0 0">
+                    <TextBlock x:Name="gunSet_TextBlock" FontSize="25" d:Text="电枪" Text="{DynamicResource param_gunSet}"/>
+                </StackPanel>
+                <materialDesign:Card Margin="20">
+                    <Grid Margin="10">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="auto"/>
+                            <RowDefinition Height="auto"/>
+                        </Grid.RowDefinitions>
+                        <Grid Grid.Row="0">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <StackPanel>
+                                <WrapPanel>
+                                    <Label d:Content="电枪总数:" Content="{DynamicResource param_gun_total}"  />
+                                    <TextBox x:Name="param_gun_total_TextBox" LostFocus="param_gun_total_TextBox_LostFocus"  />
+                                </WrapPanel>
+                                <WrapPanel Margin="0 5 0 0">
+                                    <WrapPanel >
+                                        <Label d:Content="电枪ID:" Content="{DynamicResource param_gun_gunno}"  />
+                                        <ComboBox x:Name="param_gun_gunno_ComboBox" SelectionChanged="param_gun_gunno_ComboBox_SelectionChanged"/>
+                                    </WrapPanel>
+                                    <WrapPanel >
+                                        <Label d:Content="电枪型号:" x:Name="param_gun_type_label" Content="{DynamicResource param_gun_type}"/>
+                                        <ComboBox x:Name="param_gun_type_combobox" ToolTip="{Binding SelectedItem, ElementName=param_gun_type_combobox}" SelectionChanged="param_gun_type_combobox_SelectionChanged"/>
+                                    </WrapPanel>
+                                    <WrapPanel >
+                                        <Label d:Content="通讯方式:" x:Name="param_gun_commumethod_label" Content="{DynamicResource param_gun_commumethod}"  />
+                                        <ComboBox x:Name="param_gun_commumethod_combobox" SelectionChanged="param_gun_commumethod_combobox_SelectionChanged"/>
+                                    </WrapPanel>
+                                </WrapPanel>
+                            </StackPanel>
+                            <WrapPanel Grid.Column="1" Margin="0 35 0 0">
+                                <WrapPanel >
+                                    <Label d:Content="IP:" x:Name="param_gun_ip_label" Content="{DynamicResource param_gun_IP}"  />
+                                    <TextBox x:Name="param_gun_ip_textbox" LostFocus="param_gun_IP_TextBox_TextChanged"/>
+                                </WrapPanel>
+                                <WrapPanel >
+                                    <Label d:Content="Port:" x:Name="param_gun_port_label" Content="{DynamicResource param_gun_port}"  />
+                                    <TextBox x:Name="param_gun_port_textbox" LostFocus="param_gun_port_TextBox_TextChanged" Cursor="Arrow"/>
+                                </WrapPanel>
+                                <WrapPanel Name="param_GunDoOffset_WrapPanel">
+                                    <Label d:Content="电枪触发:" x:Name="param_gun_trigger_label" Content="{DynamicResource param_sys_gun_trigger}"/>
+                                    <CheckBox x:Name="param_gun_trigger_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_GunDoOffset_checker_Checked"  Unchecked="param_GunDoOffset_checker_Checked" />
+                                </WrapPanel>
+                            </WrapPanel>
+                            <WrapPanel Grid.Column="2" Margin="0 35 0 0" Cursor="">
+                                <WrapPanel >
+                                    <Label d:Content="串口号:" x:Name="param_gun_serial_label" Content="{DynamicResource param_gun_serial}"  />
+                                    <ComboBox x:Name="param_gun_serial_combobox" SelectionChanged="param_gun_serial_combobox_SelectionChanged" />
+                                </WrapPanel>
+                                <WrapPanel >
+                                    <Label d:Content="波特率:" x:Name="param_gun_baudrate_label" Content="{DynamicResource param_gun_baudrate}"  />
+                                    <ComboBox x:Name="param_gun_baudrate_combobox" SelectionChanged="param_gun_baudrate_combobox_SelectionChanged" />
+                                </WrapPanel>
+
+                                <WrapPanel >
+                                    <Label d:Content="模板颜741 色:" Content="{DynamicResource param_gun_colorbox}"/>
+                                    <ComboBox SelectedIndex="0" x:Name="param_gun_colorbox_ComboBox" SelectionChanged="param_gun_colorbox_TextBox_SelectionChanged">
+                                        <ComboBox.ItemContainerStyle>
+                                            <Style TargetType="ComboBoxItem" BasedOn="{StaticResource MaterialDesignListBoxItem}">
+                                                <Setter Property="HorizontalContentAlignment" Value="Left" />
+                                            </Style>
+                                        </ComboBox.ItemContainerStyle>
+                                        <ComboBox.ItemTemplate>
+                                            <DataTemplate DataType="{x:Type sys:String}">
+                                                <StackPanel Orientation="Horizontal">
+                                                    <Rectangle Width="20"
+                                                           Height="20"
+                                                           Margin="0,0,10,0"
+                                                           Fill="{Binding}" />
+                                                    <TextBlock Text="{Binding}" />
+                                                </StackPanel>
+                                            </DataTemplate>
+                                        </ComboBox.ItemTemplate>
+                                        <ComboBox.ItemsSource>
+                                            <x:Array Type="{x:Type sys:String}">
+                                                <sys:String>Blue</sys:String>
+                                                <sys:String>Yellow</sys:String>
+                                                <sys:String>Green</sys:String>
+                                                <sys:String>Black</sys:String>
+                                            </x:Array>
+                                        </ComboBox.ItemsSource>
+                                    </ComboBox>
+                                </WrapPanel>
+                                <!--<WrapPanel >
+        <Label>
+            <TextBlock Text="{DynamicResource param_gun_psetnu}"/>
+        </Label>
+        <ComboBox x:Name="param_gun_psetnu_ComboBox"  SelectionChanged="param_gun_psetnu_TextBox_SelectionChanged"/>
+    </WrapPanel>-->
+                            </WrapPanel>
+                        </Grid>
+                        <Grid Grid.Row="1" Name="param_gun_comIOPoint">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Grid Margin="0 10 0 0">
+                                <Grid.ColumnDefinitions>
+                                    <ColumnDefinition/>
+                                    <ColumnDefinition/>
+                                </Grid.ColumnDefinitions>
+                                <GroupBox x:Name="menu_gun_doset_groupbox" Grid.Column="0" Header="{DynamicResource menu_Gun_DOSet}">
+                                    <Grid HorizontalAlignment="Center">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                        </Grid.RowDefinitions>
+                                        <WrapPanel Margin="0 5 0 0">
+                                            <Label Content="{DynamicResource menu_Gun_features}"/>
+                                            <Label Content="{DynamicResource menu_Gun_port}" Width="110" HorizontalContentAlignment="Center"/>
+                                            <Label Content="{DynamicResource menu_Gun_value}" Width="110" HorizontalContentAlignment="Center"/>
+                                        </WrapPanel>
+                                        <WrapPanel Grid.Row="1" Margin="0 5 0 0">
+                                            <Label Content="{DynamicResource menu_Gun_open}"/>
+                                            <ComboBox Margin="20 0 0 0"  x:Name="menu_Gun_open_ComboBox" SelectionChanged="menu_Gun_open_ComboBox_SelectionChanged"/>
+                                            <ComboBox Margin="20 0 0 0" x:Name="menu_Gun_open_value_ComboBox" SelectionChanged="menu_Gun_open_value_ComboBox_SelectionChanged"/>
+                                        </WrapPanel>
+                                        <WrapPanel Grid.Row="2" Margin="0 5 0 0">
+                                            <Label Content="{DynamicResource menu_Gun_close}"/>
+                                            <ComboBox Margin="20 0 0 0"  x:Name="menu_Gun_close_ComboBox" SelectionChanged="menu_Gun_close_ComboBox_SelectionChanged"/>
+                                            <ComboBox Margin="20 0 0 0" x:Name="menu_Gun_close_value_ComboBox" SelectionChanged="menu_Gun_close_value_ComboBox_SelectionChanged"/>
+                                        </WrapPanel>
+                                    </Grid>
+                                </GroupBox>
+
+                                <GroupBox x:Name="menu_gun_ioset_groupbox" Grid.Column="1" Header="{DynamicResource menu_Gun_IOSet}">
+                                    <Grid Height="100" HorizontalAlignment="Center">
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                            <RowDefinition/>
+                                        </Grid.RowDefinitions>
+                                        <WrapPanel Margin="0 5 0 0">
+                                            <Label Content="{DynamicResource menu_Gun_features}"/>
+                                            <Label Content="{DynamicResource menu_Gun_port}" Width="110" HorizontalContentAlignment="Center"/>
+                                            <Label Content="{DynamicResource menu_Gun_value}" Width="110" HorizontalContentAlignment="Center"/>
+                                        </WrapPanel>
+                                        <WrapPanel Grid.Row="1" Margin="0 5 0 0">
+                                            <Label Content="{DynamicResource menu_Gun_OKMessage}"/>
+                                            <ComboBox Margin="20 0 0 0" x:Name="menu_Gun_OKMessage_ComboBox" SelectionChanged="menu_Gun_OKMessage_ComboBox_SelectionChanged"/>
+                                            <ComboBox Margin="20 0 0 0" x:Name="menu_Gun_OKMessage_value_ComboBox" SelectionChanged="menu_Gun_OKMessage_value_ComboBox_SelectionChanged"/>
+
+                                        </WrapPanel>
+
+                                        <WrapPanel Grid.Row="2" Margin="0 5 0 0">
+                                            <Label Content="{DynamicResource menu_Gun_NGMessage}"/>
+                                            <ComboBox Margin="20 0 0 0" x:Name="menu_Gun_NGMessage_ComboBox" SelectionChanged="menu_Gun_NGMessage_ComboBox_SelectionChanged"/>
+
+                                            <ComboBox Margin="20 0 0 0" x:Name="menu_Gun_NGMessage_value_ComboBox" SelectionChanged="menu_Gun_NGMessage_value_ComboBox_SelectionChanged"/>
+                                        </WrapPanel>
+
+                                    </Grid>
+                                </GroupBox>
+                            </Grid>
+                        </Grid>
+                    </Grid>
+                </materialDesign:Card>
+                <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10 10 0 0">
+                    <TextBlock x:Name="deviation_TextBlock" Margin="0 10 0 0" FontSize="25" d:Text="来料偏差" Text="{DynamicResource param_deviationSet}"/>
+                </StackPanel>
+                <materialDesign:Card Margin="20" x:Name="param_sys_deviation_card">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel VerticalAlignment="Center">
+                            <WrapPanel>
+                                <Label d:Content="来料偏差:" Content="{DynamicResource param_sys_deviation}"/>
+                                <ComboBox x:Name="param_sys_deviation_combobox" SelectionChanged="param_sys_deviation_combobox_SelectionChanged">
+                                    <ComboBoxItem Content="打开"/>
+                                    <ComboBoxItem Content="关闭"/>
+                                </ComboBox>
+                            </WrapPanel>
+                            <WrapPanel >
+                                <Label d:Content="相机编号:" Content="{DynamicResource param_deviation_camera_id}"  />
+                                <ComboBox x:Name="param_deviation_camera_id_ComboBox" SelectionChanged="param_deviation_camera_id_ComboBox_SelectionChanged"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="检测模式:" Content="{DynamicResource param_deviation_mode}" />
+                                <ComboBox x:Name="param_deviation_deviationMode_combobox" SelectionChanged="param_deviation_deviationMode_ComboBox_SelectionChanged"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="最小高度:" Content="{DynamicResource param_deviation_minHeight}" IsEnabled="False"/>
+                                <TextBox x:Name="param_deviation_minHeight_TextBox" IsEnabled="False" LostFocus="param_deviation_minHeight_TextBox_LostFocus"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="最大高度:" Content="{DynamicResource param_deviation_maxHeight}" IsEnabled="False"/>
+                                <TextBox x:Name="param_deviation_maxHeight_TextBox" IsEnabled="False" LostFocus="param_deviation_maxHeight_TextBox_LostFocus" />
+                            </WrapPanel>
+                        </StackPanel>
+
+                        <Expander Name="param_deviation_showMore_expander" ExpandDirection="Right" HorizontalAlignment="Right" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5" >
+                            <Expander.Style>
+                                <Style TargetType="Expander" BasedOn="{StaticResource ParamExpander1}">
+                                    <Setter Property="RenderTransform">
+                                        <Setter.Value>
+                                            <RotateTransform Angle="-90"/>
+                                        </Setter.Value>
+                                    </Setter>
+                                    <Style.Triggers>
+                                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self},Path=IsExpanded}" Value="True">
+                                            <Setter Property="Grid.Column" Value="2"/>
+                                        </DataTrigger>
+                                        <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self},Path=IsExpanded}" Value="False">
+                                            <Setter Property="Grid.Column" Value="0"/>
+                                        </DataTrigger>
+                                    </Style.Triggers>
+                                </Style>
+                            </Expander.Style>
+                        </Expander>
+
+                        <StackPanel Grid.Column="1" Margin="0 5 0 0">
+                            <i:Interaction.Triggers>
+                                <i:DataTrigger Binding="{Binding ElementName=param_deviation_showMore_expander,Path=IsExpanded}" Value="True">
+                                    <i:ChangePropertyAction PropertyName="Visibility" Value="Visible" />
+                                </i:DataTrigger>
+                                <i:DataTrigger Binding="{Binding ElementName=param_deviation_showMore_expander,Path=IsExpanded}" Value="False">
+                                    <i:ChangePropertyAction PropertyName="Visibility" Value="Collapsed" />
+                                </i:DataTrigger>
+                            </i:Interaction.Triggers>
+                            <WrapPanel>
+                                <Label d:Content="ICP点对距离1:" Content="{DynamicResource param_deviation_icp_dist_first}"  Width="120"/>
+                                <TextBox x:Name="param_deviation_icp_dist_first_TextBox" LostFocus="param_deviation_icp_dist_first_TextBox_LostFocus"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="ICP点对距离2:" Content="{DynamicResource param_deviation_icp_dist_second}"  Width="120"/>
+                                <TextBox x:Name="param_deviation_icp_dist_second_TextBox" LostFocus="param_deviation_icp_dist_second_TextBox_LostFocus"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="ICP匹配评估方式:" Content="{DynamicResource param_deviation_icp_estimation_method}"  Width="120"/>
+                                <ComboBox x:Name="param_deviation_icp_estimation_method_ComboBox" SelectionChanged="param_deviation_icp_estimation_method_ComboBox_SelectionChanged"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="ICP健壮分数:" Content="{DynamicResource param_deviation_icp_relative_fitness}"  Width="120"/>
+                                <TextBox x:Name="param_deviation_icp_relative_fitness_TextBox" LostFocus="param_deviation_icp_relative_fitness_TextBox_LostFocus"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="ICP均方差分数:" Content="{DynamicResource param_deviation_icp_relative_rmse}"  Width="120"/>
+                                <TextBox x:Name="param_deviation_icp_relative_rmse_TextBox" LostFocus="param_deviation_icp_relative_rmse_TextBox_LostFocus"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="ICP最大迭代次数:" Content="{DynamicResource param_deviation_icp_max_iteration}"  Width="120"/>
+                                <TextBox x:Name="param_deviation_icp_max_iteration_TextBox" LostFocus="param_deviation_icp_max_iteration_TextBox_LostFocus"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="ICP匹配次数:" Content="{DynamicResource param_deviation_icp_number}"  Width="120"/>
+                                <ComboBox x:Name="param_deviation_icp_number_ComboBox" SelectionChanged="param_deviation_icp_number_combobox_SelectionChanged">
+                                    <ComboBoxItem Content="1"/>
+                                    <ComboBoxItem Content="2"/>
+                                </ComboBox>
+                            </WrapPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Margin="0 5 0 0">
+                            <i:Interaction.Triggers>
+                                <i:DataTrigger Binding="{Binding ElementName=param_deviation_showMore_expander,Path=IsExpanded}" Value="True">
+                                    <i:ChangePropertyAction PropertyName="Visibility" Value="Visible" />
+                                </i:DataTrigger>
+                                <i:DataTrigger Binding="{Binding ElementName=param_deviation_showMore_expander,Path=IsExpanded}" Value="False">
+                                    <i:ChangePropertyAction PropertyName="Visibility" Value="Collapsed" />
+                                </i:DataTrigger>
+                            </i:Interaction.Triggers>
+                            <WrapPanel>
+                                <Label d:Content="异常过滤点数:" Content="{DynamicResource param_deviation_remove_number}"  Width="120"/>
+                                <TextBox x:Name="param_deviation_remove_number_TextBox" LostFocus="param_deviation_remove_number_TextBox_LostFocus"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="点云匹配方式:" Content="{DynamicResource param_deviation_first_method}"  Width="120"/>
+                                <ComboBox x:Name="param_deviation_first_method_ComboBox" SelectionChanged="param_deviation_first_method_ComboBox_SelectionChanged"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="降采样系数:" Content="{DynamicResource param_deviation_downsample_param}" Width="120"/>
+                                <TextBox x:Name="param_deviation_downsample_param_TextBox" LostFocus="param_deviation_downsample_param_TextBox_LostFocus"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="点云聚类:" Content="{DynamicResource param_deviation_cluster}" Width="120"/>
+                                <ComboBox x:Name="param_deviation_cluster_ComboBox" SelectionChanged="param_deviation_cluster_ComboBox_SelectionChanged">
+                                    <ComboBoxItem Content="打开"/>
+                                    <ComboBoxItem Content="关闭"/>
+                                </ComboBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="邻域距离:" Content="{DynamicResource param_deviation_epsilon}" Width="120"/>
+                                <TextBox x:Name="param_deviation_epsilon_TextBox" LostFocus="param_deviation_epsilon_TextBox_LostFocus"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="最小点数:" Content="{DynamicResource param_deviation_minpts}" Width="120"/>
+                                <TextBox x:Name="param_deviation_minpts_TextBox" LostFocus="param_deviation_minpts_TextBox_LostFocus"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="查看结果类型:" Content="{DynamicResource param_deviation_ckllpc_param}" Width="120"/>
+                                <ComboBox x:Name="param_deviation_ckllpc_param_ComboBox" SelectionChanged="param_deviation_ckllpc_param_ComboBox_SelectionChanged">
+                                    <ComboBoxItem Content="处理后图"/>
+                                    <ComboBoxItem Content="原始图"/>
+                                </ComboBox>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+                <Grid x:Name="devationTemplateGrid" Visibility="Collapsed" d:Visibility="Visible">
+                    <materialDesign:Card Margin="20">
+                        <StackPanel>
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Margin="10 10 0 5"  FontFamily="微软雅黑" Text="当前应用的模板:" />
+                                <TextBlock Margin="10 10 0 5"  FontFamily="微软雅黑" Text="{Binding Name}" DataContext="{Binding SelectedItem, ElementName=tabDevationTemplate}" />
+                            </StackPanel>
+                            <TabControl x:Name="tabDevationTemplate" TabStripPlacement="Top" Style="{StaticResource MaterialDesignTemplateTabControl}" ItemsSource="{Binding DeviationTemplateList}" SelectedIndex="{Binding DeviationTemplateIndex, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Margin="0 10 1 0" BorderThickness="0" Background="Transparent">
+                                <TabControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <ContentPresenter Content="{Binding Name}"/>
+                                    </DataTemplate>
+                                </TabControl.ItemTemplate>
+                                <TabControl.ContentTemplate>
+                                    <DataTemplate>
+                                        <!--来料偏差参数模板-->
+                                        <Grid Margin="10">
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition/>
+                                                <ColumnDefinition/>
+                                                <ColumnDefinition/>
+                                            </Grid.ColumnDefinitions>
+                                            <StackPanel VerticalAlignment="Center">
+                                                <WrapPanel>
+                                                    <Label d:Content="来料偏差:" Content="{DynamicResource param_sys_deviation}"/>
+                                                    <ComboBox ItemsSource="{Binding Deviation.OnOffDic}" SelectedValue="{Binding Deviation.IsDeviation, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Value" SelectedValuePath="Key" />
+                                                </WrapPanel>
+                                                <!--<WrapPanel  >
+                                                    <Label d:Content="点云图:" Content="{DynamicResource param_deviation_pointCloud}" />
+                                                    <ComboBox ItemsSource="{Binding Deviation.OnOffDic}" IsEnabled="{Binding Deviation.IsNormalEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectedValue="{Binding Deviation.IsPointCloud, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Value" SelectedValuePath="Key"/>
+                                                </WrapPanel>-->
+                                                <WrapPanel >
+                                                    <Label d:Content="相机编号:" Content="{DynamicResource param_deviation_camera_id}"  />
+                                                    <ComboBox ItemsSource="{Binding Deviation.CamNumDic}" SelectedValue="{Binding Deviation.DeviationCamID, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Value" SelectedValuePath="Key"/>
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Label d:Content="检测模式:" Content="{DynamicResource param_deviation_mode}" />
+                                                    <ComboBox IsEnabled="{Binding Deviation.IsModeEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" ItemsSource="{Binding Deviation.DeviationModeList}" SelectedValue="{Binding Deviation.DeviationMode, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Value" SelectedValuePath="Key"/>
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Label d:Content="最小高度:" Content="{DynamicResource param_deviation_minHeight}" />
+                                                    <TextBox x:Name="txtMinHeight" IsEnabled="False" Tag="Deviation.MinHeight.param_deviation_minHeight" Text="{Binding Deviation.MinHeight, Mode=OneTime}">
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="LostFocus">
+                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtMinHeight}"/>
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                    </TextBox>
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Label d:Content="最大高度:" Content="{DynamicResource param_deviation_maxHeight}" />
+                                                    <TextBox x:Name="txtMaxHeight" IsEnabled="False" Tag="Deviation.MaxHeight.param_deviation_maxHeight" Text="{Binding Deviation.MaxHeight, Mode=OneTime}">
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="LostFocus">
+                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtMaxHeight}"/>
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                    </TextBox>
+                                                </WrapPanel>
+                                            </StackPanel>
+
+                                            <Expander Name="param_deviation_showMore_expander" ExpandDirection="Right" HorizontalAlignment="Right" VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5" >
+                                                <Expander.Style>
+                                                    <Style TargetType="Expander" BasedOn="{StaticResource ParamExpander1}">
+                                                        <Setter Property="RenderTransform">
+                                                            <Setter.Value>
+                                                                <RotateTransform Angle="-90"/>
+                                                            </Setter.Value>
+                                                        </Setter>
+                                                        <Style.Triggers>
+                                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self},Path=IsExpanded}" Value="True">
+                                                                <Setter Property="Grid.Column" Value="2"/>
+                                                            </DataTrigger>
+                                                            <DataTrigger Binding="{Binding RelativeSource={RelativeSource Self},Path=IsExpanded}" Value="False">
+                                                                <Setter Property="Grid.Column" Value="0"/>
+                                                            </DataTrigger>
+                                                        </Style.Triggers>
+                                                    </Style>
+                                                </Expander.Style>
+                                            </Expander>
+
+                                            <StackPanel Grid.Column="1" Margin="0 5 0 0">
+                                                <i:Interaction.Triggers>
+                                                    <i:DataTrigger Binding="{Binding ElementName=param_deviation_showMore_expander,Path=IsExpanded}" Value="True">
+                                                        <i:ChangePropertyAction PropertyName="Visibility" Value="Visible" />
+                                                    </i:DataTrigger>
+                                                    <i:DataTrigger Binding="{Binding ElementName=param_deviation_showMore_expander,Path=IsExpanded}" Value="False">
+                                                        <i:ChangePropertyAction PropertyName="Visibility" Value="Collapsed" />
+                                                    </i:DataTrigger>
+                                                </i:Interaction.Triggers>
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource param_deviation_icp_dist_first}"  Width="120"/>
+                                                    <TextBox x:Name="txtICPDistFirst" IsEnabled="{Binding Deviation.IsNormalEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.ICPDistFirst.param_deviation_icp_dist_first" Text="{Binding Deviation.ICPDistFirst, Mode=OneTime}">
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="LostFocus">
+                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtICPDistFirst}"/>
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                    </TextBox>
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource param_deviation_icp_dist_second}"  Width="120"/>
+                                                    <TextBox x:Name="txtICPDistSecond" IsEnabled="{Binding Deviation.IsNormalEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.ICPDistSecond.param_deviation_icp_dist_second" Text="{Binding Deviation.ICPDistSecond, Mode=OneTime}">
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="LostFocus">
+                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtICPDistSecond}"/>
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                    </TextBox>
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource param_deviation_icp_estimation_method}"  Width="120"/>
+                                                    <ComboBox ItemsSource="{Binding Deviation.EstimationMethodList}" IsEnabled="{Binding Deviation.IsNormalEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectedValue="{Binding Deviation.ICPEstimation, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Value" SelectedValuePath="Key"/>
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource param_deviation_icp_relative_fitness}"  Width="120"/>
+                                                    <TextBox x:Name="txtICPFitness" IsEnabled="{Binding Deviation.IsNormalEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.ICPFitness.param_deviation_icp_relative_fitness" Text="{Binding Deviation.ICPFitness, Mode=OneTime}">
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="LostFocus">
+                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtICPFitness}"/>
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                    </TextBox>
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource param_deviation_icp_relative_rmse}"  Width="120"/>
+                                                    <TextBox x:Name="txtICPRmse" IsEnabled="{Binding Deviation.IsNormalEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.ICPRmse.param_deviation_icp_relative_rmse" Text="{Binding Deviation.ICPRmse, Mode=OneTime}">
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="LostFocus">
+                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtICPRmse}"/>
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                    </TextBox>
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource param_deviation_icp_max_iteration}"  Width="120"/>
+                                                    <TextBox x:Name="txtICPMaxIter" IsEnabled="{Binding Deviation.IsNormalEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.ICPMaxIter.param_deviation_icp_max_iteration" Text="{Binding Deviation.ICPMaxIter, Mode=OneTime}">
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="LostFocus">
+                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtICPMaxIter}"/>
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                    </TextBox>
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource param_deviation_icp_number}"  Width="120"/>
+                                                    <ComboBox ItemsSource="{Binding Deviation.IcpNumberDic}" IsEnabled="{Binding Deviation.IsNormalEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectedValue="{Binding Deviation.ICPNumber, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Value" SelectedValuePath="Key"/>
+                                                </WrapPanel>
+                                            </StackPanel>
+                                            <StackPanel Grid.Column="2" Margin="0 5 0 0">
+                                                <i:Interaction.Triggers>
+                                                    <i:DataTrigger Binding="{Binding ElementName=param_deviation_showMore_expander,Path=IsExpanded}" Value="True">
+                                                        <i:ChangePropertyAction PropertyName="Visibility" Value="Visible" />
+                                                    </i:DataTrigger>
+                                                    <i:DataTrigger Binding="{Binding ElementName=param_deviation_showMore_expander,Path=IsExpanded}" Value="False">
+                                                        <i:ChangePropertyAction PropertyName="Visibility" Value="Collapsed" />
+                                                    </i:DataTrigger>
+                                                </i:Interaction.Triggers>
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource param_deviation_remove_number}"  Width="120"/>
+
+                                                    <TextBox x:Name="txtRemoveNum" IsEnabled="{Binding Deviation.IsNormalEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.RemoveNum.param_deviation_remove_number" Text="{Binding Deviation.RemoveNum, Mode=OneTime}">
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="LostFocus">
+                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtRemoveNum}"/>
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                    </TextBox>
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource param_deviation_first_method}"  Width="120"/>
+                                                    <ComboBox ItemsSource="{Binding Deviation.FirstMethodList}" IsEnabled="{Binding Deviation.IsNormalEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectedValue="{Binding Deviation.FirstMethod, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Value" SelectedValuePath="Key" />
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource param_deviation_downsample_param}" Width="120"/>
+                                                    <TextBox x:Name="txtDeviationSet" IsEnabled="{Binding Deviation.IsNormalEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.DeviationSet.param_deviation_downsample_param" Text="{Binding Deviation.DeviationSet, Mode=OneTime}">
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="LostFocus">
+                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtDeviationSet}"/>
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                    </TextBox>
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource param_deviation_cluster}" Width="120"/>
+                                                    <ComboBox ItemsSource="{Binding Deviation.OnOffDic}" IsEnabled="{Binding Deviation.IsNormalEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectedValue="{Binding Deviation.IsCluster, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Value" SelectedValuePath="Key" />
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource param_deviation_epsilon}" Width="120"/>
+                                                    <TextBox x:Name="txtEpsilon" IsEnabled="{Binding Deviation.IsEpsilonEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.Epsilon.param_deviation_epsilon" Text="{Binding Deviation.Epsilon, Mode=OneTime}">
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="LostFocus">
+                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtEpsilon}"/>
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                    </TextBox>
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource param_deviation_minpts}" Width="120"/>
+                                                    <TextBox x:Name="txtMinpts" IsEnabled="{Binding Deviation.IsMinptEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.Minpts.param_deviation_minpts" Text="{Binding Deviation.Minpts, Mode=OneTime}">
+                                                        <i:Interaction.Triggers>
+                                                            <i:EventTrigger EventName="LostFocus">
+                                                                <i:InvokeCommandAction Command="{Binding LostFocusCommand}" CommandParameter="{Binding ., ElementName=txtMinpts}"/>
+                                                            </i:EventTrigger>
+                                                        </i:Interaction.Triggers>
+                                                    </TextBox>
+                                                </WrapPanel>
+                                                <WrapPanel>
+                                                    <Label Content="{DynamicResource param_deviation_ckllpc_param}" Width="120"/>
+                                                    <ComboBox ItemsSource="{Binding Deviation.CkllpcParamList}" IsEnabled="{Binding Deviation.IsNormalEnable, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" SelectedValue="{Binding Deviation.IsDownSampleShow, Converter={StaticResource IntToBoolConverter}, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Value" SelectedValuePath="Key" />
+                                                </WrapPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                    </DataTemplate>
+                                </TabControl.ContentTemplate>
+                            </TabControl>
+                        </StackPanel>
+                    </materialDesign:Card>
+                </Grid>
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10 10 0 0">
+                    <TextBlock x:Name="sys_TextBlock" FontSize="25" d:Text="系统" Text="{DynamicResource param_sysSet}"/>
+                </StackPanel>
+                <materialDesign:Card Margin="20">
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition/>
+                            <RowDefinition/>
+                        </Grid.RowDefinitions>
+                        <Grid Margin="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                                <ColumnDefinition/>
+                            </Grid.ColumnDefinitions>
+                            <Grid.RowDefinitions>
+                                <RowDefinition/>
+                                <RowDefinition/>
+                            </Grid.RowDefinitions>
+                            <StackPanel>
+                                <WrapPanel>
+                                    <Label d:Content="站点名称:" Content="{DynamicResource param_sys_stationName}" />
+                                    <TextBox x:Name="param_sys_stationName_TextBox" TextChanged="param_sys_stationName_TextBox_TextChanged"/>
+                                </WrapPanel>
+                                <WrapPanel Margin="0 5 0 0">
+                                    <Label d:Content="保存日志:" Content="{DynamicResource param_sys_saveLog}" />
+                                    <CheckBox x:Name="param_sys_saveLog_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_sys_saveLog_checker_Checked" Unchecked="param_sys_saveLog_checker_Checked" />
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label x:Name="param_sys_logLevel_label" d:Content="日志等级:" Content="{DynamicResource param_sys_logLevel}" />
+                                    <ComboBox x:Name="param_sys_logLevel_combobox" SelectionChanged="param_sys_logLevel_combobox_SelectionChanged"/>
+                                </WrapPanel>
+
+                                <WrapPanel>
+                                    <Label d:Content="防错模式" Content="{DynamicResource param_sys_preventErrorMode}" />
+                                    <ComboBox x:Name="param_sys_preventErrorMode" SelectionChanged="param_sys_preventErrorMode_combobox_SelectionChanged">
+                                        <ComboBoxItem Content="{DynamicResource param_sys_preventErrorMode_order}"/>
+                                        <ComboBoxItem Content="{DynamicResource param_sys_preventErrorMode_disorder}"/>
+                                        <ComboBoxItem Content="{DynamicResource param_sys_preventErrorMode_multiGunLock}"/>
+                                    </ComboBox>
+                                </WrapPanel>
+                                <WrapPanel Visibility="Collapsed">
+                                    <Label d:Content="投影仪:" Content="{DynamicResource param_sys_projector}" IsEnabled="False"/>
+                                    <ComboBox x:Name="param_sys_projector_combobox" SelectionChanged="param_sys_projector_combobox_SelectionChanged" IsEnabled="False">
+                                        <ComboBoxItem Content="打开"/>
+                                        <ComboBoxItem Content="关闭"/>
+                                    </ComboBox>
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label d:Content="调试页面:" Content="{DynamicResource param_sys_debugItem}" />
+                                    <CheckBox x:Name="param_sys_debug_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_sys_debug_checker_CheckedChanged" Unchecked="param_sys_debug_checker_CheckedChanged" Content="{Binding IsChecked, ElementName=param_sys_debug_checker}" />
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label Content="{DynamicResource param_sys_BarcodeGun}" />
+                                    <CheckBox x:Name="param_sys_barcodeGun_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_sys_barcodeGun_checker_checked" Unchecked="param_sys_barcodeGun_checker_checked" />
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label d:Content="时间跳转:" Content="时间跳转:"/>
+                                    <TextBox x:Name="param_PositionBox_TextBox" TextChanged="param_PositionBox_TextBox_TextChanged" />
+                                </WrapPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="1" Margin="0 0 0 0">
+                                <WrapPanel>
+                                    <Label d:Content="锁枪条件:" Content="{DynamicResource param_sys_lockMode}" />
+                                    <ComboBox x:Name="param_sys_lockMode_combobox" SelectionChanged="param_sys_lockMode_combobox_SelectionChanged">
+                                        <ComboBoxItem Content="{DynamicResource param_sys_lockMode1}"/>
+                                        <ComboBoxItem Content="{DynamicResource param_sys_lockMode2}"/>
+                                    </ComboBox>
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label x:Name="param_sys_lockMode2_threshold_Label" d:Content="锁枪范围:" Content="{DynamicResource param_sys_lockMode2_threshold}" />
+                                    <TextBox x:Name="param_sys_lockMode2_threshold_TextBox" TextChanged="param_sys_lockMode2_threshold_TextBox_TextChanged" MouseDoubleClick="param_TextBox_MouseDoubleClick"/>
+                                </WrapPanel>
+                                <WrapPanel x:Name="param_prework_panel">
+                                    <Label d:Content="预拧模式:" Content="{DynamicResource param_sys_preworkMode}"/>
+                                    <CheckBox x:Name="param_prework_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_prework_checker_Checked" Unchecked="param_prework_checker_Checked" />
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label d:Content="接续模式:" x:Name="param_sys_continue_label" Content="{DynamicResource param_sys_Continue}" />
+                                    <CheckBox x:Name="param_sys_continue_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_sys_continue_checker_checked" Unchecked="param_sys_continue_checker_checked" />
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label x:Name="param_sys_csvSave_label" d:Content="csv储存:" Content="{DynamicResource param_sys_CsvSave}" />
+                                    <!--<ComboBox x:Name="param_sys_CsvSave_combobox" SelectionChanged="param_sys_CsvSave_combobox_SelectionChanged">
+                                        <ComboBoxItem Content="{DynamicResource param_sys_ContinueOpen}"/>
+                                        <ComboBoxItem Content="{DynamicResource param_sys_ContinueClose}"/>
+                                    </ComboBox>-->
+                                    <CheckBox x:Name="param_sys_csvSave_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_sys_csvSave_checker_checked" Unchecked="param_sys_csvSave_checker_checked" />
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label d:Content="显示ng数据:" Content="{DynamicResource param_sys_ShowNGList}" />
+                                    <CheckBox x:Name="param_sys_showNG_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_sys_showNG_checker_checked" Unchecked="param_sys_showNG_checker_checked" />
+                                </WrapPanel>
+                            </StackPanel>
+                            <StackPanel Grid.Column="2" Margin="0 0 0 0">
+                                <WrapPanel>
+                                    <Label d:Content="歪斜检测:" Content="{DynamicResource param_sys_tilt_detect}" />
+                                    <CheckBox x:Name="param_sys_tilt_detect_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_sys_tilt_detect_checker_Checked" Unchecked="param_sys_tilt_detect_checker_Checked" />
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label x:Name="param_sys_tilt_threshold_label" d:Content="歪斜阈值:" Content="{DynamicResource param_sys_tilt_threshold}" IsEnabled="{Binding ElementName=param_sys_tilt_detect_checker,Path=IsChecked}"/>
+                                    <TextBox x:Name="param_sys_tilt_threshold_textbox" IsEnabled="{Binding ElementName=param_sys_tilt_detect_checker,Path=IsChecked}" LostFocus="param_sys_tilt_threshold_textbox_LostFocus" />
+                                </WrapPanel>
+                                <WrapPanel Visibility="Collapsed">
+                                    <Label Content="{DynamicResource param_sys_boardType}" />
+                                    <ComboBox x:Name="param_sys_boardType_combobox" SelectionChanged="param_sys_boardType_combobox_SelectionChanged"/>
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label d:Content="到位背景色:" Content="{DynamicResource param_sys_onPositionGradientBackground}" />
+                                    <CheckBox x:Name="param_sys_onPositionGradientBackground_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_sys_onPositionGradientBackground_checker_CheckedChanged" Unchecked="param_sys_onPositionGradientBackground_checker_CheckedChanged" Content="{Binding IsChecked, ElementName=param_sys_onPositionGradientBackground_checker}" />
+                                </WrapPanel>
+                                <WrapPanel x:Name="panel_locateSet">
+                                    <Label d:Content="定位模板:" Content="{DynamicResource param_sys_locateTemplateSwitch}" />
+                                    <CheckBox x:Name="param_locateSet_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_locateSet_checker_Checked"  Unchecked="param_locateSet_checker_Checked" />
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label d:Content="来料模板:" Content="{DynamicResource param_sys_devationTemplateSwitch}" />
+                                    <CheckBox x:Name="param_deviationSet_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}"  Checked="param_deviationSet_checker_Checked" Unchecked="param_deviationSet_checker_Checked" />
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label d:Content="拧紧图:" Content="{DynamicResource param_sys_SaveTighteningImage}"/>
+                                    <CheckBox x:Name="param_SaveTighteningImage_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_SaveTighteningImage_checker_Checked"  Unchecked="param_SaveTighteningImage_checker_Checked" >
+                                        <UI:ColorZone Content="ColorZone"/>
+                                    </CheckBox>
+                                    <Button  x:Name="param_TighteningImage_Delete" Click="param_TighteningImage_Delete_Click"
+                                            Visibility="{Binding IsChecked, ElementName=param_SaveTighteningImage_checker, Converter={StaticResource BooleanToVisibilityConverter}}" 
+                                            ToolTip="自动删除设置" Width="21" Height="21" Margin="10 0 0 0"
+                                            Background="Transparent" Foreground="{DynamicResource Button.Static.Foreground}"
+                                            Padding="0" BorderThickness="1" BorderBrush="{DynamicResource Button.Static.Foreground}" 
+                                            HorizontalContentAlignment="Center" VerticalContentAlignment="Center"
+                                            HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <materialDesign:PackIcon Kind="Delete"  Width="16" Height="16"/>
+                                    </Button>
+                                </WrapPanel>
+                                <WrapPanel>
+                                    <Label d:Content="位置框:" Content="{DynamicResource param_sys_PositionBox}"/>
+                                    <CheckBox x:Name="param_PositionBox_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_PositionBox_checker_Checked"  Unchecked="param_PositionBox_checker_Checked" />
+                                </WrapPanel>
+                            </StackPanel>
+
+                        </Grid>
+                        <!--<Grid Grid.Row="1">
+                            <GroupBox Grid.Row="1" Grid.Column="0" Header="{DynamicResource param_sys_globalParam}" Margin="10 0 10 10">
+                                <StackPanel>
+                                    <WrapPanel>
+                                        <Label Content="{DynamicResource param_sys_runningMode}" />
+                                        <ComboBox x:Name="param_sys_runningMode_combobox" SelectionChanged="param_sys_runningMode_combobox_SelectionChanged">
+                                            <ComboBoxItem Content="{DynamicResource param_sys_runningMode_online}"/>
+                                            <ComboBoxItem Content="{DynamicResource param_sys_runningMode_standalone}"/>
+                                        </ComboBox>
+                                    </WrapPanel>
+                                    <WrapPanel>
+                                        <Label Content="{DynamicResource param_sys_triggerMode}" />
+                                        <ComboBox x:Name="param_sys_triggerMode_combobox" SelectionChanged="param_sys_triggerMode_combobox_SelectionChanged"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </GroupBox>
+                        </Grid>-->
+                    </Grid>
+                </materialDesign:Card>
+                <StackPanel x:Name="BarcodeGun_HeaderPanel" HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10 10 0 0">
+                    <TextBlock x:Name="BarcodeGun_TextBlock" FontSize="25" d:Text="扫码枪" Text="{DynamicResource param_BarcodeGunSet}"/>
+                </StackPanel>
+                <materialDesign:Card x:Name="BarcodeGun_Card" Margin="20">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <!--<ColumnDefinition/>-->
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <!--<StackPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_sys_BarcodeGun}" />
+                                <ComboBox x:Name="param_sys_BarcodeGun_combobox" SelectionChanged="param_sys_BarcodeGun_combobox_SelectionChanged">
+                                    <ComboBoxItem Content="打开"/>
+                                    <ComboBoxItem Content="关闭"/>
+                                </ComboBox>
+                            </WrapPanel>
+                        </StackPanel>-->
+                        <StackPanel Grid.Column="0">
+                            <WrapPanel>
+                                <Label d:Content="通讯方式:" Content="{DynamicResource param_BarcodeGun_commumethod}"/>
+                                <ComboBox x:Name="param_BarcodeGun_commumethod_combobox" SelectionChanged="param_BarcodeGun_commumethod_combobox_SelectionChanged"/>
+                            </WrapPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <WrapPanel>
+                                <Label d:Content="串口号:" Content="{DynamicResource param_BarcodeGun_serial}"/>
+                                <ComboBox x:Name="param_BarcodeGun_serial_combobox" SelectionChanged="param_BarcodeGun_serial_combobox_SelectionChanged"/>
+                            </WrapPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <WrapPanel>
+                                <Label d:Content="波特率:" Content="{DynamicResource param_BarcodeGun_baudRate}"/>
+                                <ComboBox x:Name="param_BarcodeGun_baudRate_combobox" SelectionChanged="param_BarcodeGun_baudRate_combobox_SelectionChanged"/>
+                            </WrapPanel>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10 10 0 0" >
+                    <TextBlock x:Name="server_TextBlock"  FontSize="25" Text="{DynamicResource param_serverSet}"/>
+                </StackPanel>
+                <materialDesign:Card Margin="20">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_server_IP}"/>
+                                <TextBox x:Name="param_server_IP_TextBox" TextChanged="param_server_IP_TextBox_TextChanged"/>
+                            </WrapPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_server_port}"/>
+                                <TextBox x:Name="param_server_port_TextBox" LostFocus="param_server_port_TextBox_LostFocus"/>
+                            </WrapPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <ListBox Margin="0 5 0 0" Height="70" x:Name="param_server_ListBox" />
+                            <Button  Margin="0 5 0 0 " Content="{DynamicResource param_server_reNewIP}" Width="120" Height="26" Style="{StaticResource MaterialDesignFlatButton}" materialDesign:ButtonProgressAssist.IsIndicatorVisible="False" materialDesign:ButtonProgressAssist.IsIndeterminate="True" Click="Button_Click" HorizontalAlignment="Center" VerticalAlignment="Bottom" />
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10 10 0 0">
+                    <TextBlock x:Name="menu_TextBlock"  FontSize="25" d:Text="主界面" Text="{DynamicResource param_mainPage}"/>
+                </StackPanel>
+                <materialDesign:Card Margin="20">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <GroupBox d:Header="菜单配置" Header="{DynamicResource param_menuSet}">
+                            <ListBox x:Name="menu_ListBox" Style="{StaticResource checkedListBox}" HorizontalAlignment="Left"  Background="Transparent"  BorderThickness="0" SelectionChanged="menu_ListBox_SelectionChanged" Height="110" Width="275"/>
+                        </GroupBox>
+                        <GroupBox d:Header="电枪状态显示配置" Grid.Column="1" Header="{DynamicResource param_gunStateShowSet}">
+                            <ListBox x:Name="gunStateShow_ListBox" Style="{StaticResource checkedListBox}"  HorizontalAlignment="Left"  Background="Transparent"  BorderThickness="0" SelectionChanged="gunStateShow_ListBox_SelectionChanged"  Height="110" Width="200"/>
+                        </GroupBox>
+                        <StackPanel Grid.Column="2">
+                            <GroupBox d:Header="布局配置" Header="{DynamicResource param_layoutSet}">
+                                <StackPanel Orientation="Vertical">
+                                    <WrapPanel>
+                                        <Label Content="{DynamicResource param_freeLayout}" Width="70"/>
+                                        <CheckBox  x:Name="param_freeLayout_checker"  Margin="40 2 0 0" Style="{DynamicResource SliderCheckBox}"  Checked="param_freeLayout_checker_CheckedChanged" Unchecked="param_freeLayout_checker_CheckedChanged"/>
+                                    </WrapPanel>
+                                    <WrapPanel>
+                                        <Label Content="{DynamicResource param_layoutShowMinimizeBtn}" Width="105"/>
+                                        <CheckBox x:Name="param_showMinimizeBtn_checker" Style="{DynamicResource SliderCheckBox}" Margin="5 2 0 0" Checked="param_showMinimizeBtn_checkbox_CheckedChanged" Unchecked="param_showMinimizeBtn_checkbox_CheckedChanged"/>
+                                    </WrapPanel>
+                                    <WrapPanel>
+                                        <Label Width="120"  Content="{DynamicResource param_gunStateListFontSize}"/>
+                                        <ComboBox x:Name="param_GunStateListFontSize_combobox" SelectionChanged="param_GunStateListFontSize_combobox_SelectionChanged" IsEnabled="{Binding IsChecked, ElementName=param_freeLayout_checker}"/>
+                                    </WrapPanel>
+                                </StackPanel>
+                            </GroupBox>
+                            <GroupBox Header="{DynamicResource param_CorlorPicSet}" Visibility="Visible">
+                                <WrapPanel>
+                                    <Label Content="{DynamicResource param_CorlorPicAngle}" />
+                                    <ComboBox x:Name="MainPageColorPicAngle_combobox" SelectionChanged="MainPageColorPicAngle_combobox_SelectionChanged">
+                                        <ComboBoxItem Content="0°"/>
+                                        <ComboBoxItem Content="90°"/>
+                                        <ComboBoxItem Content="180°"/>
+                                        <ComboBoxItem Content="270°"/>
+                                    </ComboBox>
+                                </WrapPanel>
+                            </GroupBox>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Margin="10 10 0 0">
+                    <TextBlock x:Name="debugOption_TextBlock"   FontSize="25" d:Text="调试选项" Text="{DynamicResource param_debugOption}"/>
+                </StackPanel>
+                <materialDesign:Card Margin="20">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <WrapPanel>
+                                <Label d:Content="无枪模式:" x:Name="param_debugOption_noGun_label"  Content="{DynamicResource param_debugOption_noGun}" Width="120"/>
+                                <CheckBox x:Name="param_debugOption_noGun_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_debugOption_noGun_CheckedChanged" Unchecked="param_debugOption_noGun_CheckedChanged" Content="{Binding IsChecked, ElementName=param_debugOption_noGun_checker}" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="到位不控枪:" x:Name="param_debugOption_noControlGun_label" Content="{DynamicResource param_debugOption_noControlGun}" Width="120"/>
+                                <CheckBox x:Name="param_debugOption_noControlGun_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_debugOption_noControlGun_checker_CheckedChanged" Unchecked="param_debugOption_noControlGun_checker_CheckedChanged" Content="{Binding IsChecked, ElementName=param_debugOption_noControlGun_checker}" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="电枪报文日志:" x:Name="param_debugOption_outputGunLog_label" Content="{DynamicResource param_debugOption_outputGunLog}" Width="120"/>
+                                <CheckBox x:Name="param_debugOption_outputGunLog_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_debugOption_outputGunLog_checker_CheckedChanged" Unchecked="param_debugOption_outputGunLog_checker_CheckedChanged" Content="{Binding IsChecked, ElementName=param_debugOption_outputGunLog_checker}" />
+                            </WrapPanel>
+                            <!--<WrapPanel>
+                                <Label Content="{DynamicResource param_sys_stationName}" />
+                                <TextBox x:Name="param_sys_stationName_TextBox" TextChanged="param_sys_stationName_TextBox_TextChanged"/>
+                            </WrapPanel>
+                            <WrapPanel Margin="0 5 0 0">
+                                <Label Content="{DynamicResource param_sys_saveLog}" />
+                                <ComboBox x:Name="param_sys_saveLog_combobox" SelectionChanged="param_sys_saveLog_combobox_SelectionChanged">
+                                    <ComboBoxItem Content="{DynamicResource param_sys_saveLogYes}"/>
+                                    <ComboBoxItem Content="{DynamicResource param_sys_saveLogNO}"/>
+                                </ComboBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_sys_logLevel}" />
+                                <ComboBox x:Name="param_sys_logLevel_combobox" SelectionChanged="param_sys_logLevel_combobox_SelectionChanged">
+                                </ComboBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_sys_projector}" IsEnabled="False"/>
+                                <ComboBox x:Name="param_sys_projector_combobox" SelectionChanged="param_sys_projector_combobox_SelectionChanged" IsEnabled="False">
+                                    <ComboBoxItem>打开</ComboBoxItem>
+                                    <ComboBoxItem>关闭</ComboBoxItem>
+                                </ComboBox>
+                            </WrapPanel>-->
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <WrapPanel>
+                                <Label d:Content="示教重复检查:" Content="{DynamicResource param_debugOption_techDoubleCheck}" Width="120"/>
+                                <CheckBox x:Name="param_debugOption_techDoubleCheck_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_debugOption_techDoubleCheck_checker_CheckedChanged" Unchecked="param_debugOption_techDoubleCheck_checker_CheckedChanged" Content="{Binding IsChecked, ElementName=param_debugOption_techDoubleCheck_checker}" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="自动示教模式:" x:Name="param_debugOption_AutoTeachByGun_label" Content="{DynamicResource param_debugOption_AutoTeachByGun}" Width="120"/>
+                                <CheckBox x:Name="param_debugOption_AutoTeachByGun_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_debugOption_AutoTeachByGun_checker_CheckedChanged" Unchecked="param_debugOption_AutoTeachByGun_checker_CheckedChanged" Content="{Binding IsChecked, ElementName=param_debugOption_AutoTeachByGun_checker}" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="标记模板缓存:" Content="{DynamicResource param_debugOption_AutoSaveMark}" Width="120"/>
+                                <CheckBox x:Name="param_debugOption_AutoSaveMark_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_debugOption_AutoSaveMark_checker_CheckedChanged" Unchecked="param_debugOption_AutoSaveMark_checker_CheckedChanged" Content="{Binding IsChecked, ElementName=param_debugOption_AutoSaveMark}" />
+                            </WrapPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_debugOption_deviationDebug}" d:Content="来料偏差调试" Width="120"/>
+                                <CheckBox Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_debugOption_deviationDebug_checker_CheckedChanged" Unchecked="param_debugOption_deviationDebug_checker_CheckedChanged" Content="{Binding IsChecked, ElementName=param_debugOption_outputGunControlLog_checker}" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label d:Content="电枪控制记录" x:Name="param_debugOption_outputGunControlLog_label" Content="{DynamicResource param_debugOption_outputGunControlLog}" Width="120"/>
+                                <CheckBox x:Name="param_debugOption_outputGunControlLog_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_debugOption_outputGunControlLog_checker_CheckedChanged" Unchecked="param_debugOption_outputGunControlLog_checker_CheckedChanged" Content="{Binding IsChecked, ElementName=param_debugOption_outputGunControlLog_checker}" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label x:Name="param_debugOption_TimeJump_label" Content="时间跳转" Width="120"/>
+                                <CheckBox x:Name="param_debugOption_TimeJump_checker" Margin="20 2 0 0" Style="{DynamicResource SliderCheckBox}" Checked="param_debugOption_TimeJump_checker_CheckedChanged" Unchecked="param_debugOption_TimeJump_checker_CheckedChanged" />
+                            </WrapPanel>
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</base:BaseSubView>

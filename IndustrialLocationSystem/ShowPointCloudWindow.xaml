@@ -1,0 +1,22 @@
+﻿<Window x:Class="IndustrialLocationSystem.ShowPointCloudWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IndustrialLocationSystem"
+        Loaded="Window_Loaded"
+        Closed="Window_Closed"
+        Deactivated="Window_Deactivated"
+        mc:Ignorable="d"
+        Title="{DynamicResource ckllpcjg_windowName}" Height="800" Width="800">
+    <Grid>
+        <Grid   HorizontalAlignment="Stretch" VerticalAlignment="Stretch" Name="g">
+            <!--<DockPanel Name="panel">
+            <WindowsFormsHost Margin="1" Background="Black" Name="host">
+                --><!--vtk:RenderWindowControl x:Name="Window3DShow"/--><!--
+            </WindowsFormsHost>
+        </DockPanel>-->
+            <!--<local:PointCloudControl x:Name="pointCloudControl" HorizontalAlignment="Stretch" VerticalAlignment="Stretch"/>-->
+            </Grid>
+   </Grid>
+</Window>

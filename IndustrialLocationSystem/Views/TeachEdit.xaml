@@ -1,0 +1,142 @@
+﻿<Window x:Class="IndustrialLocationSystem.TeachEdit"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:local="clr-namespace:IndustrialLocationSystem"
+        xmlns:converter="clr-namespace:IndustrialLocationSystem.UI.Converters"
+        Title="示教编辑"
+        Width="900"
+        Height="500"
+        MinWidth="800"
+        MinHeight="500"
+        d:DataContext="{d:DesignInstance Type=local:TeachEditViewModel}"
+        md:ThemeAssist.Theme="Light"
+        Style="{StaticResource MaterialDesignWindow}"
+        WindowStartupLocation="CenterScreen"
+        mc:Ignorable="d">
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.CheckBox.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.DataGrid.ComboBox.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Shadows.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.TextBox.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.TextBlock.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.Thumb.xaml" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesignTheme.DataGrid.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <Style x:Key="CaptionStyle" TargetType="TextBlock" BasedOn="{StaticResource MaterialDesignCaptionTextBlock}">
+                <Setter Property="VerticalAlignment" Value="Center" />
+            </Style>
+            <converter:IncrementConverter x:Key="IncrementConverter"/>
+        </ResourceDictionary>
+    </Window.Resources>
+    <i:Interaction.Triggers>
+        <i:EventTrigger EventName="Closing">
+            <i:InvokeCommandAction Command="{Binding CloseCommand}" PassEventArgsToCommand="True" />
+        </i:EventTrigger>
+    </i:Interaction.Triggers>
+    <DockPanel Margin="10">
+        <Grid Width="250" Margin="10,0,0,0" DockPanel.Dock="Right">
+            <GroupBox Padding="10" Header="批量操作" Style="{StaticResource MaterialDesignCardGroupBox}">
+                <StackPanel>
+                    <StackPanel Orientation="Horizontal">
+                        <TextBlock Style="{StaticResource CaptionStyle}" Text="当前选中：" />
+                        <TextBox Width="160"
+                                 d:Text="1-4"
+                                 Text="{Binding SelectedIds}"
+                                 IsReadOnly="True" />
+                    </StackPanel>
+                    <Grid>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="1*" />
+                            <RowDefinition Height="1*" />
+                            <RowDefinition Height="1*" />
+                        </Grid.RowDefinitions>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="1*" />
+                        </Grid.ColumnDefinitions>
+
+                        <TextBlock Text="Offset" Style="{StaticResource CaptionStyle}" />
+                        <TextBox Grid.Column="1" d:Text="100" Text="{Binding Offset, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Grid.Row="1" Text="Radius" Style="{StaticResource CaptionStyle}" />
+                        <TextBox Grid.Row="1"
+                                 Grid.Column="1"
+                                 d:Text="20"
+                                 Text="{Binding Radius, UpdateSourceTrigger=PropertyChanged}" />
+                        <TextBlock Grid.Row="2" Text="GunNotinMax" Style="{StaticResource CaptionStyle}" />
+                        <TextBox Grid.Row="2"
+                                 Grid.Column="1"
+                                 d:Text="10"
+                                 Text="{Binding GunNotinMax, UpdateSourceTrigger=PropertyChanged}" />
+                    </Grid>
+                    <Separator Margin="0,10" />
+                    <StackPanel HorizontalAlignment="Center" Orientation="Horizontal">
+                        <Button Width="90"
+                                Content="修改"
+                                Command="{Binding BulkEditCommand}"
+                                CommandParameter="{Binding ElementName=TeachWorkDataGrid, Path=SelectedItems}" />
+                        <Button Width="90"
+                                Margin="10,0,0,0"
+                                Content="删除"
+                                Command="{Binding DeleteCommand}"
+                                CommandParameter="{Binding ElementName=TeachWorkDataGrid, Path=SelectedItems}" />
+                    </StackPanel>
+                </StackPanel>
+            </GroupBox>
+            <StackPanel Margin="10" HorizontalAlignment="Stretch" VerticalAlignment="Bottom">
+                <UniformGrid Margin="0,10,0,0" Rows="1">
+                    <Button Margin="0,0,5,0" Content="重新加载" Command="{Binding ReloadCommand}" />
+                    <Button Margin="5,0,0,0"
+                            Content="保存"
+                            Style="{StaticResource MaterialDesignRaisedAccentButton}"
+                            Command="{Binding SaveCommand}" />
+                </UniformGrid>
+            </StackPanel>
+        </Grid>
+
+        <DataGrid Name="TeachWorkDataGrid"
+                  d:ItemsSource="{d:SampleData ItemCount=5}"
+                  Style="{StaticResource MaterialDesignDataGrid}"
+                  AutoGenerateColumns="False"
+                  ItemsSource="{Binding TeachPoints}"
+                  CanUserDeleteRows="False"
+                  CanUserAddRows="False"
+                  RowHeight="20"
+                  SelectionMode="Extended"
+                  HeadersVisibility="Column"
+                  SelectionUnit="FullRow">
+            <i:Interaction.Triggers>
+                <i:EventTrigger EventName="SelectionChanged">
+                    <i:InvokeCommandAction Command="{Binding SelectionChangedCommand}" CommandParameter="{Binding ElementName=TeachWorkDataGrid, Path=SelectedItems}" />
+                </i:EventTrigger>
+            </i:Interaction.Triggers>
+
+            <DataGrid.RowStyle>
+                <Style TargetType="DataGridRow" BasedOn="{StaticResource MaterialDesignDataGridRow}" />
+            </DataGrid.RowStyle>
+
+            <DataGrid.Columns>
+                <DataGridTextColumn Width="30"
+                                    Header="ID"
+                                    Binding="{Binding Id}"
+                                    IsReadOnly="True" />
+                <DataGridTextColumn Width="50" Header="X" Binding="{Binding X}" />
+                <DataGridTextColumn Width="50" Header="Y" Binding="{Binding Y}" />
+                <DataGridTextColumn Width="50" Header="Z" Binding="{Binding Z}" />
+                <DataGridTextColumn Width="55" Header="OffSet" Binding="{Binding OffSet}" />
+                <DataGridTextColumn Width="50" Header="ImgX" Binding="{Binding ImgX}" />
+                <DataGridTextColumn Width="50" Header="ImgY" Binding="{Binding ImgY}" />
+                <DataGridTextColumn Width="55" Header="Radius" Binding="{Binding Radius}" />
+                <DataGridTextColumn Width="60" Header="Calib ID" Binding="{Binding CalibId,Converter={StaticResource IncrementConverter}}" />
+                <DataGridTextColumn Width="60" Header="Pose ID" Binding="{Binding PoseId,Converter={StaticResource IncrementConverter}}" />
+                <DataGridTextColumn Width="105" Header="GunNotinMax" Binding="{Binding GunNotinMax}" />
+            </DataGrid.Columns>
+        </DataGrid>
+    </DockPanel>
+</Window>

@@ -1,0 +1,383 @@
+﻿<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:s="clr-namespace:System;assembly=mscorlib">
+    
+    <s:String x:Key="menu_zjm">主界面</s:String>
+    <s:String x:Key="menu_s_jiao">示教</s:String>
+    <s:String x:Key="menu_jzgc">加载工程</s:String>
+    <s:String x:Key="menu_llpc">来料偏差</s:String>
+    <s:String x:Key="menu_q_dong">启动</s:String>
+    <s:String x:Key="menu_t_zhi">停止</s:String>
+    <s:String x:Key="menu_cqdqz">重启当前组</s:String>
+    <s:String x:Key="menu_tgdqd">跳过当前点</s:String>
+    <s:String x:Key="menu_gbdwms">关闭定位模式</s:String>
+    <s:String x:Key="menu_ckllpcjg">查看来料偏差结果</s:String>
+    <s:String x:Key="menu_cxllpc">重新来料偏差</s:String>
+    <s:String x:Key="menu_ynwc">预拧完成</s:String>
+    <s:String x:Key="menu_bjmb">标记模板</s:String>
+    <s:String x:Key="menu_kssj">开始示教</s:String>
+    <s:String x:Key="menu_jszdms">结束自动模式</s:String>
+    <s:String x:Key="menu_czdqx">重做当前项</s:String>
+    <s:String x:Key="menu_szroi">设置ROI</s:String>
+    <s:String x:Key="menu_bcroi">保存ROI</s:String>
+    <s:String x:Key="menu_qxszroi">取消设置ROI</s:String>
+    <s:String x:Key="menu_bcdepth">保存Depth</s:String>
+    <s:String x:Key="menu_jssj">结束示教</s:String>
+    <s:String x:Key="menu_drxml">导入XML</s:String>
+    <s:String x:Key="menu_ynsz">预拧设置</s:String>
+    <s:String x:Key="menu_wcbj">完成标记</s:String>
+    <s:String x:Key="menu_bj">示教编辑</s:String>
+    <s:String x:Key="menu_kqdwms">开启定位模式</s:String>
+    <s:String x:Key="menu_gbdwms_kqdwms">关闭定位模式/开启定位模式</s:String>
+    <s:String x:Key="menu_t_zhi_q_dong">停止/启动</s:String>
+    <s:String x:Key="menu_server_status">服务器状态</s:String>
+
+    <!--示教-->
+    <s:String x:Key="btn_modify_start">开始批量修改</s:String>
+    <s:String x:Key="btn_modify_confirm">确认批量修改</s:String>
+    <s:String x:Key="btn_modify">批量修改</s:String>
+    <s:String x:Key="btn_label_gunId">电枪ID</s:String>
+    <s:String x:Key="btn_label_dqwz">当前位置</s:String>
+    <s:String x:Key="btn_label_qswz">起始位置</s:String>
+    <s:String x:Key="btn_label_zzwz">终止位置</s:String>
+    <s:String x:Key="btn_label_lszs">螺丝总数</s:String>
+    <s:String x:Key="btn_label_gzzt">工作状态</s:String>
+    <s:String x:Key="btn_label_model">P-Set模型</s:String>
+    <s:String x:Key="btn_label_lsgg">螺丝规格</s:String>
+    <s:String x:Key="btn_label_calibID">标定板ID</s:String>
+    <s:String x:Key="btn_label_poseID">标定ID</s:String>
+    <s:String x:Key="btn_label_hybj">画圆半径</s:String>
+    <s:String x:Key="btn_label_yxpc">允许偏差</s:String>
+    <s:String x:Key="btn_label_jdpc">角度偏差</s:String>
+    <s:String x:Key="btn_label_zxnj">最小扭矩</s:String>
+    <s:String x:Key="btn_label_zdnj">最大扭矩</s:String>
+    <s:String x:Key="btn_label_zxjd">最小角度</s:String>
+    <s:String x:Key="btn_label_zdjd">最大角度</s:String>
+
+    <!--参数设置页面-->
+    <s:String x:Key="menu_param">参数设置</s:String>
+    <s:String x:Key="menu_param_save">保存</s:String>
+    <s:String x:Key="menu_setTitle">设置</s:String>
+    
+    <s:String x:Key="param_boardSet">标记板</s:String>
+    <s:String x:Key="param_board_total">标记板总数:</s:String>
+    <s:String x:Key="param_board_no">标记板ID:</s:String>
+    <s:String x:Key="param_board_gunno">电枪ID:</s:String>
+    <s:String x:Key="param_board_color">标记板颜色:</s:String>
+    <s:String x:Key="param_board_markspacing">标记点位置:</s:String>
+    <s:String x:Key="param_board_markspacing_type1">L型[30-60-90-20-40]</s:String>
+    <s:String x:Key="param_board_markspacing_type2">3x4型[30-60-90-20-40]</s:String>
+    <s:String x:Key="param_board_lamptotal">灯珠总数:</s:String>
+    <s:String x:Key="param_board_lampspacing1">灯珠间距1:</s:String>
+    <s:String x:Key="param_board_lampspacing2">灯珠间距2:</s:String>
+    <s:String x:Key="param_board_lampspacing3">灯珠间距3:</s:String>
+    <s:String x:Key="param_board_lampspacing4">灯珠间距4:</s:String>
+    <s:String x:Key="param_board_lampspacing5">灯珠间距5:</s:String>
+    <s:String x:Key="param_board_demarcateX">标定-X:</s:String>
+    <s:String x:Key="param_board_demarcateY">标定-Y:</s:String>
+    <s:String x:Key="param_board_demarcateZ">标定-Z:</s:String>
+    <s:String x:Key="param_board_demarcate">判定条件:</s:String>
+    <s:String x:Key="param_board_pose_num">批头总数:</s:String>
+    <s:String x:Key="param_board_pose_id">批头ID:</s:String>
+
+    <s:String x:Key="param_cameraSet">相机</s:String>
+    <s:String x:Key="param_camera_total">相机总数:</s:String>
+    <s:String x:Key="param_camera_no">相机编号:</s:String>
+    <s:String x:Key="param_camera_SN">相机SN:</s:String>
+    <s:String x:Key="param_camera_reNewList">刷新相机列表</s:String>
+    <s:String x:Key="param_camera_reNewing">获取中...</s:String>
+    <s:String x:Key="param_camera_locate">定位识别模式</s:String>
+    <s:String x:Key="param_camera_locateExptime">曝光时间:</s:String>
+    <s:String x:Key="param_camera_locategain">增益:</s:String>
+    <s:String x:Key="param_camera_locateAnaloggain">模拟增益:</s:String>
+    <s:String x:Key="param_camera_deviation">来料偏差模式</s:String>
+    <s:String x:Key="param_camera_devExptime">曝光时间:</s:String>
+    <s:String x:Key="param_camera_devgain">增益:</s:String>
+    <s:String x:Key="param_camera_devAnaloggain">模拟增益:</s:String>
+    <s:String x:Key="param_camera_color">Color图像</s:String>
+    <s:String x:Key="param_camera_ir">IR图像</s:String>
+    <s:String x:Key="param_camera_colorAutoExptime">自动曝光</s:String>
+    <s:String x:Key="param_camera_colorAutoExptimeOpen">打开</s:String>
+    <s:String x:Key="param_camera_colorAutoExptimeClose">关闭</s:String>
+    <s:String x:Key="param_camera_colorExptime">曝光时间:</s:String>
+    <s:String x:Key="param_camera_colorRGain">R增益:</s:String>
+    <s:String x:Key="param_camera_colorGGain">G增益:</s:String>
+    <s:String x:Key="param_camera_colorBGain">B增益:</s:String>
+    <s:String x:Key="param_camera_colorAnaloggain">模拟增益:</s:String>
+
+    <s:String x:Key="param_gunSet">电枪</s:String>
+    <s:String x:Key="param_gun_total">电枪总数:</s:String>
+    <s:String x:Key="param_gun_gunno">电枪ID:</s:String>
+    <s:String x:Key="param_gun_type">电枪型号:</s:String>
+    <s:String x:Key="param_gun_commumethod">通讯方式:</s:String>
+    <s:String x:Key="param_gun_port">Port:</s:String>
+    <s:String x:Key="param_gun_serial">串口号:</s:String>
+    <s:String x:Key="param_gun_baudrate">波特率:</s:String>
+    <s:String x:Key="param_gun_IP">IP:</s:String>
+    <s:String x:Key="param_gun_psetnu">Pset:</s:String>
+    <s:String x:Key="param_gun_colorbox">模板颜色:</s:String>
+
+    <s:String x:Key="param_locateSet">定位识别</s:String>
+    <s:String x:Key="param_locate_hthreshold_min">最小轮廓阈值:</s:String>
+    <s:String x:Key="param_locate_hthreshold_coef">轮廓阈值系数:</s:String>
+    <s:String x:Key="param_locate_lthreshold">点分割阈值:</s:String>
+    <s:String x:Key="param_locate_roundness">圆度:</s:String>
+    <s:String x:Key="param_locate_fitDeviation">拟合误差:</s:String>
+    <s:String x:Key="param_locate_selectDeviation">点排序误差:</s:String>
+    <s:String x:Key="param_locate_grayScaleDeviation">RGB灰度阈值:</s:String>
+    <s:String x:Key="param_locate_contourArea">轮廓面积:</s:String>
+    <s:String x:Key="param_locate_querySocpe">RGB灰度范围:</s:String>
+
+    <s:String x:Key="param_locate_cornerYDis">cornerYDis:</s:String>
+    <s:String x:Key="param_locate_filterFarthest3DPointDis">filterFarthest3DPointDis:</s:String>
+    <s:String x:Key="param_locate_filterClosest3DPointDis">filterClosest3DPointDis:</s:String>
+    <s:String x:Key="param_locate_cluster3DPointDis">cluster3DPointDis:</s:String>
+    <s:String x:Key="param_locate_thetaMin">thetaMin:</s:String>
+    <s:String x:Key="param_locate_thetaMax">thetaMax:</s:String>
+    <s:String x:Key="param_locate_filter3DCulsterDis">filter3DCulsterDis:</s:String>
+    <s:String x:Key="param_locate_height">定位识别高度:</s:String>
+    <s:String x:Key="param_locate_median_filter">中值滤波:</s:String>
+
+    <s:String x:Key="param_BarcodeGunSet">扫码枪</s:String>
+    <s:String x:Key="param_BarcodeGun_commumethod">通讯方式:</s:String>
+    <s:String x:Key="param_BarcodeGun_serial">串口号:</s:String>
+    <s:String x:Key="param_BarcodeGun_baudRate">波特率:</s:String>
+
+    <s:String x:Key="param_debugOption">调试选项</s:String>
+    <s:String x:Key="param_debugOption_noGun">无枪模式:</s:String>
+    <s:String x:Key="param_debugOption_noControlGun">到位不控枪:</s:String>
+    <s:String x:Key="param_debugOption_outputGunLog">电枪报文日志:</s:String>
+    <s:String x:Key="param_debugOption_techDoubleCheck">示教重复检查:</s:String>
+    <s:String x:Key="param_debugOption_AutoTeachByGun">自动示教模式:</s:String>
+    <s:String x:Key="param_debugOption_AutoSaveMark">标记模板缓存:</s:String>
+    <s:String x:Key="param_debugOption_outputGunControlLog">电枪控制记录</s:String>
+
+    <s:String x:Key="param_sysSet">系统</s:String>
+    <s:String x:Key="param_sys_stationName">站点名称:</s:String>
+    <s:String x:Key="param_sys_saveLog">保存日志:</s:String>
+    <s:String x:Key="param_sys_saveLogYes">是</s:String>
+    <s:String x:Key="param_sys_saveLogNO">否</s:String>
+    <s:String x:Key="param_sys_deviation">来料偏差:</s:String>
+    <s:String x:Key="param_sys_BarcodeGun">扫码枪:</s:String>
+    <s:String x:Key="param_sys_projector">投影仪:</s:String>
+    <s:String x:Key="param_sys_triggerMode">触发模式:</s:String>
+    <s:String x:Key="param_sys_logLevel">日志等级:</s:String>
+    <s:String x:Key="param_sys_debugItem">调试页面:</s:String>
+    <s:String x:Key="param_sys_lockMode">锁枪条件:</s:String>
+    <s:String x:Key="param_sys_lockMode1">拧紧结束</s:String>
+    <s:String x:Key="param_sys_lockMode2">超出范围</s:String>
+    <s:String x:Key="param_sys_lockMode2_threshold">锁枪范围:</s:String>
+    <s:String x:Key="param_sys_boardType">标板类型:</s:String>
+    <s:String x:Key="param_sys_boardType_active">主动:</s:String>
+    <s:String x:Key="param_sys_boardType_passive">被动:</s:String>
+    <s:String x:Key="param_sys_Continue">接续模式:</s:String>
+    <s:String x:Key="param_sys_ContinueOpen">打开</s:String>
+    <s:String x:Key="param_sys_ContinueClose">关闭</s:String>
+    <s:String x:Key="param_sys_ShowNGList">显示ng数据:</s:String>
+    <s:String x:Key="param_sys_CsvSave">csv储存:</s:String>
+    <s:String x:Key="param_sys_AdvanceMose">配置流程:</s:String>
+
+    <s:String x:Key="param_deviationSet">来料偏差</s:String>
+    <s:String x:Key="param_deviation_ckllpc_param">查看结果类型:</s:String>
+    <s:String x:Key="param_deviation_downsample_param">降采样系数:</s:String>
+    <s:String x:Key="param_deviation_remove_number">异常过滤点数:</s:String>
+    <s:String x:Key="param_deviation_first_method">点云匹配方式:</s:String>
+    <s:String x:Key="param_deviation_icp_dist_first">ICP点对距离1:</s:String>
+    <s:String x:Key="param_deviation_icp_dist_second">ICP点对距离2:</s:String>
+    <s:String x:Key="param_deviation_icp_estimation_method">ICP匹配评估方式:</s:String>
+    <s:String x:Key="param_deviation_icp_relative_fitness">ICP健壮分数:</s:String>
+    <s:String x:Key="param_deviation_icp_relative_rmse">ICP均方差分数:</s:String>
+    <s:String x:Key="param_deviation_icp_max_iteration">ICP最大迭代次数:</s:String>
+    <s:String x:Key="param_deviation_icp_number">ICP匹配次数:</s:String>
+    <s:String x:Key="param_deviation_mode">检测模式:</s:String>
+    <s:String x:Key="param_deviation_pointCloud">点云图:</s:String>
+    <s:String x:Key="param_deviation_maxHeight">最大高度:</s:String>
+    <s:String x:Key="param_deviation_minHeight">最小高度:</s:String>
+    <s:String x:Key="param_deviation_camera_id">相机编号:</s:String>
+    <s:String x:Key="param_deviation_cluster">点云聚类:</s:String>
+    <s:String x:Key="param_deviation_epsilon">邻域距离:</s:String>
+    <s:String x:Key="param_deviation_minpts">最小点数:</s:String>
+    <s:String x:Key="param_deviation_templete_current">当前应用的模板:</s:String>
+
+    <s:String x:Key="param_serverSet">服务器</s:String>
+    <s:String x:Key="param_server_IP">服务器IP:</s:String>
+    <s:String x:Key="param_server_port">端口号:</s:String>
+    <s:String x:Key="param_server_reNewIP">刷新本地IP</s:String>
+
+    <s:String x:Key="param_mainPage">主界面</s:String>
+    <s:String x:Key="param_menuSet">菜单配置</s:String>
+    <s:String x:Key="param_gunStateShowSet">电枪状态显示配置</s:String>
+    <s:String x:Key="param_layoutSet">布局配置</s:String>
+    <s:String x:Key="param_freeLayout">自由布局</s:String>
+    <s:String x:Key="param_gunStateListFontSize">电枪状态列表字体:</s:String>
+    <s:String x:Key="param_modelSet">模板配置</s:String>
+    <s:String x:Key="param_CorlorPicSet">彩色图设定</s:String>
+    <s:String x:Key="param_CorlorPicAngle">旋转角度</s:String>
+
+    <s:String x:Key="param_gunState">电枪状态</s:String>
+    <s:String x:Key="param_NMContent">扭矩值</s:String>
+    <s:String x:Key="param_DegContent">角度值</s:String>
+    <s:String x:Key="param_positionState">到位状态</s:String>
+
+    <!--权限管理-->
+    <s:String x:Key="menu_roleManage">权限管理</s:String>
+    <s:String x:Key="menu_roleAdd">新增</s:String>
+    <s:String x:Key="menu_roleSave">保存</s:String>
+    <s:String x:Key="menu_role_userName">用户名</s:String>
+    <s:String x:Key="menu_role_pWord">密码</s:String>
+    <s:String x:Key="menu_role_role">权限</s:String>
+    <s:String x:Key="menu_role_manage">管理员</s:String>
+    <s:String x:Key="menu_role_worker">操作员</s:String>
+    <s:String x:Key="menu_role_maintenance">维护员</s:String>
+    <s:String x:Key="menu_role_remark">备注</s:String>
+    <s:String x:Key="menu_role_operate">操作</s:String>
+    <s:String x:Key="menu_role_edit">编辑</s:String>
+    <s:String x:Key="menu_role_del">删除</s:String>
+
+    <!--电枪设置-->
+    <s:String x:Key="menu_GunTest">电枪测试</s:String>
+    <s:String x:Key="menu_GunSet">电枪设置</s:String>
+    <s:String x:Key="menu_StartConnect">启动连接</s:String>
+    <s:String x:Key="menu_connecting">连接中</s:String>
+    <s:String x:Key="menu_CloseConnect">断开连接</s:String>
+    <s:String x:Key="menu_Open_Serial_Connect">打开串口</s:String>
+    <s:String x:Key="menu_Close_Serical_Connect">关闭串口</s:String>
+    <s:String x:Key="menu_Open">打开使能</s:String>
+    <s:String x:Key="menu_Close">关闭使能</s:String>
+    <s:String x:Key="menu_SwitchPset">切换程序</s:String>
+    <s:String x:Key="menu_GunSelect">选择电枪</s:String>
+    <s:String x:Key="menu_Gun_ID">电枪ID:</s:String>
+    <s:String x:Key="menu_Gun_type">电枪型号:</s:String>
+    <s:String x:Key="menu_Gun_commuType">通讯方式:</s:String>
+    <s:String x:Key="menu_Gun_IP">IP:</s:String>
+    <s:String x:Key="menu_Gun_torque">扭矩N·m:</s:String>
+    <s:String x:Key="menu_Gun_gunport">Port:</s:String>
+    <s:String x:Key="menu_Gun_angle">角度Deg:</s:String>
+    <s:String x:Key="menu_Gun_projID">Pset:</s:String>
+    <s:String x:Key="menu_Gun_result">结果状态:</s:String>
+    <s:String x:Key="menu_Gun_receiveMessage">接收信息</s:String>
+    <s:String x:Key="menu_Gun_sendMessage">发送信息</s:String>
+    <s:String x:Key="menu_Gun_serial">串口号:</s:String>
+    <s:String x:Key="menu_Gun_OKMessage">OK信号:</s:String>
+    <s:String x:Key="menu_Gun_baudrate">波特率:</s:String>
+    <s:String x:Key="menu_Gun_NGMessage">NG信号:</s:String>
+    <s:String x:Key="menu_Gun_DOSet">DO设置</s:String>
+    <s:String x:Key="menu_Gun_features">功能</s:String>
+    <s:String x:Key="menu_Gun_port">端口</s:String>
+    <s:String x:Key="menu_Gun_value">值</s:String>
+    <s:String x:Key="menu_Gun_open">打开使能:</s:String>
+    <s:String x:Key="menu_Gun_close">关闭使能:</s:String>
+    <s:String x:Key="menu_Gun_IOSet">IO设置</s:String>
+
+
+    <!--标定-->
+    <s:String x:Key="menu_CameraCali">标定</s:String>
+    <s:String x:Key="menu_deteGray">检测灰度</s:String>
+    <s:String x:Key="menu_positionCali">定位校准</s:String>
+    <s:String x:Key="menu_StartCali">开始标定</s:String>
+    <s:String x:Key="menu_CameraCali_State">标定状态:</s:String>
+    <s:String x:Key="menu_CameraCali_gunid">电枪ID:</s:String>
+    <s:String x:Key="menu_CameraCali_calibrationSet">校准设置</s:String>
+    <s:String x:Key="menu_CameraCali_boardID">标记板ID:</s:String>
+    <s:String x:Key="menu_CameraCali_X">X:</s:String>
+    <s:String x:Key="menu_CameraCali_Y">Y:</s:String>
+    <s:String x:Key="menu_CameraCali_Z">Z:</s:String>
+    <s:String x:Key="menu_CameraID">相机SN:</s:String>
+    <s:String x:Key="menu_CameraCaliType">标定方式:</s:String>
+    <s:String x:Key="menu_HeadType">标定类型:</s:String>
+    <s:String x:Key="menu_CalibBoardType">标定板类型:</s:String>
+    <s:String x:Key="menu_CameraCali_poseID">批头ID:</s:String>
+    <s:String x:Key="menu_MarkBoardType">标记板类型:</s:String>
+
+    <!--工程管理-->
+    <s:String x:Key="menu_projectManage">工程管理</s:String>
+    <s:String x:Key="menu_projectAdd">新增</s:String>
+    <s:String x:Key="menu_projectCopy">复制</s:String>
+    <s:String x:Key="menu_projectSave">保存</s:String>
+    <s:String x:Key="menu_project_name">工程名</s:String>
+    <s:String x:Key="menu_project_remark">备注</s:String>
+    <s:String x:Key="menu_project_operate">操作</s:String>
+    <s:String x:Key="menu_project_del">删除</s:String>
+
+    <!--预拧设置-->
+    <s:String x:Key="menu_preTightSet">预拧设置</s:String>
+    <s:String x:Key="menu_preTightSet_consistency">与拧紧设置是否一致:</s:String>
+    <s:String x:Key="menu_preTightSet_pset">Pset:</s:String>
+    <s:String x:Key="menu_preTightSet_minTorque">最小扭矩:</s:String>
+    <s:String x:Key="menu_preTightSet_maxTorque">最大扭矩:</s:String>
+
+    <s:String x:Key="menu_preTightSet_total">预拧总数:</s:String>
+    <s:String x:Key="menu_preTightSet_screwType">螺丝规格:</s:String>
+    <s:String x:Key="menu_preTightSet_minAngle">最小角度:</s:String>
+    <s:String x:Key="menu_preTightSet_maxAngle">最大角度:</s:String>
+    <s:String x:Key="menu_preTightSet_preTightOrderSet">预拧顺序设置</s:String>
+    <s:String x:Key="menu_preTightSet_preTightOrder">预拧顺序</s:String>
+    <s:String x:Key="menu_preTightSet_OK">完成设置</s:String>
+
+    <!--调试选项-->
+    <s:String x:Key="menu_debugItem">调试</s:String>
+    <s:String x:Key="button_save_images">保存图像</s:String>
+    <s:String x:Key="button_remove_images">清除图像</s:String>
+    <s:String x:Key="button_gen_model">生成模板图</s:String>
+    <s:String x:Key="label_left_image">左图像：</s:String>
+    <s:String x:Key="label_right_image">右图像：</s:String>
+    <s:String x:Key="label_new_image">新图像目录：</s:String>
+    <s:String x:Key="button_left_image_choice">...</s:String>
+    <s:String x:Key="button_right_image_choice">...</s:String>
+    <s:String x:Key="button_new_image_choice">...</s:String>
+    
+   <!--通讯管理-->
+    <s:String x:Key="menu_commManage">通讯管理</s:String>
+    <s:String x:Key="menu_commAdd">新增</s:String>
+    <s:String x:Key="menu_commSave">保存</s:String>
+    <s:String x:Key="menu_comm_type">通讯类型</s:String>
+    <s:String x:Key="menu_comm_ip">通讯地址</s:String>
+    <s:String x:Key="menu_comm_port">通讯端口</s:String>
+    <s:String x:Key="menu_heartbeat_open">心跳开启</s:String>
+    <s:String x:Key="menu_heartbeat_address">心跳地址</s:String>
+    <s:String x:Key="menu_comm_operate">操作</s:String>
+    <s:String x:Key="menu_comm_config">配置</s:String>
+    <s:String x:Key="menu_comm_del">删除</s:String>
+    <s:String x:Key="menu_commdata_input">输入</s:String>
+    <s:String x:Key="menu_commdata_output">输出</s:String>
+    <s:String x:Key="menu_commdata_type">数据类型</s:String>
+    <s:String x:Key="menu_commdata_address">数据地址</s:String>
+    <s:String x:Key="menu_commdata_length">字节长度</s:String>
+    <s:String x:Key="menu_commdata_remark">备注</s:String>
+    <s:String x:Key="menu_commdata_operate">操作</s:String>
+    <s:String x:Key="menu_commdata_del">删除</s:String>
+
+
+    <!--任务管理-->
+    <s:String x:Key="menu_taskManage">任务管理</s:String>
+    <s:String x:Key="menu_taskAdd">新增</s:String>
+    <s:String x:Key="menu_taskSave">保存</s:String>
+    <s:String x:Key="menu_task_input">输入</s:String>
+    <s:String x:Key="menu_task_output">输出</s:String>
+    <s:String x:Key="menu_comm_tagID">通讯TagID</s:String>
+    <s:String x:Key="menu_commdata_tagID">数据TagID</s:String>
+    <s:String x:Key="menu_task_name">关联任务</s:String>
+    <s:String x:Key="menu_target_value">目标值</s:String>
+    <s:String x:Key="menu_task_operate">操作</s:String>
+    <s:String x:Key="menu_task_del">删除</s:String>
+
+    <s:String x:Key="CSharpScriptWindowName">C#脚本</s:String>
+    <s:String x:Key="Main_Immediate_AutoHide">自动隐藏</s:String>
+    <s:String x:Key="Main_Immediate_Close">关闭</s:String>
+    <s:String x:Key="CSharpScript_AddOrDelete">添加/删除程序集</s:String>
+    <s:String x:Key="CSharpScript_DeleteFromTool">删除脚本</s:String>
+    <s:String x:Key="CSharpScript_BuildOrDebug">生成/调试</s:String>
+    <s:String x:Key="Main_Immediate_Head">即时窗口</s:String>
+
+    <s:String x:Key="CSharpScriptAssemablyName">新增/删除程序集</s:String>
+    <s:String x:Key="FitLineTool_Setting_Add">新增</s:String>
+    <s:String x:Key="FitLineTool_Setting_Delete">删除</s:String>
+
+<<<<<<< Updated upstream
+    <s:String x:Key="DevivationTemplete_HeightThreshold_Setting">来料偏差模板高度阈值设置</s:String>
+=======
+
+    <!--调参工具-->
+    <s:String x:Key="menu_SetParam">调参工具</s:String>
+>>>>>>> Stashed changes
+</ResourceDictionary>

@@ -1,0 +1,4 @@
+﻿[*.cs]
+
+# CS8597: 抛出的值可能为 null。
+dotnet_diagnostic.CS8597.severity = none

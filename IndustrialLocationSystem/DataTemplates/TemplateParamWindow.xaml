@@ -1,0 +1,455 @@
+﻿<Window x:Class="IndustrialLocationSystem.DataTemplates.TemplateParamWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IndustrialLocationSystem.DataTemplates"
+        xmlns:i="http://schemas.microsoft.com/xaml/behaviors"
+        xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes" 
+        xmlns:sys="clr-namespace:System;assembly=netstandard" 
+        xmlns:cv="clr-namespace:IndustrialLocationSystem.DataTemplates.Converters" 
+        mc:Ignorable="d"
+        Title="模板参数" WindowStartupLocation="CenterScreen" Closing="Window_Closing">
+
+    <Window.Resources>
+
+        <cv:IntToBoolConverter x:Key="IntToBoolConverter" />
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground"  Value="{DynamicResource Button.Static.Foreground}" ></Setter>
+        </Style>
+
+        <Style TargetType="Label">
+            <Setter Property="Foreground"  Value="{DynamicResource Button.Static.Foreground}" ></Setter>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            <Setter Property="Width" Value="80" />
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="Margin" Value="10 0 0 0 "/>
+        </Style>
+        <Style TargetType="TextBox" BasedOn="{StaticResource MaterialDesignTextBox}">
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+            
+        </Style>
+        <Style TargetType="ComboBox" BasedOn="{StaticResource MaterialDesignComboBox}">
+            <Setter Property="Width" Value="100"/>
+            <Setter Property="HorizontalContentAlignment" Value="Center"/>
+        </Style>
+
+        <sys:Int32 x:Key="IntegerRangeMinValue">0</sys:Int32>
+        <sys:Int32 x:Key="IntegerRangeMaxValue">255</sys:Int32>
+        
+        
+        
+        
+    </Window.Resources>
+
+
+    <Grid Margin="10">
+        <ScrollViewer VerticalScrollBarVisibility="Auto" >
+            <StackPanel Margin="30 0 30 0" HorizontalAlignment="Stretch">
+                <!--定位识别-->
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20 20 0 0">
+                    <TextBlock FontSize="25" Text="{DynamicResource param_locateSet}"/>
+                </StackPanel>
+                <materialDesign:Card Margin="30">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="*" />
+                            <RowDefinition Height="auto" />
+                        </Grid.RowDefinitions>
+
+                        <StackPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_locate_hthreshold_min}"  Width="100"/>
+                                <TextBox x:Name="txtThreshValue_H_MIN" Tag="CalibParam.ThreshValue_H_MIN.最小轮廓值" Text="{Binding CalibParam.ThreshValue_H_MIN,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtThreshValue_H_MIN}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_locate_hthreshold_coef}"  Width="100"/>
+                                <TextBox x:Name="txtThreshValue_H" Tag="CalibParam.ThreshValue_H.轮廓阈值系数" Text="{Binding CalibParam.ThreshValue_H,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtThreshValue_H}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_locate_lthreshold}"  Width="100"/>
+
+                                <TextBox x:Name="txtThreshValue_L" Tag="CalibParam.ThreshValue_L.点分割阈值" Text="{Binding CalibParam.ThreshValue_L,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtThreshValue_L}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1">
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_locate_fitDeviation}" />
+
+                                <TextBox x:Name="txtRadius" Tag="CalibParam.Radius.拟合误差参数" Text="{Binding CalibParam.Radius,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtRadius}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_locate_selectDeviation}" />
+
+                                <TextBox x:Name="txtFind" Tag="CalibParam.Find.点排序误差" Text="{Binding CalibParam.Find,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtFind}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_locate_contourArea}" />
+
+                                <TextBox x:Name="txtArea" Tag="CalibParam.Area.轮廓面积参数" Text="{Binding CalibParam.Area,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtArea}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_locate_roundness}"  Width="100"/>
+
+
+                                <TextBox x:Name="txtRound" Tag="CalibParam.Round.圆度参数" Text="{Binding CalibParam.Round,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtRound}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_locate_grayScaleDeviation}" Width="100"/>
+
+                                <TextBox x:Name="txtDelta" Tag="CalibParam.Delta.RGB灰度阈值" Text="{Binding CalibParam.Delta,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtDelta}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_locate_querySocpe}" Width="100"/>
+
+                                <TextBox x:Name="txtValue" Tag="CalibParam.Value.RGB灰度范围" Text="{Binding CalibParam.Value,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtValue}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                        </StackPanel>
+
+                        <Grid Margin="0 0 0 0" HorizontalAlignment="Stretch" Grid.Row="1" Grid.ColumnSpan="3">
+                            <Expander Style="{StaticResource ParamExpander}" IsExpanded="False">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                        <ColumnDefinition/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <StackPanel>
+                                        <WrapPanel>
+                                            <Label Content="{DynamicResource param_locate_cornerYDis}"  Width="100"/>
+
+                                            <TextBox x:Name="txtCornerYDis" Tag="CalibParam.CornerYDis.CornerYDis" Text="{Binding CalibParam.CornerYDis,Mode=OneTime}">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtCornerYDis}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
+                                        </WrapPanel>
+                                        <WrapPanel>
+                                            <Label Content="{DynamicResource param_locate_filterFarthest3DPointDis}"  Width="100"/>
+
+                                            <TextBox x:Name="txtFilterFarthest3DPointDis" Tag="CalibParam.FilterFarthest3DPointDis.FilterFarthest3DPointDis" Text="{Binding CalibParam.FilterFarthest3DPointDis,Mode=OneTime}">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtFilterFarthest3DPointDis}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
+                                        </WrapPanel>
+                                        <WrapPanel>
+                                            <Label Content="{DynamicResource param_locate_filterClosest3DPointDis}"  Width="100"/>
+
+                                            <TextBox x:Name="txtFilterClosest3DPointDis" Tag="CalibParam.FilterClosest3DPointDis.FilterClosest3DPointDis" Text="{Binding CalibParam.FilterClosest3DPointDis,Mode=OneTime}">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtFilterClosest3DPointDis}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
+                                        </WrapPanel>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="1">
+                                        <WrapPanel>
+                                            <Label Content="{DynamicResource param_locate_cluster3DPointDis}"  Width="100"/>
+
+                                            <TextBox x:Name="txtCluster3DPointDis" Tag="CalibParam.Cluster3DPointDis.Cluster3DPointDis" Text="{Binding CalibParam.Cluster3DPointDis,Mode=OneTime}">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtCluster3DPointDis}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
+                                        </WrapPanel>
+                                        <WrapPanel>
+                                            <Label Content="{DynamicResource param_locate_thetaMin}"  Width="100"/>
+
+                                            <TextBox x:Name="txtThetaMin" Tag="CalibParam.ThetaMin.ThetaMin" Text="{Binding CalibParam.ThetaMin,Mode=OneTime}">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtThetaMin}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
+                                        </WrapPanel>
+                                        <WrapPanel>
+                                            <Label Content="{DynamicResource param_locate_thetaMax}"  Width="100"/>
+
+                                            <TextBox x:Name="txtThetaMax" Tag="CalibParam.ThetaMax.ThetaMax" Text="{Binding CalibParam.ThetaMax,Mode=OneTime}">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtThetaMax}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
+                                        </WrapPanel>
+                                    </StackPanel>
+
+                                    <StackPanel Grid.Column="2">
+                                        <WrapPanel>
+                                            <Label Content="{DynamicResource param_locate_filter3DCulsterDis}"  Width="100"/>
+
+                                            <TextBox x:Name="txtFilter3DCulsterDis" Tag="CalibParam.Filter3DCulsterDis.Filter3DCulsterDis" Text="{Binding CalibParam.Filter3DCulsterDis,Mode=OneTime}">
+                                                <i:Interaction.Triggers>
+                                                    <i:EventTrigger EventName="LostFocus">
+                                                        <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtFilter3DCulsterDis}"/>
+                                                    </i:EventTrigger>
+                                                </i:Interaction.Triggers>
+                                            </TextBox>
+                                        </WrapPanel>
+                                    </StackPanel>
+                                </Grid>
+
+                            </Expander>
+                        </Grid>
+
+                    </Grid>
+
+                </materialDesign:Card>
+
+                <!--来料偏差-->
+                <StackPanel HorizontalAlignment="Left" VerticalAlignment="Center" Margin="20 20 0 0">
+                    <TextBlock FontSize="25"  Text="{DynamicResource param_deviationSet}"/>
+                </StackPanel>
+                <materialDesign:Card Margin="30">
+                    <Grid Margin="10">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                            <ColumnDefinition/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_sys_deviation}"/>
+                                <ComboBox ItemsSource="{Binding Deviation.OnOffDic}" SelectedValue="{Binding Deviation.IsDeviation,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged, Converter={StaticResource IntToBoolConverter}}" DisplayMemberPath="Value" SelectedValuePath="Key" />
+                            </WrapPanel>
+                            <WrapPanel  >
+                                <Label Content="{DynamicResource param_deviation_pointCloud}" />
+                                <ComboBox ItemsSource="{Binding Deviation.OnOffDic}" IsEnabled="{Binding Deviation.IsNormalEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" SelectedValue="{Binding Deviation.IsPointCloud,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged, Converter={StaticResource IntToBoolConverter}}" DisplayMemberPath="Value" SelectedValuePath="Key"/>
+                            </WrapPanel>
+                            <WrapPanel >
+                                <Label  Content="{DynamicResource param_deviation_camera_id}"  />
+                                <ComboBox ItemsSource="{Binding Deviation.CamNumDic}" SelectedValue="{Binding Deviation.DeviationCamID,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Value" SelectedValuePath="Key"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_mode}" />
+                                <ComboBox IsEnabled="{Binding Deviation.IsModeEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" ItemsSource="{Binding Deviation.DeviationModeList}" SelectedValue="{Binding Deviation.DeviationMode,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Value" SelectedValuePath="Key"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_minHeight}" />
+
+                                <TextBox x:Name="txtMinHeight" IsEnabled="{Binding Deviation.IsNormalEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.MinHeight.最小高度" Text="{Binding Deviation.MinHeight,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtMinHeight}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_maxHeight}" />
+
+                                <TextBox x:Name="txtMaxHeight" IsEnabled="{Binding Deviation.IsNormalEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.MaxHeight.最大高度" Text="{Binding Deviation.MaxHeight,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtMaxHeight}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="1" Margin="0 5 0 0">
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_icp_dist_first}"  Width="120"/>
+
+                                <TextBox x:Name="txtICPDistFirst" IsEnabled="{Binding Deviation.IsNormalEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.ICPDistFirst.ICP点对距离1" Text="{Binding Deviation.ICPDistFirst,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtICPDistFirst}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_icp_dist_second}"  Width="120"/>
+
+                                <TextBox x:Name="txtICPDistSecond" IsEnabled="{Binding Deviation.IsNormalEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.ICPDistSecond.ICP点对距离2" Text="{Binding Deviation.ICPDistSecond,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtICPDistSecond}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_icp_estimation_method}"  Width="120"/>
+                                <ComboBox ItemsSource="{Binding Deviation.EstimationMethodList}" IsEnabled="{Binding Deviation.IsNormalEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" SelectedValue="{Binding Deviation.ICPEstimation,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Value" SelectedValuePath="Key"/>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_icp_relative_fitness}"  Width="120"/>
+
+                                <TextBox x:Name="txtICPFitness" IsEnabled="{Binding Deviation.IsNormalEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.ICPFitness.ICP匹配健壮分数" Text="{Binding Deviation.ICPFitness,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtICPFitness}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_icp_relative_rmse}"  Width="120"/>
+
+                                <TextBox x:Name="txtICPRmse" IsEnabled="{Binding Deviation.IsNormalEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.ICPRmse.ICP匹配RMSE分数" Text="{Binding Deviation.ICPRmse,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtICPRmse}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_icp_max_iteration}"  Width="120"/>
+
+                                <TextBox x:Name="txtICPMaxIter" IsEnabled="{Binding Deviation.IsNormalEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.ICPMaxIter.ICP匹配最大迭代次数" Text="{Binding Deviation.ICPMaxIter,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtICPMaxIter}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_icp_number}"  Width="120"/>
+                                <ComboBox ItemsSource="{Binding Deviation.IcpNumberDic}" IsEnabled="{Binding Deviation.IsNormalEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" SelectedValue="{Binding Deviation.ICPNumber,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Value" SelectedValuePath="Key"/>
+                            </WrapPanel>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2" Margin="0 5 0 0">
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_remove_number}"  Width="120"/>
+
+                                <TextBox x:Name="txtRemoveNum" IsEnabled="{Binding Deviation.IsNormalEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.RemoveNum.异常过滤点数" Text="{Binding Deviation.RemoveNum,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtRemoveNum}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_first_method}"  Width="120"/>
+                                <ComboBox ItemsSource="{Binding Deviation.FirstMethodList}" IsEnabled="{Binding Deviation.IsNormalEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" SelectedValue="{Binding Deviation.FirstMethod,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" DisplayMemberPath="Value" SelectedValuePath="Key" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_downsample_param}" Width="120"/>
+
+                                <TextBox x:Name="txtDeviationSet" IsEnabled="{Binding Deviation.IsNormalEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.DeviationSet.降采样系数" Text="{Binding Deviation.DeviationSet,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtDeviationSet}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_cluster}" Width="120"/>
+                                <ComboBox ItemsSource="{Binding Deviation.OnOffDic}" IsEnabled="{Binding Deviation.IsNormalEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" SelectedValue="{Binding Deviation.IsCluster,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged, Converter={StaticResource IntToBoolConverter}}" DisplayMemberPath="Value" SelectedValuePath="Key" />
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_epsilon}" Width="120"/>
+
+                                <TextBox x:Name="txtEpsilon" IsEnabled="{Binding Deviation.IsEpsilonEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.Epsilon.邻域距离" Text="{Binding Deviation.Epsilon,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtEpsilon}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_minpts}" Width="120"/>
+
+                                <TextBox x:Name="txtMinpts" IsEnabled="{Binding Deviation.IsMinptEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" Tag="Deviation.Minpts.最小点数" Text="{Binding Deviation.Minpts,Mode=OneTime}">
+                                    <i:Interaction.Triggers>
+                                        <i:EventTrigger EventName="LostFocus">
+                                            <i:InvokeCommandAction Command="{Binding DataContext.LostFocusCommand,RelativeSource={RelativeSource AncestorType=Window,Mode=FindAncestor}}" CommandParameter="{Binding Path=.,ElementName=txtMinpts}"/>
+                                        </i:EventTrigger>
+                                    </i:Interaction.Triggers>
+                                </TextBox>
+                            </WrapPanel>
+                            <WrapPanel>
+                                <Label Content="{DynamicResource param_deviation_ckllpc_param}" Width="120"/>
+                                <ComboBox ItemsSource="{Binding Deviation.CkllpcParamList}" IsEnabled="{Binding Deviation.IsNormalEnable,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged}" SelectedValue="{Binding Deviation.IsDownSampleShow,Mode=TwoWay,UpdateSourceTrigger=PropertyChanged, Converter={StaticResource IntToBoolConverter}}" DisplayMemberPath="Value" SelectedValuePath="Key" />
+                            </WrapPanel> 
+                        </StackPanel>
+                    </Grid>
+                </materialDesign:Card>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

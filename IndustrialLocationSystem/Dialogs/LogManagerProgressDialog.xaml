@@ -1,0 +1,18 @@
+﻿<Window x:Class="IndustrialLocationSystem.Dialogs.LogManagerProgressDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:IndustrialLocationSystem.Dialogs"
+        mc:Ignorable="d"
+        Title="压缩日志进度" WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize" SizeToContent="WidthAndHeight"
+        WindowStyle="None">
+    <Grid Margin="20">
+        <StackPanel>
+            <TextBlock Text="正在压缩日志，请稍候..." Margin="10" HorizontalAlignment="Center"/>
+            <ProgressBar Name="ProgressBar" Height="20" Maximum="100" Margin="10"/>
+            <Button Content="取消" Click="CancelButton_Click" HorizontalAlignment="Right" Width="80"/>
+        </StackPanel>
+    </Grid>
+</Window>

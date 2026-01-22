@@ -1,0 +1,137 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net6.0-windows10.0.22621.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <UseWindowsForms>True</UseWindowsForms>
+    <ApplicationIcon>ILS.ico</ApplicationIcon>
+    <Platforms>AnyCPU;ARM64;x64</Platforms>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Compile Remove="CommTaskManagerWindow.xaml.cs" />
+    <Compile Remove="DataTemplates\TemplateControl.xaml.cs" />
+    <Compile Remove="DebugWindow.xaml.cs" />
+    <Compile Remove="GunSetUserControl.xaml.cs" />
+    <Compile Remove="LogManager\LoadingWindow.xaml.cs" />
+    <Compile Remove="Model\TaskViewModel.cs" />
+    <Compile Remove="ParamNewUserControl.xaml.cs" />
+    <Compile Remove="TaskManageControl.xaml.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="appsetting.json" />
+    <None Remove="csvpath.txt" />
+    <None Remove="ils报错.PNG" />
+    <None Remove="Images\left.jpg" />
+    <None Remove="Images\logo.png" />
+    <None Remove="Images\right.jpg" />
+    <None Remove="Kitware.mummy.Runtime.dll" />
+    <None Remove="Kitware.VTK.dll" />
+    <None Remove="logo.png" />
+    <None Remove="Resources\ch\strings.xaml.orig" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Page Remove="CommTaskManagerWindow.xaml" />
+    <Page Remove="DataTemplates\TemplateControl.xaml" />
+    <Page Remove="DebugWindow.xaml" />
+    <Page Remove="GunSetUserControl.xaml" />
+    <Page Remove="LogManager\LoadingWindow.xaml" />
+    <Page Remove="ParamNewUserControl.xaml" />
+    <Page Remove="TaskManageControl.xaml" />
+    <Page Remove="UI\Styles\ComboBox.xaml" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="appsetting.json">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\left.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\logo.png">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="Images\right.jpg">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+    <Content Include="ILS.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="AvalonEdit" Version="6.3.0.90" />
+    <PackageReference Include="CommunityToolkit.Mvvm" Version="8.2.2" />
+    <PackageReference Include="Microsoft.Extensions.Configuration" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Json" Version="8.0.0" />
+    <PackageReference Include="Microsoft.Xaml.Behaviors.Wpf" Version="1.1.122" />
+    <PackageReference Include="NPOI" Version="2.7.0" />
+    <PackageReference Include="RoslynPad.Editor.Windows" Version="1.2.0" />
+    <PackageReference Include="Microsoft.Data.Sqlite.Core" Version="8.0.3" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="8.0.0" />
+    <PackageReference Include="RoslynPad.Roslyn" Version="3.6.0" />
+    <PackageReference Include="SqlSugarCore" Version="5.1.4.145" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ParamLib\ParamLib.csproj" />
+    <ProjectReference Include="..\TsLib\TsLib.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Reference Include="Emgu.CV.World">
+      <HintPath>..\TsLib\ThirdPartyLib\Emgu.CV.World.dll</HintPath>
+    </Reference>
+    <Reference Include="ICSharpCode.AvalonEditExtend">
+      <HintPath>ThirdPartyLib\ICSharpCode.AvalonEditExtend.dll</HintPath>
+    </Reference>
+    <Reference Include="MaterialDesignThemes.Wpf">
+      <HintPath>ThirdPartyLib\MaterialDesignThemes.Wpf.dll</HintPath>
+    </Reference>
+    <Reference Include="XmlConfig">
+      <HintPath>ThirdPartyLib\XmlConfig.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="logo.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="NLog.config">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+	
+	<ItemGroup>
+    <Content Include="commTemplates\**\*">
+      <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+	
+	<ItemGroup>
+	  <Folder Include="AssetsUI\" />
+	</ItemGroup>
+
+  <Target Name="Copy" BeforeTargets="CoreCompile">
+    <ItemGroup>
+		<FilesToCopy Include="..\TsLib\ThirdPartyNativeLib\*.*" />
+		<FilesToCopy Include="..\TsLib\ThirdPartyNativeLib\redist_x64\*.*" />
+		<FilesToCopy Include=".\Activiz\*.*" />
+    </ItemGroup>
+	  <Copy SourceFiles="@(FilesToCopy)" DestinationFolder="$(OutputPath)" />
+  </Target>
+  <Target Name="PreBuild" BeforeTargets="PreBuildEvent">
+  </Target>
+  <Target Name="CopyFilesOnPublish" AfterTargets="Publish">
+    <ItemGroup>
+      <FilesToCopy Include="..\TsLib\ThirdPartyNativeLib\*.*" />
+	  <FilesToCopy Include="..\TsLib\redist_x64\*.*" />
+      <FilesToCopy Include=".\Activiz\*.*" />
+    </ItemGroup>
+    <Copy SourceFiles="@(FilesToCopy)" DestinationFolder="$(PublishDir)" />
+  </Target>
+</Project>
